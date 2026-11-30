@@ -1,0 +1,624 @@
+{
+  "artifact_kind": "offline_design_benchmarks",
+  "artifact_revision": 1,
+  "input_class": "synthetic_geometry_arithmetic_not_a_mission_result",
+  "production_soma_functions_called": false,
+  "third_party_dependencies": [],
+  "constant_sources": {
+    "radii": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "gm": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/gm_de440.tpc",
+    "gm_realization": "DE440; synthetic arithmetic only"
+  },
+  "units": {
+    "length": "km",
+    "area": "km2",
+    "velocity": "km/s",
+    "time": "elapsed SI seconds; no absolute UTC epoch",
+    "angles": "degrees unless named rad"
+  },
+  "frame_origin_example": {
+    "input_class": "synthetic_geometry_arithmetic",
+    "epoch_elapsed_s": 0,
+    "rotation_rate_rad_s": 0.002,
+    "position_km": [
+      90.0,
+      18.0,
+      6.0
+    ],
+    "velocity_km_s": [
+      1.6360000000000001,
+      -3.3800000000000003,
+      0.4
+    ],
+    "position_difference_steps_s": [
+      0.1,
+      0.01
+    ],
+    "position_difference_residuals_km_s": [
+      7.299803025143672e-08,
+      7.230182048371374e-10
+    ],
+    "velocity_error_if_rotation_derivative_omitted_km_s": 0.18356470248934026
+  },
+  "bodies": {
+    "moon_reference_sphere": {
+      "constants": {
+        "radius_km": 1737.4,
+        "gm_km3_s2": 4902.80011845755
+      },
+      "subpoint_and_track": {
+        "cardinal_and_pole_cases": [
+          {
+            "latitude_deg": 0.0,
+            "longitude_deg_east": 0.0,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              1737.4,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "latitude_deg": 0.0,
+            "longitude_deg_east": 90.0,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              0.0,
+              1737.4,
+              0.0
+            ]
+          },
+          {
+            "latitude_deg": 90.0,
+            "longitude_deg_east": 35,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              0.0,
+              0.0,
+              1737.4
+            ]
+          },
+          {
+            "latitude_deg": -90.0,
+            "longitude_deg_east": 35,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              0.0,
+              0.0,
+              -1737.4
+            ]
+          },
+          {
+            "latitude_deg": 0.0,
+            "longitude_deg_east": -180.0,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              -1737.4,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "dateline_track_longitudes_deg_east": [
+          179,
+          -179
+        ],
+        "dateline_short_arc_deg": 2,
+        "dateline_short_arc_km": 60.64670084829897,
+        "projected_surface_velocity_km_s": [
+          -0.06730266055588864,
+          1.5417649198924992,
+          -0.10148060379348699
+        ],
+        "projected_velocity_fd_steps_s": [
+          0.1,
+          0.01
+        ],
+        "projected_velocity_fd_residuals_km_s": [
+          6.137313412051406e-09,
+          6.427631329728563e-11
+        ],
+        "pole_meridian_deg_east": 35,
+        "origin_rejected": true
+      },
+      "static_grid": {
+        "sphere_area_km2": 37932328.09938046,
+        "regular_latitude_edges_deg": [
+          -90,
+          -45,
+          0,
+          45,
+          90
+        ],
+        "regular_one_cell_per_band_area_km2": [
+          694382.6046322198,
+          1676387.9015790592,
+          1676387.9015790592,
+          694382.6046322198
+        ],
+        "regular_equatorial_to_polar_cell_area_ratio": 2.4142135623730945,
+        "equal_area_latitude_edges_deg": [
+          -90.0,
+          -29.999999999999996,
+          0.0,
+          29.999999999999996,
+          90.0
+        ],
+        "equal_area_grid_shape": [
+          4,
+          8
+        ],
+        "equal_cell_area_km2": 1185385.2531056395,
+        "north_cap_60_to_90_area_km2": 2540984.1703153457,
+        "dateline_region_bounds_deg": [
+          170,
+          -10,
+          -170,
+          10
+        ],
+        "dateline_region_width_deg": 20,
+        "dateline_region_area_km2": 365937.75828452845,
+        "dateline_split_longitude_intervals_deg": [
+          [
+            170,
+            180
+          ],
+          [
+            -180,
+            -170
+          ]
+        ]
+      },
+      "sensor_footprint": {
+        "altitude_km": 50.0,
+        "full_nadir_fov_deg": 60,
+        "look_half_angle_deg": 30,
+        "central_half_angle_deg": 0.9566448414859717,
+        "full_surface_arc_swath_km": 58.01735351966811,
+        "ray_solution": {
+          "classification": "surface_intersection",
+          "slant_range_km": 58.01465791118966,
+          "position_km": [
+            1737.157832457046,
+            29.007328955594826,
+            0.0
+          ]
+        },
+        "horizon_look_angle_deg": 76.41594641160505,
+        "tangent_discriminant_tolerance_km2": 3.194798760000001e-07,
+        "horizon_central_angle_deg": 13.584053588394955,
+        "tangent_case": {
+          "classification": "numerical_tangent",
+          "slant_range_km": 419.80948059804456,
+          "position_km": [
+            1688.7986796464138,
+            408.065901080364,
+            0.0
+          ]
+        },
+        "beyond_horizon_case": {
+          "classification": "no_intersection",
+          "slant_range_km": null
+        },
+        "outward_case": {
+          "classification": "intersection_behind_ray",
+          "slant_range_km": null
+        },
+        "off_nadir_cone_cases": [
+          {
+            "off_nadir_deg": 20,
+            "cone_half_angle_deg": 5,
+            "status": "all_rays_intersect",
+            "boundary_rays_tested": 72,
+            "intersecting_boundary_rays": 72
+          },
+          {
+            "off_nadir_deg": 74.41594641160505,
+            "cone_half_angle_deg": 5,
+            "status": "limb_clipped",
+            "boundary_rays_tested": 72,
+            "intersecting_boundary_rays": 45
+          },
+          {
+            "off_nadir_deg": 82.41594641160505,
+            "cone_half_angle_deg": 5,
+            "status": "all_rays_miss",
+            "boundary_rays_tested": 72,
+            "intersecting_boundary_rays": 0
+          }
+        ]
+      },
+      "synthetic_circular_orbit": {
+        "input_class": "synthetic_two_body_arithmetic",
+        "altitude_km": 50,
+        "semimajor_axis_km": 1787.4,
+        "period_s": 6780.94785656404,
+        "circular_speed_km_s": 1.6561940388881577,
+        "independent_method": "RK4 integration of r_ddot=-GM*r/|r|^3",
+        "rk4_steps": [
+          1024,
+          2048
+        ],
+        "position_closure_residuals_km": [
+          3.775690132550582e-07,
+          2.3157103858397717e-08
+        ]
+      }
+    },
+    "earth_equatorial_comparison_sphere": {
+      "constants": {
+        "radius_km": 6378.1366,
+        "gm_km3_s2": 398600.43550702266
+      },
+      "subpoint_and_track": {
+        "cardinal_and_pole_cases": [
+          {
+            "latitude_deg": 0.0,
+            "longitude_deg_east": 0.0,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              6378.1366,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "latitude_deg": 0.0,
+            "longitude_deg_east": 90.0,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              0.0,
+              6378.1366,
+              0.0
+            ]
+          },
+          {
+            "latitude_deg": 90.0,
+            "longitude_deg_east": 35,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              0.0,
+              0.0,
+              6378.1366
+            ]
+          },
+          {
+            "latitude_deg": -90.0,
+            "longitude_deg_east": 35,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              0.0,
+              0.0,
+              -6378.1366
+            ]
+          },
+          {
+            "latitude_deg": 0.0,
+            "longitude_deg_east": -180.0,
+            "height_above_reference_sphere_km": 50.0,
+            "position_km": [
+              -6378.1366,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "dateline_track_longitudes_deg_east": [
+          179,
+          -179
+        ],
+        "dateline_short_arc_deg": 2,
+        "dateline_short_arc_km": 222.63896762391312,
+        "projected_surface_velocity_km_s": [
+          -0.01925434378049223,
+          1.584705394665956,
+          -0.10022932029705776
+        ],
+        "projected_velocity_fd_steps_s": [
+          0.1,
+          0.01
+        ],
+        "projected_velocity_fd_residuals_km_s": [
+          4.90639870136356e-10,
+          2.0528097178085048e-11
+        ],
+        "pole_meridian_deg_east": 35,
+        "origin_rejected": true
+      },
+      "static_grid": {
+        "sphere_area_km2": 511207829.27578634,
+        "regular_latitude_edges_deg": [
+          -90,
+          -45,
+          0,
+          45,
+          90
+        ],
+        "regular_one_cell_per_band_area_km2": [
+          9358081.662451437,
+          22592407.66728521,
+          22592407.66728521,
+          9358081.662451437
+        ],
+        "regular_equatorial_to_polar_cell_area_ratio": 2.4142135623730945,
+        "equal_area_latitude_edges_deg": [
+          -90.0,
+          -29.999999999999996,
+          0.0,
+          29.999999999999996,
+          90.0
+        ],
+        "equal_area_grid_shape": [
+          4,
+          8
+        ],
+        "equal_cell_area_km2": 15975244.664868323,
+        "north_cap_60_to_90_area_km2": 34244431.25472856,
+        "dateline_region_bounds_deg": [
+          170,
+          -10,
+          -170,
+          10
+        ],
+        "dateline_region_width_deg": 20,
+        "dateline_region_area_km2": 4931683.77571153,
+        "dateline_split_longitude_intervals_deg": [
+          [
+            170,
+            180
+          ],
+          [
+            -180,
+            -170
+          ]
+        ]
+      },
+      "sensor_footprint": {
+        "altitude_km": 50.0,
+        "full_nadir_fov_deg": 60,
+        "look_half_angle_deg": 30,
+        "central_half_angle_deg": 0.2596618960623633,
+        "full_surface_arc_swath_km": 57.81085647059239,
+        "ray_solution": {
+          "classification": "surface_intersection",
+          "slant_range_km": 57.81065857829503,
+          "position_km": [
+            6378.071101061688,
+            28.905329289147513,
+            0.0
+          ]
+        },
+        "horizon_look_angle_deg": 82.84907879944782,
+        "tangent_discriminant_tolerance_km2": 4.1320940148259565e-06,
+        "horizon_central_angle_deg": 7.150921200552172,
+        "tangent_case": {
+          "classification": "numerical_tangent",
+          "slant_range_km": 800.1960134866894,
+          "position_km": [
+            6328.525515195113,
+            793.9718457124179,
+            0.0
+          ]
+        },
+        "beyond_horizon_case": {
+          "classification": "no_intersection",
+          "slant_range_km": null
+        },
+        "outward_case": {
+          "classification": "intersection_behind_ray",
+          "slant_range_km": null
+        },
+        "off_nadir_cone_cases": [
+          {
+            "off_nadir_deg": 20,
+            "cone_half_angle_deg": 5,
+            "status": "all_rays_intersect",
+            "boundary_rays_tested": 72,
+            "intersecting_boundary_rays": 72
+          },
+          {
+            "off_nadir_deg": 80.84907879944782,
+            "cone_half_angle_deg": 5,
+            "status": "limb_clipped",
+            "boundary_rays_tested": 72,
+            "intersecting_boundary_rays": 45
+          },
+          {
+            "off_nadir_deg": 88.84907879944782,
+            "cone_half_angle_deg": 5,
+            "status": "all_rays_miss",
+            "boundary_rays_tested": 72,
+            "intersecting_boundary_rays": 0
+          }
+        ]
+      },
+      "synthetic_circular_orbit": {
+        "input_class": "synthetic_two_body_arithmetic",
+        "altitude_km": 50,
+        "semimajor_axis_km": 6428.1366,
+        "period_s": 5129.0700393239795,
+        "circular_speed_km_s": 7.874560715296199,
+        "independent_method": "RK4 integration of r_ddot=-GM*r/|r|^3",
+        "rk4_steps": [
+          1024,
+          2048
+        ],
+        "position_closure_residuals_km": [
+          1.3581334241906873e-06,
+          8.313314276626881e-08
+        ]
+      }
+    }
+  },
+  "interval_statistics": {
+    "window_elapsed_s": [
+      0,
+      100
+    ],
+    "interval_convention": "half_open",
+    "raw_covered_intervals_s": [
+      [
+        10,
+        20
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        30,
+        35
+      ],
+      [
+        60,
+        70
+      ],
+      [
+        62,
+        65
+      ],
+      [
+        25,
+        25
+      ]
+    ],
+    "covered_union_s": [
+      [
+        10,
+        35
+      ],
+      [
+        60,
+        70
+      ]
+    ],
+    "known_covered_duration_s": 35,
+    "known_case_internal_end_to_start_revisits_s": [
+      25
+    ],
+    "known_case_mean_internal_revisit_s": 25,
+    "known_case_boundary_gaps_s": {
+      "left": 10,
+      "right": 30
+    },
+    "boundary_gaps_are_censored": true,
+    "unknown_intervals_s": [
+      [
+        40,
+        55
+      ],
+      [
+        80,
+        90
+      ]
+    ],
+    "covered_fraction_bounds": [
+      0.35,
+      0.6
+    ],
+    "longest_uncovered_gap_within_window_bounds_s": [
+      10,
+      30
+    ],
+    "internal_gap_35_to_60_has_unknown_coverage": true,
+    "no_events_fully_known": {
+      "longest_gap_within_window_s": 100,
+      "mean_revisit_s": null
+    },
+    "all_unknown": {
+      "covered_fraction_bounds": [
+        0,
+        1
+      ],
+      "longest_gap_within_window_bounds_s": [
+        0,
+        100
+      ]
+    }
+  },
+  "event_discovery": {
+    "synthetic_margin": "1-(t-5)^2",
+    "analytic_positive_interval_s": [
+      4,
+      6
+    ],
+    "coarse_sample_times_s": [
+      0,
+      10
+    ],
+    "coarse_sample_above_threshold": [
+      false,
+      false
+    ],
+    "fine_positive_sample_times_s": [
+      5
+    ],
+    "refined_event_bounds_s": [
+      4.000000000465661,
+      5.999999999534339
+    ],
+    "root_bracket_tolerance_s": 1e-09,
+    "tangency_margin": "-(t-5)^2 has a zero, but no positive-duration access"
+  },
+  "earth_station_geometry": {
+    "input_class": "synthetic_reference_sphere_geometry",
+    "earth_center_range_km": 384400.0,
+    "earth_center_elevation_deg": -0.5,
+    "earth_angular_radius_deg": 0.9507208080158034,
+    "some_earth_disk_above_lunar_horizontal": true,
+    "stations": [
+      {
+        "synthetic_station": "center_facing",
+        "lunar_local_elevation_deg": -0.4999999999999999,
+        "earth_station_elevation_to_lunar_observer_deg": 90.0,
+        "passes_both_zero_degree_horizons": false
+      },
+      {
+        "synthetic_station": "upper_front_quadrant",
+        "lunar_local_elevation_deg": 0.1742875846488699,
+        "earth_station_elevation_to_lunar_observer_deg": 44.82571241535114,
+        "passes_both_zero_degree_horizons": true
+      },
+      {
+        "synthetic_station": "far_side",
+        "lunar_local_elevation_deg": -0.5,
+        "earth_station_elevation_to_lunar_observer_deg": -90.0,
+        "passes_both_zero_degree_horizons": false
+      }
+    ],
+    "terrain_service_refraction_and_radio_not_evaluated": true
+  },
+  "station_access_and_delivery": {
+    "input_class": "synthetic_assumed_rate_timing_arithmetic",
+    "data_ready_elapsed_s": 0,
+    "geometric_source_window_s": [
+      0,
+      20
+    ],
+    "receiver_service_elapsed_s": [
+      11,
+      21
+    ],
+    "assumed_one_way_delay_s": 2.0,
+    "eligible_source_window_s": [
+      9.0,
+      19.0
+    ],
+    "net_payload_rate_bps": 1000000,
+    "payload_bytes": 1000000,
+    "source_transmit_interval_s": [
+      9.0,
+      17.0
+    ],
+    "receiver_occupancy_interval_s": [
+      11.0,
+      19.0
+    ],
+    "first_bit_arrival_elapsed_s": 11.0,
+    "final_byte_available_elapsed_s": 19.0,
+    "data_delivery_latency_s": 19.0,
+    "deadline_elapsed_s": 18,
+    "deadline_met": false,
+    "geometry_and_rate_do_not_assess_energy_or_link_margin": true
+  }
+}
