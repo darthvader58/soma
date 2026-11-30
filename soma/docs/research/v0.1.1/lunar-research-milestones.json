@@ -1,0 +1,515 @@
+{
+  "document_kind": "proposed_research_roadmap_index",
+  "audited_utc_date": "2026-11-25",
+  "status": "documentation_only_no_capability_implemented",
+  "report": "lunar-research-milestones.md",
+  "baseline": {
+    "soma_version": "0.1.0",
+    "soma_commit": "8418d027e30ce1b670a33d828e4fcecc1f18873f",
+    "tatc_stable_version": "3.7.0",
+    "tatc_stable_commit": "69e5a04bce26e5bd31d9c286f884e0bbbc3373db",
+    "tatc_main_commit": "4316e90b7375ad8c135d1254be1fb5816b3eda78",
+    "tatc_final_comparison_commit": "0ddf1bf7dc6709a43bc0da153055c0d2a8fa6bba"
+  },
+  "v0_1_1_recommendation": {
+    "required_evidence": [
+      "pinned_TATC_comparison",
+      "real_archived_lunar_states_and_ground_track"
+    ],
+    "optional_specs": [
+      "R01",
+      "R02"
+    ],
+    "implementation_of_roadmap_items": "separate_scoped_changes_required",
+    "excluded_new_implementations": [
+      "global_DEM",
+      "gravity_propagator",
+      "NRHO_dynamics",
+      "PNT_receiver",
+      "thermal_model",
+      "live_service_booking"
+    ]
+  },
+  "absence_scope": {
+    "paths": [
+      "src/tatc/**/*.py"
+    ],
+    "pins": [
+      "69e5a04bce26e5bd31d9c286f884e0bbbc3373db",
+      "4316e90b7375ad8c135d1254be1fb5816b3eda78"
+    ],
+    "term_expression": "lunanet|grail|mascon|nrho|MOON_ME|MOON_PA|regolith|thermal|battery|store.and.forward|ckgp|sclk|gimbal|avoidance",
+    "matches_at_both_pins": 0,
+    "interpretation": "bounded_source_search_plus_interface_review_not_global_novelty",
+    "present_in_TATC": [
+      "DOP_with_multiple_clocks",
+      "attitude_schedules",
+      "pointed_instruments",
+      "Earth_limb_projection",
+      "solar_angles",
+      "terrain_masks",
+      "space_to_space_visibility",
+      "downlink_latency",
+      "SpiceyPy_footprint_geometry"
+    ]
+  },
+  "existing_soma_not_new": [
+    "height_dependent_horizons_and_cache_keys",
+    "finite_segment_terrain_visibility",
+    "same_ray_terrain_and_spherical_Earth_solar_disk_masks",
+    "fixed_panel_power",
+    "battery_reserve_power_efficiency_and_curtailment",
+    "finite_resource_scheduling_and_independent_replay",
+    "constant_delay_receiver_service_and_byte_arrival_mapping",
+    "representative_future_receiver_light_time_comparison",
+    "named_station_geometry",
+    "archived_LRO_state_geometry"
+  ],
+  "milestones": [
+    {
+      "id": "R01",
+      "rank": 1,
+      "title": "Height and long-shadow energy sensitivity",
+      "researcher_decision": "Whether separate panel or antenna height changes delivery under an unchanged data task",
+      "specificity": "lunar_polar_application_general_airless_body_geometry",
+      "baseline_relation": "extends_existing_horizon_power_and_replay",
+      "usefulness": "high",
+      "feasibility": "high_in_bounded_existing_region",
+      "release_gate": "v0.1.1_specification_only_later_implementation",
+      "dependencies": [
+        "matched_DE421_DEM_kernels",
+        "height_specific_cache",
+        "temporal_and_extent_convergence"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "tatc_evidence_ids": [
+        "T1",
+        "T2"
+      ],
+      "proposed_api": "study_height_sensitivity",
+      "acceptance": [
+        "independent_synthetic_ridge_intersections",
+        "separate_panel_antenna_change",
+        "time_azimuth_extent_refinement",
+        "matched_definition_published_site_comparison"
+      ],
+      "principal_failure_modes": [
+        "unknown_terrain_treated_clear",
+        "annual_average_used_for_mission_interval",
+        "changed_battery_or_deadline_confounds"
+      ]
+    },
+    {
+      "id": "R02",
+      "rank": 2,
+      "title": "Earth disk versus named-station access",
+      "researcher_decision": "Which apparent Earth-visible intervals contain a usable configured station",
+      "specificity": "lunar_Earth_geometry_general_endpoint_access_distinction",
+      "baseline_relation": "extends_existing_station_contacts_with_paired_disk_diagnostic",
+      "usefulness": "high",
+      "feasibility": "high_within_existing_orientation_coverage",
+      "release_gate": "v0.1.1_specification_only_later_implementation",
+      "dependencies": [
+        "Earth_orientation_coverage",
+        "station_coordinates_and_calendars",
+        "lunar_horizon"
+      ],
+      "source_ids": [
+        "S3",
+        "S10"
+      ],
+      "tatc_evidence_ids": [
+        "T2",
+        "T3"
+      ],
+      "proposed_api": "compare_earth_disk_and_stations",
+      "acceptance": [
+        "visible_limb_hidden_stations_case",
+        "far_side_station_case",
+        "independent_barycentric_station_transform",
+        "event_refinement"
+      ],
+      "principal_failure_modes": [
+        "disk_visibility_equated_with_capacity",
+        "Earth_center_used_as_station",
+        "geography_equated_with_service"
+      ]
+    },
+    {
+      "id": "R03",
+      "rank": 3,
+      "title": "DEM-clone and frame sensitivity",
+      "researcher_decision": "Whether a delivery conclusion changes across documented terrain realizations and separate frame cases",
+      "specificity": "lunar_dataset_adapter_general_uncertainty_propagation",
+      "baseline_relation": "extends_deterministic_terrain_margin_sensitivity",
+      "usefulness": "high",
+      "feasibility": "medium",
+      "release_gate": "later_research_release",
+      "dependencies": [
+        "R01",
+        "published_clones",
+        "spatial_correlation_metadata",
+        "compute_budget"
+      ],
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "tatc_evidence_ids": [
+        "T1",
+        "T6"
+      ],
+      "proposed_api": "study_terrain_ensemble",
+      "acceptance": [
+        "published_clone_method_match",
+        "independent_window_ray_trace",
+        "zero_perturbation_nominal_match",
+        "all_schedules_pass_replay"
+      ],
+      "principal_failure_modes": [
+        "RMS_used_as_independent_pixel_noise",
+        "frame_alias_identity_assumed",
+        "ensemble_fraction_claimed_as_success_probability"
+      ]
+    },
+    {
+      "id": "R04",
+      "rank": 4,
+      "title": "Transmission geometry and terminal avoidance",
+      "researcher_decision": "Whether tight contacts survive receiver motion and declared terminal exclusion constraints",
+      "specificity": "general_light_time_physics_with_lunar_terrain_and_origins",
+      "baseline_relation": "extends_constant_delay_and_representative_light_time_check",
+      "usefulness": "high",
+      "feasibility": "medium",
+      "release_gate": "later_communications_release",
+      "dependencies": [
+        "R02",
+        "terminal_constraints",
+        "versioned_variable_delay_contract_if_integrated"
+      ],
+      "source_ids": [
+        "S5",
+        "S10"
+      ],
+      "tatc_evidence_ids": [
+        "T3",
+        "T6"
+      ],
+      "proposed_api": "study_transmission_geometry",
+      "acceptance": [
+        "analytic_constant_velocity_light_time",
+        "receiver_service_at_arrival",
+        "NAIF_transmission_comparison",
+        "avoidance_crossing_case"
+      ],
+      "principal_failure_modes": [
+        "mixed_origins_or_epochs",
+        "reception_correction_used_for_transmission",
+        "single_comparison_called_uniform_bound",
+        "universal_avoidance_angle_invented"
+      ]
+    },
+    {
+      "id": "R05",
+      "rank": 5,
+      "title": "Archived lunar attitude and instruments",
+      "researcher_decision": "Whether actual archived instrument pointing supports the requested observation",
+      "specificity": "mission_specific_lunar_archive_general_rotation_and_FOV_physics",
+      "baseline_relation": "new_CK_SCLK_IK_adapter_beyond_current_SPK_geometry",
+      "usefulness": "high",
+      "feasibility": "medium_pending_actual_kernel_selection",
+      "release_gate": "later_observation_pointing_release",
+      "dependencies": [
+        "selected_official_CK_FK_IK_SCLK_SPK_manifest",
+        "intersected_actual_coverage",
+        "instrument_operation_metadata"
+      ],
+      "source_ids": [
+        "S6"
+      ],
+      "tatc_evidence_ids": [
+        "T4",
+        "T6"
+      ],
+      "proposed_api": "analyze_archived_observations",
+      "acceptance": [
+        "hand_computable_rotations",
+        "gaps_rejected",
+        "independent_NAIF_FOV_configuration",
+        "identified_product_footprint_comparison_if_available"
+      ],
+      "principal_failure_modes": [
+        "transposed_C_matrix",
+        "quaternion_order_confusion",
+        "SPK_mistaken_for_attitude",
+        "historical_geometry_claimed_as_relay_service"
+      ]
+    },
+    {
+      "id": "R06",
+      "rank": 6,
+      "title": "Eclipse event refinement and declared relay power",
+      "researcher_decision": "Whether a short power deficit or a modeled relay battery invalidates the transfer",
+      "specificity": "general_eclipse_and_energy_physics_lunar_surface_application",
+      "baseline_relation": "extends_existing_same_ray_eclipse_mask_and_lander_energy_coupling",
+      "usefulness": "high",
+      "feasibility": "medium_for_lander_low_without_relay_hardware",
+      "release_gate": "later_energy_release",
+      "dependencies": [
+        "R01",
+        "R04",
+        "event_error_budget",
+        "relay_power_data_if_modeled",
+        "independent_replay_extension"
+      ],
+      "source_ids": [
+        "S5",
+        "S10"
+      ],
+      "tatc_evidence_ids": [
+        "T2",
+        "T3",
+        "T6"
+      ],
+      "proposed_api": "refine_energy_events",
+      "acceptance": [
+        "analytic_disk_overlap",
+        "combined_mask_union",
+        "missed_between_samples_eclipse_case",
+        "relay_waiting_load_replay"
+      ],
+      "principal_failure_modes": [
+        "existing_eclipse_relabelled_new",
+        "sample_minimum_claimed_continuous_bound",
+        "relay_power_assumed_free",
+        "opaque_sphere_claimed_as_eclipse_photometry"
+      ]
+    },
+    {
+      "id": "R07",
+      "rank": 7,
+      "title": "GRAIL-informed propagation and separate NRHO validity",
+      "researcher_decision": "Duration over which synthetic conics support the contact conclusion and differences under higher fidelity",
+      "specificity": "lunar_gravity_data_general_harmonic_and_third_body_dynamics",
+      "baseline_relation": "new_force_model_beyond_synthetic_two_body_and_consumed_archived_states",
+      "usefulness": "high",
+      "feasibility": "low_for_validated_new_dynamics",
+      "release_gate": "future_dynamics_research_two_separate_gates",
+      "dependencies": [
+        "force_model_manifest",
+        "normalization_and_tides",
+        "ME_PA_frame_mapping",
+        "independent_dynamics_reference",
+        "separate_three_body_epoch_mapping"
+      ],
+      "source_ids": [
+        "S4",
+        "S7",
+        "S8"
+      ],
+      "tatc_evidence_ids": [
+        "T6"
+      ],
+      "proposed_api": [
+        "propagate_lunar_gravity",
+        "import_three_body_reference"
+      ],
+      "acceptance": [
+        "central_force_Kepler_limit",
+        "potential_gradient_check",
+        "degree_order_tolerance_convergence",
+        "independent_force_matched_reference",
+        "CR3BP_closure_and_Jacobi_separate_gate"
+      ],
+      "principal_failure_modes": [
+        "Bouguer_residual_used_as_total_gravity",
+        "expansion_radius_used_as_DEM_datum",
+        "normalization_mismatch",
+        "catalog_stability_claimed_operational",
+        "Kepler_ellipse_called_NRHO"
+      ]
+    },
+    {
+      "id": "R08",
+      "rank": 8,
+      "title": "Provider-declared service and reservations",
+      "researcher_decision": "What capacity remains after explicit service commitments and disruption cases",
+      "specificity": "general_network_planning_with_lunar_interoperability_metadata",
+      "baseline_relation": "extends_existing_calendars_storage_conflicts_and_arrival_timing",
+      "usefulness": "medium_high",
+      "feasibility": "medium_with_operator_inputs",
+      "release_gate": "later_offline_network_study",
+      "dependencies": [
+        "provider_snapshot_provenance",
+        "rate_and_reservation_definitions",
+        "reviewed_metadata_contract"
+      ],
+      "source_ids": [
+        "S9"
+      ],
+      "tatc_evidence_ids": [
+        "T3",
+        "T6"
+      ],
+      "proposed_api": "assess_declared_service",
+      "acceptance": [
+        "synthetic_reserved_capacity_case",
+        "receiver_outage_at_arrival",
+        "expired_profile_rejected",
+        "snapshot_hash_replayed"
+      ],
+      "principal_failure_modes": [
+        "LNIS_claimed_live_network",
+        "unbooked_DSN_or_Queqiao_access",
+        "stale_calendar",
+        "reservation_or_overhead_subtracted_twice"
+      ]
+    },
+    {
+      "id": "R09",
+      "rank": 9,
+      "title": "Lunar ranging observability and DOP",
+      "researcher_decision": "Whether declared ranging sources and clocks yield observable geometry under lunar occultation",
+      "specificity": "general_estimation_existing_in_TATC_lunar_geometry_and_measurement_adapter",
+      "baseline_relation": "new_PNT_research_track_not_a_new_DOP_formula",
+      "usefulness": "medium_for_delivery_high_for_PNT",
+      "feasibility": "medium_mathematical_low_operational",
+      "release_gate": "separate_opt_in_PNT_research_track",
+      "dependencies": [
+        "explicit_scope_approval",
+        "ranging_and_clock_models",
+        "actual_signal_service_and_sensitivity",
+        "lunar_occlusion_adapter"
+      ],
+      "source_ids": [
+        "S9"
+      ],
+      "tatc_evidence_ids": [
+        "T5"
+      ],
+      "proposed_api": "analyze_lunar_ranging_geometry",
+      "acceptance": [
+        "symmetric_analytic_DOP",
+        "rank_deficient_geometry",
+        "multiple_clock_unknowns",
+        "rigid_rotation_invariance",
+        "independent_lunar_occlusion"
+      ],
+      "principal_failure_modes": [
+        "DOP_called_meters",
+        "pseudoinverse_hides_unobservability",
+        "relay_visibility_called_ranging_service",
+        "Earth_GNSS_visibility_called_acquisition"
+      ]
+    },
+    {
+      "id": "R10",
+      "rank": 10,
+      "title": "Structural shadow and thermal electrical coupling",
+      "researcher_decision": "Whether a specified hardware design bridges long darkness within a validated temperature model",
+      "specificity": "general_airless_thermal_physics_lunar_environment_and_hardware_data",
+      "baseline_relation": "new_model_for_explicitly_unmodeled_temperature_and_self_shadowing",
+      "usefulness": "high_for_hardware",
+      "feasibility": "low_without_hardware_data",
+      "release_gate": "future_thermal_research_outside_baseline_claims",
+      "dependencies": [
+        "explicit_scope_approval",
+        "mesh_material_thermal_hardware_data",
+        "battery_and_array_temperature_curves",
+        "thermal_reference_validation",
+        "versioned_solver_replay_contract"
+      ],
+      "source_ids": [
+        "S11"
+      ],
+      "tatc_evidence_ids": [
+        "T1",
+        "T2",
+        "T6"
+      ],
+      "proposed_api": [
+        "panel_structural_shadow",
+        "study_thermal_electrical"
+      ],
+      "acceptance": [
+        "analytic_structure_shadows",
+        "gray_node_equilibrium",
+        "energy_conservation_and_time_convergence",
+        "matched_Diviner_environment_comparison",
+        "vehicle_thermal_vacuum_reference"
+      ],
+      "principal_failure_modes": [
+        "rendered_shadow_used_as_science",
+        "surface_brightness_temperature_used_for_battery",
+        "universal_derating_assumed",
+        "energy_feasibility_called_thermal_survival"
+      ]
+    }
+  ],
+  "sources": {
+    "S1": "https://pgda.gsfc.nasa.gov/products/81",
+    "S2": "https://pgda.gsfc.nasa.gov/products/78",
+    "S3": "https://pgda.gsfc.nasa.gov/products/69",
+    "S4": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_de440_250416.tf",
+    "S5": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/abcorr.html",
+    "S6": "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/ck.html",
+    "S7": [
+      "https://pds-geosciences.wustl.edu/missions/grail/default.htm",
+      "https://pds-geosciences.wustl.edu/grail/grail-l-lgrs-5-rdr-v1/grail_1001/aareadme.txt",
+      "https://pds-geosciences.wustl.edu/grail/grail-l-lgrs-5-rdr-v1/grail_1001/shadr/jggrx_1800f_me_sha.xml"
+    ],
+    "S8": "https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html",
+    "S9": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/",
+    "S10": "https://deepspace.jpl.nasa.gov/dsndocs/810-005/",
+    "S11": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+  },
+  "documentation_checks": {
+    "json_parse": "passed",
+    "unique_ranked_milestones": 10,
+    "source_and_dependency_references": "passed",
+    "local_markdown_link_targets": "passed",
+    "code_fences_and_whitespace": "passed",
+    "source_integrity_reference": "tatc-source-manifest.json",
+    "stable_python_file_hashes_matched": 139,
+    "main_python_file_hashes_matched": 141,
+    "bounded_absence_search_matches_per_revision": 0
+  },
+  "validation_status": "documentation_index_only_acceptance_experiments_not_executed",
+  "claims_excluded": [
+    "scientific_novelty",
+    "mission_prediction",
+    "thermal_survival",
+    "navigation_accuracy_without_measurement_model",
+    "mission_success_probability",
+    "LunaNet_compliance",
+    "operational_service_access"
+  ],
+  "final_snapshot_overlap_review": {
+    "commit": "0ddf1bf7dc6709a43bc0da153055c0d2a8fa6bba",
+    "paths": [
+      "src/tatc/analysis/data_flow.py",
+      "src/tatc/analysis/link_sampling.py",
+      "src/tatc/schemas/communication.py",
+      "src/tatc/utils/link_budget.py"
+    ],
+    "present": [
+      "RF_link_budgets_and_information_rates",
+      "finite_source_storage_FIFO_and_overflow",
+      "volume_aware_delivery_latency",
+      "antenna_sharing",
+      "bent_pipe_relay_feeder_capacity"
+    ],
+    "not_found_in_reviewed_files": [
+      "electrical_battery_integration",
+      "variable_light_time_receiver_arrival_mapping",
+      "explicit_terminal_avoidance",
+      "operator_reservation_revision_and_expiry",
+      "ranging_measurement_clock_adapter"
+    ],
+    "interpretation": "bounded_four_file_review_not_global_absence_or_scientific_novelty"
+  }
+}
