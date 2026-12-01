@@ -1,0 +1,84 @@
+---
+title: Physics for the lunar API expansion
+description: Equations, independent numerical checks and real NASA data supporting proposed future capabilities.
+---
+
+This is research for the [proposed 0.1.1 API](/project/lunar-api-roadmap). The production library remains 0.1.0. Analytic examples are explicitly synthetic; the separate LRO state experiment uses archived NASA data. Numerical agreement checks implementation, not the physical accuracy of the original ephemeris or terrain.
+
+## Complete state transformations
+
+For a change of origin, subtract the new origin's position and velocity in common axes at the same epoch. For a change of orientation:
+
+```text
+r_out = R(t) r_relative
+v_out = R(t) v_relative + dR(t)/dt r_relative
+```
+
+A three-dimensional position matrix applied to velocity omits the rotating-frame derivative. [NAIF's six-dimensional transformation](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/sxform_c.html) includes that derivative; it does not translate the state origin.
+
+The real-data experiment checks LRO at five native epochs from April 1, 2026, through April 2 at 00:00 UTC. Omitting the derivative would introduce 1.154 to 4.833 m/s of velocity error at those epochs. SOMA's current research endpoint already obtains the correct complete SPICE states. The proposed change concerns a consistent public state/history API and its versioned contract.
+
+An independent reference reads the original [NASA LRO SPK](https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/lrorg_2026074_2026166_v01.lbl) through a different DAF reader and solves an interior Hermite interpolation window separately from CSPICE. Native position residuals are below 0.01 m; the independently interpolated position and velocity also pass their recorded thresholds. These are comparisons against the same archived trajectory, not independent orbit determination or claims of centimeter spacecraft accuracy.
+
+## Reference-sphere tracks
+
+For a nonzero Moon-fixed position `r`, the radial subpoint is `R r/|r|`; height above the reference sphere is `|r|-R`. Latitude is planetocentric and longitude is east positive. Ground-track velocity uses the Moon-fixed derivative, not inertial orbital speed.
+
+The checked LRO radial subpoint at `2026-04-01T12:00:00Z` is approximately `45.278586°S, 129.246491°W`, at `119.673408 km` above the declared 1,737.4 km reference sphere. This is one archived-state spot check. It does not establish terrain height, a resolved daily track or a camera footprint.
+
+Poles need a declared reference meridian. Dateline-crossing tracks need seam handling; a change from 179°E to 179°W is a two-degree short arc. These cases are included in the offline benchmark.
+
+## Target cells and coverage weights
+
+For a spherical cell bounded by meridians and constant latitudes, with angles in radians:
+
+```text
+A_cell = R² (longitude_east - longitude_west)
+           * (sin(latitude_north) - sin(latitude_south))
+```
+
+Equal latitude spacing does not give equal area. Equal spacing in sine latitude and longitude does. The 32-cell lunar example closes to `37,932,328.099380 km²`; the corresponding equatorial cells in a regular angular grid are 2.414214 times the area of its polar-band cells.
+
+Region coverage must use intersection areas for boundary cells and retain unknown support. This benchmark covers rectangles and polar caps. Arbitrary polygon holes, complementary regions and great-circle versus constant-latitude edges need a separate reviewed geometry implementation.
+
+## Sensor footprints and the limb
+
+Given external observer position `p`, unit ray `d` and sphere radius `R`, solve:
+
+```text
+|p + s d|² = R²
+b = p·d
+D = b² - (p·p - R²)
+s_near = -b - sqrt(D)
+```
+
+Require a valid discriminant and a forward ray intercept. A line intersection behind the spacecraft is not a visible surface point. Numerical tangency must be labeled, and FOVs extending beyond the limb require clipping and inclusion of visible limb arcs.
+
+At a synthetic altitude of 50 km and full nadir FOV of 60°, independent ray and triangle calculations give a lunar surface-arc swath of `58.017354 km`. This defines neither an actual LRO sensor nor an operational pointing policy. Actual instrument footprints require matched IK, FK, CK and SCLK data, exposure conventions and instrument documentation. Terrain-aware footprints additionally require a numerical shape model and its quality masks.
+
+## Access intervals and revisit
+
+Union overlapping observation intervals before counting duration. Name the revisit definition: start-to-start, midpoint spacing and end-to-start gaps are different quantities. Study-window boundary gaps are censored; zero or one observation supplies no mean internal revisit.
+
+In the benchmark's 100-second window, merged coverage lasts 35 seconds. With 25 seconds of unknown support, covered-fraction bounds are `[0.35, 0.60]`, and the longest uncovered gap within the window is bounded by `[10, 30]` seconds. Unknown time is not known noncoverage.
+
+The event-search example has a complete positive interval from 4 to 6 seconds that samples at 0 and 10 seconds miss. Tight root refinement cannot recover an event that was never discovered. Proposed event APIs need step-refinement evidence, grazing cases, gap handling and a declared discovery limit.
+
+## NASA data and physical fidelity
+
+The real-state checks use a hash-pinned reconstructed LRO trajectory, a matched DE421 planetary SPK, lunar FK/PCK and leap-second kernel. The [PGDA LOLA mosaic](https://pgda.gsfc.nasa.gov/products/81) provides separate elevation, slope and return-count products in the DE421 mean-Earth realization. Interpolated pixels are not independent laser returns, and the sphere normal is not a DEM facet normal.
+
+The synthetic orbit benchmark uses a declared central-force model and NASA/NAIF constants, checked by independent RK4 integration against an analytic circular period. It does not establish long-term lunar orbit stability. Higher-fidelity propagation needs a specific [GRAIL gravity product](https://pds-geosciences.wustl.edu/missions/grail/default.htm), normalization, degree/order, reference radius/frame, third-body forces and trajectory comparison.
+
+## Reproduce and inspect
+
+The [complete physics specification](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/lunar-physics.md) gives equations, constants, units, edge cases, numerical tolerances and data prerequisites. The [real-data report](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/real-data-validation.md) provides the exact source hashes, comparison methods and limitations.
+
+From a source checkout:
+
+```bash
+python soma/docs/research/v0.1.1/compute_lunar_benchmarks.py --check
+python soma/docs/research/v0.1.1/real_spice_reference.py --data-root api/_data --check
+```
+
+The first command uses only the standard library and no downloads. The second requires existing analysis/verification dependencies and separately acquired, checksum-matched NASA files. Missing data or source mismatches fail explicitly. Neither command registers a new library API or changes the published version.

@@ -1,0 +1,39 @@
+---
+title: Future lunar research milestones
+description: Researcher-focused lunar workflows beyond the audited TATC interfaces, with data dependencies and validation gates.
+---
+
+These are **future research milestones**, not implemented capabilities or a published 0.1.1 release. Each addresses a lunar workflow absent from the reviewed TATC interfaces. TATC already has DOP, attitude, instrument FOVs, terrain masks, solar angles, limb geometry and latency. The final main snapshot also includes RF budgets, finite source storage, FIFO data flow, antenna sharing and bent-pipe relay capacity. The proposed milestones concern lunar data/geometry and additional energy, timing, pointing or service-provenance contracts; they do not claim those general features are missing or scientifically novel.
+
+Some needs are Moon-specific, such as Earth libration as seen from a lunar lander. Others apply to many airless bodies, such as long-shadow energy studies and thermal coupling. General networking and estimation methods also remain useful, but their mathematics is not exclusive to lunar missions.
+
+## Prioritized milestones
+
+| ID | Researcher decision | New work beyond SOMA 0.1.0 | Data and acceptance gate |
+| --- | --- | --- | --- |
+| R01 | Does raising a panel or antenna change delivery feasibility? | Reproducible height/long-shadow sensitivity studies that rerun the same data task; existing horizons and power remain the baseline. | Matched numerical DEM/kernels, separate component heights, height-specific caches, ridge tests and sampling/extent convergence. |
+| R02 | Why is part of Earth visible while no configured station can receive? | Paired Earth-disk/libration and named-station diagnostics, with loss reasons separated from service availability. | Lunar/Earth ephemerides, Earth orientation, documented station coordinates/calendars and two-endpoint checks. |
+| R03 | Does uncertainty in terrain or frame registration change the selected plan? | Matched-frame terrain-ensemble studies that preserve source correlation and record changed outcomes. | Published [LOLA uncertainty and clone products](https://pgda.gsfc.nasa.gov/products/78); exact clone/source identities and deterministic reruns. No unsupported mission-success percentage. |
+| R04 | Do tight communication windows survive endpoint motion and Sun constraints? | Interval-wide transmission-epoch geometry, bounded delay error and explicit terminal avoidance. | Matched endpoint states, terminal data, time-scale conventions and a reviewed variable-delay contract. |
+| R05 | Could an archived lunar instrument actually point at the target? | Mission CK/IK/FK/SCLK-driven observation and pointing analysis, with actual attitude gaps and FOV metadata. | Full archive coverage intersection, known-rotation tests and comparison to an identified observation product. An SPK alone does not supply pointing. |
+| R06 | Can a short eclipse or shadow invalidate a selected transfer? | Adaptive event/power integration and optional relay battery modeling with real or explicitly synthetic hardware inputs. Existing same-ray terrain/Earth masking and lander energy coupling already exist. | Disk-mask examples, short-event tests, refinement in Wh and seconds, binding reserve/load cases and independent replay. |
+| R07 | How long is a synthetic orbit useful, and when is a higher-fidelity model needed? | Separate gates for GRAIL-informed low-lunar propagation and idealized three-body/NRHO import and validation. | Documented gravity normalization/frame/expansion radius, force/tolerance sweeps and independent dynamics references. A conic is not an NRHO. |
+| R08 | What capacity remains after declared service commitments? | Revisioned provider profiles, reservation snapshots and replayable disruption experiments. Existing calendars, storage and conflict checks remain the baseline. | Operator-supplied service/hardware data; compatible rate definitions, expiration checks and arrival-side outages. LunaNet is a specification, not a booked network. |
+| R09 | Are ranging directions and clock assumptions observable? | A lunar state/terrain/measurement/clock adapter for ranging observability and DOP. Generic DOP already exists in TATC. | Declared signal and error models, rank-deficient examples, clock-family tests and calibrated measurement data before metric accuracy claims. |
+| R10 | Can structural shadow and temperature change electrical availability? | Vehicle-mesh shadowing followed by a separately validated thermal/electrical model. Current power models do not establish thermal survival. | Material and hardware curves, thermal network inputs, analytic energy checks and qualified reference data. [Diviner](https://pds-geosciences.wustl.edu/missions/lro/diviner.htm) surface temperature is not battery temperature. |
+
+R01 and R02 are the most accessible bounded experiments using the existing prepared data. Their specifications can accompany the [0.1.1 API design](/project/lunar-api-roadmap). The remaining milestones need separate research releases and dependencies. Dynamics, PNT and thermal work require their own scope and evidence gates.
+
+## What the milestone documents contain
+
+The [detailed research roadmap](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/lunar-research-milestones.md) specifies each research question, equations and units, current implementation overlap, exact TATC evidence, NASA/NAIF/PDS sources, proposed Python interface, acceptance experiments and failure modes. The [machine-readable index](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/lunar-research-milestones.json) records IDs, priorities and dependencies for future planning.
+
+The source register includes NASA PGDA elevation/uncertainty/illumination products, NAIF frames and attitude requirements, PDS GRAIL and Diviner holdings, JPL's idealized three-body catalog and LunaNet/DSN reference documents. A product reference supplies no automatic global coverage, uncertainty model, operational service or permission to redistribute data.
+
+## Shared completion requirements
+
+Keep units, origin, frame realization, epoch/time scale, source hashes, actual coverage, numerical settings and hardware/service assumptions in every result. Missing information remains unknown. Report numerical convergence separately from source uncertainty.
+
+Compare controlled alternatives with the same dataset, deadline rule, hardware, initial battery and network assumptions except for the one variable under study. Every delivery extension must conserve bytes and independently replay causal forwarding, finite storage, both-end occupancy, energy and last-byte deadline.
+
+Future acceptance experiments listed here have not been run merely by writing this roadmap. The completed [analytic and NASA LRO checks](/science/lunar-physics-design) support specific state and geometry designs; they do not validate the advanced milestones.
