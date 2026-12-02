@@ -1,0 +1,4030 @@
+{
+  "artifact_completed": "2026-11-30",
+  "audit_format": "soma-tatc-source-audit-1",
+  "audit_started": "2026-11-25",
+  "comparison": {
+    "plan_to_stable": {
+      "added_symbols": [
+        "tatc.analysis.airborne_track.collect_airborne_ground_track",
+        "tatc.analysis.airborne_track.compute_airborne_ground_track",
+        "tatc.analysis.collect_airborne_ground_track",
+        "tatc.analysis.collect_footprint_observations",
+        "tatc.analysis.collect_footprints",
+        "tatc.analysis.collect_surface_track",
+        "tatc.analysis.compare_sampled_means",
+        "tatc.analysis.compute_airborne_ground_track",
+        "tatc.analysis.compute_local_time_coverage",
+        "tatc.analysis.compute_revisit_statistics",
+        "tatc.analysis.compute_surface_track",
+        "tatc.analysis.count_observations",
+        "tatc.analysis.coverage_metrics.count_observations",
+        "tatc.analysis.dissolve_footprints",
+        "tatc.analysis.estimate_sampling_error",
+        "tatc.analysis.footprints.collect_footprint_observations",
+        "tatc.analysis.footprints.collect_footprints",
+        "tatc.analysis.footprints.dissolve_footprints",
+        "tatc.analysis.sample_field",
+        "tatc.analysis.sampling_error_variance",
+        "tatc.analysis.sufficiency.compare_sampled_means",
+        "tatc.analysis.sufficiency.compute_local_time_coverage",
+        "tatc.analysis.sufficiency.compute_revisit_statistics",
+        "tatc.analysis.sufficiency.estimate_sampling_error",
+        "tatc.analysis.sufficiency.sample_field",
+        "tatc.analysis.sufficiency.sampling_error_variance",
+        "tatc.analysis.surface_track.collect_platform_track",
+        "tatc.analysis.surface_track.collect_surface_track",
+        "tatc.analysis.surface_track.compute_platform_track",
+        "tatc.analysis.surface_track.compute_surface_track",
+        "tatc.catalog.RadarNetwork",
+        "tatc.catalog.SYSTEM_STANDARD_VERSION",
+        "tatc.catalog.SatelliteSystem",
+        "tatc.catalog.Spacecraft",
+        "tatc.catalog.SurfaceNetwork",
+        "tatc.catalog.SystemClass",
+        "tatc.catalog.SystemEntry",
+        "tatc.catalog.SystemGrade",
+        "tatc.catalog.build_payload",
+        "tatc.catalog.clear_cache",
+        "tatc.catalog.get_spacecraft",
+        "tatc.catalog.get_spacecraft_system",
+        "tatc.catalog.get_system",
+        "tatc.catalog.get_system_ids",
+        "tatc.catalog.list_systems",
+        "tatc.catalog.loader.build_payload",
+        "tatc.catalog.loader.clear_cache",
+        "tatc.catalog.loader.get_spacecraft",
+        "tatc.catalog.loader.get_spacecraft_system",
+        "tatc.catalog.loader.get_system",
+        "tatc.catalog.loader.get_system_ids",
+        "tatc.catalog.loader.list_systems",
+        "tatc.catalog.records.ConfigurationRecord",
+        "tatc.catalog.records.Metric",
+        "tatc.catalog.records.Period",
+        "tatc.catalog.records.Transfer",
+        "tatc.catalog.records.ValidationRecord",
+        "tatc.catalog.records.format_period",
+        "tatc.catalog.records.get_period_days",
+        "tatc.catalog.schemas.AllSoundings",
+        "tatc.catalog.schemas.Configuration.get_holdout_gap",
+        "tatc.catalog.schemas.Configuration.serves",
+        "tatc.catalog.schemas.InstrumentEntry.get_spacecraft",
+        "tatc.catalog.schemas.InstrumentEntry.get_variants",
+        "tatc.catalog.schemas.InstrumentEntry.select_configuration",
+        "tatc.catalog.schemas.InstrumentPayload.to_satellite",
+        "tatc.catalog.schemas.LimbScan",
+        "tatc.catalog.schemas.LimbScan.collect_observations",
+        "tatc.catalog.schemas.LimbScan.get_scan_times",
+        "tatc.catalog.schemas.Occultation",
+        "tatc.catalog.schemas.Occultation.collect_observations",
+        "tatc.catalog.schemas.Occultation.get_transmitters",
+        "tatc.catalog.schemas.ScanStart",
+        "tatc.catalog.standard.ConfigurationValidation",
+        "tatc.catalog.standard.ConfigurationValidation.gaps",
+        "tatc.catalog.standard.EntryValidation",
+        "tatc.catalog.standard.EntryValidation.gaps",
+        "tatc.catalog.standard.EntryValidation.to_frame",
+        "tatc.catalog.standard.Gate.format_limit",
+        "tatc.catalog.standard.Gate.format_value",
+        "tatc.catalog.standard.GateResult",
+        "tatc.catalog.standard.GateResult.gap",
+        "tatc.catalog.standard.GateResult.passed",
+        "tatc.catalog.standard.Tier.rank",
+        "tatc.catalog.standard.evaluate_entry",
+        "tatc.catalog.standard.is_compatible",
+        "tatc.catalog.standard.serves",
+        "tatc.catalog.system_orbits.CatalogOrbit",
+        "tatc.catalog.system_orbits.GeostationarySlot",
+        "tatc.catalog.system_orbits.GeostationarySlot.build",
+        "tatc.catalog.system_orbits.GeostationarySlot.describe",
+        "tatc.catalog.system_orbits.InclinedPlane",
+        "tatc.catalog.system_orbits.InclinedPlane.build",
+        "tatc.catalog.system_orbits.InclinedPlane.describe",
+        "tatc.catalog.system_orbits.RepeatGroundTrack",
+        "tatc.catalog.system_orbits.RepeatGroundTrack.build",
+        "tatc.catalog.system_orbits.RepeatGroundTrack.describe",
+        "tatc.catalog.system_orbits.SunSynchronousPlane",
+        "tatc.catalog.system_orbits.SunSynchronousPlane.build",
+        "tatc.catalog.system_orbits.SunSynchronousPlane.describe",
+        "tatc.catalog.system_orbits.describe_orbit",
+        "tatc.catalog.system_orbits.get_orbit_values",
+        "tatc.catalog.system_schemas.AnySystem",
+        "tatc.catalog.system_schemas.OrbitConfiguration",
+        "tatc.catalog.system_schemas.OrbitConfiguration.build_orbits",
+        "tatc.catalog.system_schemas.OrbitConfiguration.get_content",
+        "tatc.catalog.system_schemas.OrbitConfiguration.get_fitted",
+        "tatc.catalog.system_schemas.OrbitConfiguration.get_relative_values",
+        "tatc.catalog.system_schemas.OrbitConfiguration.get_tested_platforms",
+        "tatc.catalog.system_schemas.RadarConfiguration",
+        "tatc.catalog.system_schemas.RadarConfiguration.get_content",
+        "tatc.catalog.system_schemas.RadarConfiguration.get_fitted",
+        "tatc.catalog.system_schemas.RadarNetwork",
+        "tatc.catalog.system_schemas.RadarNetwork.build",
+        "tatc.catalog.system_schemas.SatelliteSystem",
+        "tatc.catalog.system_schemas.SatelliteSystem.build",
+        "tatc.catalog.system_schemas.SatelliteSystem.get_default_members",
+        "tatc.catalog.system_schemas.SatelliteSystem.get_member_names",
+        "tatc.catalog.system_schemas.SatelliteSystem.get_payload_references",
+        "tatc.catalog.system_schemas.SatelliteSystem.get_spacecraft",
+        "tatc.catalog.system_schemas.Spacecraft",
+        "tatc.catalog.system_schemas.StationTable",
+        "tatc.catalog.system_schemas.StationTable.digest",
+        "tatc.catalog.system_schemas.StationTable.load",
+        "tatc.catalog.system_schemas.SurfaceConfiguration",
+        "tatc.catalog.system_schemas.SurfaceConfiguration.get_content",
+        "tatc.catalog.system_schemas.SurfaceConfiguration.get_fitted",
+        "tatc.catalog.system_schemas.SurfaceNetwork",
+        "tatc.catalog.system_schemas.SurfaceNetwork.build",
+        "tatc.catalog.system_schemas.SystemEntry",
+        "tatc.catalog.system_schemas.SystemEntry.get_default_members",
+        "tatc.catalog.system_schemas.SystemEntry.get_digest",
+        "tatc.catalog.system_schemas.SystemEntry.get_holdout_gap",
+        "tatc.catalog.system_schemas.SystemEntry.get_member_id",
+        "tatc.catalog.system_schemas.SystemEntry.get_member_names",
+        "tatc.catalog.system_schemas.SystemEntry.get_members",
+        "tatc.catalog.system_schemas.SystemEntry.select_configuration",
+        "tatc.catalog.system_schemas.SystemEntry.summarize",
+        "tatc.catalog.system_schemas.SystemEntry.validation",
+        "tatc.catalog.system_schemas.parse_system",
+        "tatc.catalog.system_standard.SystemClass",
+        "tatc.catalog.system_standard.SystemClass.is_satellite",
+        "tatc.catalog.system_standard.SystemGrade",
+        "tatc.catalog.system_standard.evaluate_system",
+        "tatc.catalog.system_standard.get_orbit_type",
+        "tatc.catalog.system_standard.get_required_system_grades",
+        "tatc.catalog.system_standard.get_system_gates",
+        "tatc.catalog.system_standard.serves_system",
+        "tatc.preprocess.airborne.aircraft_from_hyplan",
+        "tatc.preprocess.airborne.estimate_attitude",
+        "tatc.preprocess.airborne.instrument_from_sensor",
+        "tatc.preprocess.airborne.sample_flight_plan",
+        "tatc.preprocess.airborne.states_from_iwg1",
+        "tatc.preprocess.airborne.trajectory_from_waypoints",
+        "tatc.preprocess.aircraft_from_hyplan",
+        "tatc.preprocess.estimate_attitude",
+        "tatc.preprocess.instrument_from_sensor",
+        "tatc.preprocess.sample_flight_plan",
+        "tatc.preprocess.states_from_iwg1",
+        "tatc.preprocess.trajectory_from_waypoints",
+        "tatc.schemas.Aircraft",
+        "tatc.schemas.AllPlatforms",
+        "tatc.schemas.InSituInstrument",
+        "tatc.schemas.RepeatGroundTrackOrbit",
+        "tatc.schemas.Trajectory",
+        "tatc.schemas.air.Aircraft",
+        "tatc.schemas.air.Trajectory",
+        "tatc.schemas.air.aircraft.Aircraft",
+        "tatc.schemas.air.aircraft.Aircraft.check_instruments",
+        "tatc.schemas.air.aircraft.Aircraft.get_instrument",
+        "tatc.schemas.air.aircraft.Aircraft.get_track",
+        "tatc.schemas.air.trajectory.Finite",
+        "tatc.schemas.air.trajectory.Latitude",
+        "tatc.schemas.air.trajectory.Longitude",
+        "tatc.schemas.air.trajectory.Speed",
+        "tatc.schemas.air.trajectory.Trajectory",
+        "tatc.schemas.air.trajectory.Trajectory.check_states",
+        "tatc.schemas.air.trajectory.Trajectory.contains",
+        "tatc.schemas.air.trajectory.Trajectory.from_dataframe",
+        "tatc.schemas.air.trajectory.Trajectory.from_waypoints",
+        "tatc.schemas.air.trajectory.Trajectory.get_angles",
+        "tatc.schemas.air.trajectory.Trajectory.get_orbit_track_at_time",
+        "tatc.schemas.air.trajectory.Trajectory.has_attitude",
+        "tatc.schemas.instrument.InSituInstrument",
+        "tatc.schemas.instrument.in_situ.InSituInstrument",
+        "tatc.schemas.instrument.in_situ.InSituInstrument.compute_footprint",
+        "tatc.schemas.instrument.in_situ.InSituInstrument.compute_footprint_center",
+        "tatc.schemas.instrument.in_situ.InSituInstrument.get_swath_width",
+        "tatc.schemas.orbit.AscendingNode",
+        "tatc.schemas.orbit.RepeatGroundTrackOrbit",
+        "tatc.schemas.orbit.gp.GeneralPerturbationsOrbit.get_ascending_nodes",
+        "tatc.schemas.orbit.repeat_ground_track.AscendingNode",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_derived_orbit",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_eccentricity",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_epoch",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_inclination",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_local_time_ascending_node",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_mean_altitude",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_mean_anomaly",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_mean_motion",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_orbit_period",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_perigee_argument",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_right_ascension_ascending_node",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_semimajor_axis",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.get_true_anomaly",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.is_sun_synchronous",
+        "tatc.schemas.orbit.repeat_ground_track.RepeatGroundTrackOrbit.to_gp_orbit",
+        "tatc.schemas.space.satellite.Satellite.get_track",
+        "tatc.schemas.surface.platform.SurfacePlatform.get_instrument",
+        "tatc.schemas.surface.radar.RadarStation.get_altitude",
+        "tatc.schemas.surface.radar.RadarStation.get_track",
+        "tatc.tradespace.Across",
+        "tatc.tradespace.Attribution",
+        "tatc.tradespace.Bathtub",
+        "tatc.tradespace.COLORS",
+        "tatc.tradespace.Categorical",
+        "tatc.tradespace.Choice",
+        "tatc.tradespace.Component",
+        "tatc.tradespace.Confirmation",
+        "tatc.tradespace.CostModel",
+        "tatc.tradespace.Criteria",
+        "tatc.tradespace.DeploymentSchedule",
+        "tatc.tradespace.Derived",
+        "tatc.tradespace.Design",
+        "tatc.tradespace.DesignSpace",
+        "tatc.tradespace.Exponential",
+        "tatc.tradespace.ExponentialUtility",
+        "tatc.tradespace.FailureModel",
+        "tatc.tradespace.Failures",
+        "tatc.tradespace.Fixed",
+        "tatc.tradespace.GRAY",
+        "tatc.tradespace.INK",
+        "tatc.tradespace.Infeasible",
+        "tatc.tradespace.Integer",
+        "tatc.tradespace.LaunchCost",
+        "tatc.tradespace.LinearUtility",
+        "tatc.tradespace.Maximum",
+        "tatc.tradespace.Mean",
+        "tatc.tradespace.Minimum",
+        "tatc.tradespace.MissionPlan",
+        "tatc.tradespace.ObservationStudy",
+        "tatc.tradespace.Observations",
+        "tatc.tradespace.OperationsCost",
+        "tatc.tradespace.Piecewise",
+        "tatc.tradespace.PiecewiseUtility",
+        "tatc.tradespace.Probability",
+        "tatc.tradespace.Quantile",
+        "tatc.tradespace.Real",
+        "tatc.tradespace.Refinement",
+        "tatc.tradespace.Repeat",
+        "tatc.tradespace.Requirement",
+        "tatc.tradespace.RestorationPolicy",
+        "tatc.tradespace.ResultStore",
+        "tatc.tradespace.SatelliteCache",
+        "tatc.tradespace.SatelliteCost",
+        "tatc.tradespace.Screening",
+        "tatc.tradespace.Search",
+        "tatc.tradespace.Stage",
+        "tatc.tradespace.StandardDeviation",
+        "tatc.tradespace.Statistic",
+        "tatc.tradespace.Study",
+        "tatc.tradespace.Targets",
+        "tatc.tradespace.Triangular",
+        "tatc.tradespace.Uncertain",
+        "tatc.tradespace.Utility",
+        "tatc.tradespace.Weibull",
+        "tatc.tradespace.attribute_variance",
+        "tatc.tradespace.attribution.Attribution",
+        "tatc.tradespace.attribution.Attribution.differences",
+        "tatc.tradespace.attribution.Attribution.summary",
+        "tatc.tradespace.attribution.Attribution.summary_of",
+        "tatc.tradespace.attribution.attribute_variance",
+        "tatc.tradespace.build_constellation",
+        "tatc.tradespace.cache.SatelliteCache",
+        "tatc.tradespace.cache.SatelliteCache.clear_memory",
+        "tatc.tradespace.cache.SatelliteCache.folder",
+        "tatc.tradespace.cache.SatelliteCache.prune",
+        "tatc.tradespace.cache.get_satellite_key",
+        "tatc.tradespace.comparison.exceedance",
+        "tatc.tradespace.configure",
+        "tatc.tradespace.confirm",
+        "tatc.tradespace.confirmation.Confirmation",
+        "tatc.tradespace.confirmation.Confirmation.optimism",
+        "tatc.tradespace.confirmation.confirm",
+        "tatc.tradespace.constellations.Layout",
+        "tatc.tradespace.constellations.Layout.build",
+        "tatc.tradespace.constellations.Layout.describe",
+        "tatc.tradespace.constellations.Layout.names",
+        "tatc.tradespace.constellations.Layout.orbits",
+        "tatc.tradespace.constellations.Layout.planes",
+        "tatc.tradespace.constellations.Layout.satellites",
+        "tatc.tradespace.constellations.Layouts",
+        "tatc.tradespace.constellations.Layouts.describe",
+        "tatc.tradespace.constellations.Layouts.names",
+        "tatc.tradespace.constellations.Layouts.orbits",
+        "tatc.tradespace.constellations.Layouts.planes",
+        "tatc.tradespace.constellations.MOGLayout",
+        "tatc.tradespace.constellations.MOGLayout.describe",
+        "tatc.tradespace.constellations.MOGLayout.planes",
+        "tatc.tradespace.constellations.Payload",
+        "tatc.tradespace.constellations.Plane",
+        "tatc.tradespace.constellations.PlanesLayout",
+        "tatc.tradespace.constellations.PlanesLayout.describe",
+        "tatc.tradespace.constellations.SOCLayout",
+        "tatc.tradespace.constellations.SOCLayout.describe",
+        "tatc.tradespace.constellations.SOCLayout.planes",
+        "tatc.tradespace.constellations.SSOPlanesLayout",
+        "tatc.tradespace.constellations.SSOPlanesLayout.describe",
+        "tatc.tradespace.constellations.WalkerLayout",
+        "tatc.tradespace.constellations.WalkerLayout.describe",
+        "tatc.tradespace.constellations.WalkerLayout.planes",
+        "tatc.tradespace.constellations.build_constellation",
+        "tatc.tradespace.constellations.count_planes",
+        "tatc.tradespace.constellations.count_satellites",
+        "tatc.tradespace.constellations.hours_to_time",
+        "tatc.tradespace.constellations.layout_of",
+        "tatc.tradespace.constellations.mog_space",
+        "tatc.tradespace.constellations.plane_sizes",
+        "tatc.tradespace.constellations.planes_space",
+        "tatc.tradespace.constellations.remove_failures",
+        "tatc.tradespace.constellations.soc_space",
+        "tatc.tradespace.constellations.sso_planes_space",
+        "tatc.tradespace.constellations.walker_space",
+        "tatc.tradespace.cost.Component",
+        "tatc.tradespace.cost.Component.factor",
+        "tatc.tradespace.cost.Component.uncertain",
+        "tatc.tradespace.cost.CostEstimate",
+        "tatc.tradespace.cost.CostEstimate.annual",
+        "tatc.tradespace.cost.CostEstimate.metrics",
+        "tatc.tradespace.cost.CostEstimate.present_value",
+        "tatc.tradespace.cost.CostEstimate.total",
+        "tatc.tradespace.cost.CostModel",
+        "tatc.tradespace.cost.CostModel.discount",
+        "tatc.tradespace.cost.CostModel.draw",
+        "tatc.tradespace.cost.CostModel.estimate",
+        "tatc.tradespace.cost.CostModel.satellite_cost_of",
+        "tatc.tradespace.cost.CostModel.score_names",
+        "tatc.tradespace.cost.Growth",
+        "tatc.tradespace.cost.LaunchCost",
+        "tatc.tradespace.cost.OperationsCost",
+        "tatc.tradespace.cost.SatelliteCost",
+        "tatc.tradespace.cost.SatelliteCost.blocks",
+        "tatc.tradespace.cost.SatelliteCost.production",
+        "tatc.tradespace.cost.SatelliteCost.total_development",
+        "tatc.tradespace.cost.SatelliteCost.total_first_unit",
+        "tatc.tradespace.cost.Triangular",
+        "tatc.tradespace.cost.Triangular.mean",
+        "tatc.tradespace.cost.Triangular.ppf",
+        "tatc.tradespace.cost.Triangular.std",
+        "tatc.tradespace.cost.risk_space",
+        "tatc.tradespace.count_planes",
+        "tatc.tradespace.count_satellites",
+        "tatc.tradespace.criteria.Across",
+        "tatc.tradespace.criteria.Criteria",
+        "tatc.tradespace.criteria.Criteria.metrics",
+        "tatc.tradespace.criteria.Criteria.names",
+        "tatc.tradespace.criteria.Requirement",
+        "tatc.tradespace.criteria.Requirement.met",
+        "tatc.tradespace.criteria.Requirement.violation",
+        "tatc.tradespace.criteria.Tolerance",
+        "tatc.tradespace.deployment.Deployment",
+        "tatc.tradespace.deployment.Deployment.begin",
+        "tatc.tradespace.deployment.Deployment.deployed",
+        "tatc.tradespace.deployment.Deployment.end",
+        "tatc.tradespace.deployment.Deployment.phases",
+        "tatc.tradespace.deployment.Deployment.planned",
+        "tatc.tradespace.deployment.Deployment.simulate",
+        "tatc.tradespace.deployment.Deployment.simulate_many",
+        "tatc.tradespace.deployment.Deployment.units",
+        "tatc.tradespace.deployment.DeploymentSchedule",
+        "tatc.tradespace.deployment.DeploymentSchedule.launches_of",
+        "tatc.tradespace.deployment.DeploymentSchedule.plan",
+        "tatc.tradespace.deployment.Stage",
+        "tatc.tradespace.dominance.dominated",
+        "tatc.tradespace.dominance.dominated_by",
+        "tatc.tradespace.dominance.dominated_plain",
+        "tatc.tradespace.dominance.efficient",
+        "tatc.tradespace.events.Launch",
+        "tatc.tradespace.events.PlannedPlane",
+        "tatc.tradespace.events.Production",
+        "tatc.tradespace.exceedance",
+        "tatc.tradespace.expectations.ExactExpectationsError",
+        "tatc.tradespace.expectations.exact_expectations",
+        "tatc.tradespace.failures.Bathtub",
+        "tatc.tradespace.failures.Bathtub.causes",
+        "tatc.tradespace.failures.Bathtub.cumulative_hazard",
+        "tatc.tradespace.failures.Bathtub.dimensions",
+        "tatc.tradespace.failures.Bathtub.from_uniform",
+        "tatc.tradespace.failures.Bathtub.hazard",
+        "tatc.tradespace.failures.Exponential",
+        "tatc.tradespace.failures.Exponential.cumulative_hazard",
+        "tatc.tradespace.failures.Exponential.from_uniform",
+        "tatc.tradespace.failures.Exponential.hazard",
+        "tatc.tradespace.failures.FailureModel",
+        "tatc.tradespace.failures.FailureModel.life_of",
+        "tatc.tradespace.failures.Lifetime",
+        "tatc.tradespace.failures.Lifetime.cumulative_hazard",
+        "tatc.tradespace.failures.Lifetime.dimensions",
+        "tatc.tradespace.failures.Lifetime.from_uniform",
+        "tatc.tradespace.failures.Lifetime.hazard",
+        "tatc.tradespace.failures.Lifetime.sample",
+        "tatc.tradespace.failures.Lifetime.stressed",
+        "tatc.tradespace.failures.Lifetime.survival",
+        "tatc.tradespace.failures.Piecewise",
+        "tatc.tradespace.failures.Piecewise.cumulative_hazard",
+        "tatc.tradespace.failures.Piecewise.from_uniform",
+        "tatc.tradespace.failures.Piecewise.hazard",
+        "tatc.tradespace.failures.RestorationPolicy",
+        "tatc.tradespace.failures.RestorationPolicy.ground_spares_of",
+        "tatc.tradespace.failures.RestorationPolicy.orbit_spares_of",
+        "tatc.tradespace.failures.Weibull",
+        "tatc.tradespace.failures.Weibull.cumulative_hazard",
+        "tatc.tradespace.failures.Weibull.from_uniform",
+        "tatc.tradespace.failures.Weibull.hazard",
+        "tatc.tradespace.failures.policy_space",
+        "tatc.tradespace.fingerprint.compare_definitions",
+        "tatc.tradespace.fingerprint.describe",
+        "tatc.tradespace.fingerprint.get_definition",
+        "tatc.tradespace.fingerprint.get_fingerprint",
+        "tatc.tradespace.fingerprint.warn_stale",
+        "tatc.tradespace.hashing.canonical",
+        "tatc.tradespace.hashing.digest",
+        "tatc.tradespace.histories.allocate_histories",
+        "tatc.tradespace.histories.evaluate_histories",
+        "tatc.tradespace.histories.summarize_histories",
+        "tatc.tradespace.hypervolume",
+        "tatc.tradespace.hypervolume_progress",
+        "tatc.tradespace.layout_of",
+        "tatc.tradespace.main_effects",
+        "tatc.tradespace.memory.Forgetful",
+        "tatc.tradespace.mission.Capability",
+        "tatc.tradespace.mission.Capability.evaluate",
+        "tatc.tradespace.mission.Decision",
+        "tatc.tradespace.mission.Decision.capability",
+        "tatc.tradespace.mission.Decision.since_launch",
+        "tatc.tradespace.mission.Failure",
+        "tatc.tradespace.mission.Mission",
+        "tatc.tradespace.mission.Mission.capability",
+        "tatc.tradespace.mission.Mission.estimate",
+        "tatc.tradespace.mission.Mission.histories",
+        "tatc.tradespace.mission.Mission.phases",
+        "tatc.tradespace.mission.MissionHistory",
+        "tatc.tradespace.mission.MissionHistory.begin",
+        "tatc.tradespace.mission.MissionHistory.deployed",
+        "tatc.tradespace.mission.MissionHistory.development",
+        "tatc.tradespace.mission.MissionHistory.end",
+        "tatc.tradespace.mission.MissionHistory.in_orbit",
+        "tatc.tradespace.mission.MissionHistory.masses",
+        "tatc.tradespace.mission.MissionHistory.metrics",
+        "tatc.tradespace.mission.MissionHistory.phases",
+        "tatc.tradespace.mission.MissionHistory.planes",
+        "tatc.tradespace.mission.MissionHistory.schedule",
+        "tatc.tradespace.mission.Phase",
+        "tatc.tradespace.mission.Phase.duration",
+        "tatc.tradespace.mission.PhaseCache",
+        "tatc.tradespace.mission.PhaseCache.clear",
+        "tatc.tradespace.mission.Restoration",
+        "tatc.tradespace.mission.evaluate_phases",
+        "tatc.tradespace.mission.summarize_phases",
+        "tatc.tradespace.mog_space",
+        "tatc.tradespace.nodes.Bound",
+        "tatc.tradespace.nodes.Categorical",
+        "tatc.tradespace.nodes.Categorical.domain",
+        "tatc.tradespace.nodes.Choice",
+        "tatc.tradespace.nodes.Derived",
+        "tatc.tradespace.nodes.Fixed",
+        "tatc.tradespace.nodes.Group",
+        "tatc.tradespace.nodes.Infeasible",
+        "tatc.tradespace.nodes.Integer",
+        "tatc.tradespace.nodes.Integer.domain",
+        "tatc.tradespace.nodes.Node",
+        "tatc.tradespace.nodes.Real",
+        "tatc.tradespace.nodes.Real.domain",
+        "tatc.tradespace.nodes.Repeat",
+        "tatc.tradespace.nodes.Uncertain",
+        "tatc.tradespace.nodes.Uncertain.choice",
+        "tatc.tradespace.nodes.Uncertain.normal",
+        "tatc.tradespace.nodes.Uncertain.seed",
+        "tatc.tradespace.nodes.Uncertain.triangular",
+        "tatc.tradespace.nodes.Uncertain.uniform",
+        "tatc.tradespace.nodes.Variable",
+        "tatc.tradespace.nodes.Variable.domain",
+        "tatc.tradespace.observations.ObservationStudy",
+        "tatc.tradespace.observations.ObservationStudy.mission_of",
+        "tatc.tradespace.observations.ObservationStudy.observations_of",
+        "tatc.tradespace.observations.ObservationStudy.prune",
+        "tatc.tradespace.observations.ObservationStudy.satellites_of",
+        "tatc.tradespace.observations.ObservationStudy.targets_of",
+        "tatc.tradespace.observations.Observations",
+        "tatc.tradespace.observations.Observations.end_of",
+        "tatc.tradespace.observations.Observations.prune",
+        "tatc.tradespace.observations.Observations.start_of",
+        "tatc.tradespace.observations.Targets",
+        "tatc.tradespace.optimization.Evaluations",
+        "tatc.tradespace.optimization.Evaluations.evaluate",
+        "tatc.tradespace.optimization.Evaluations.results",
+        "tatc.tradespace.optimization.Evaluations.search",
+        "tatc.tradespace.optimization.Evaluations.worst",
+        "tatc.tradespace.optimization.Search",
+        "tatc.tradespace.optimization.make_pymoo_problem",
+        "tatc.tradespace.optimization.optimize_optuna",
+        "tatc.tradespace.optimization.optimize_pymoo",
+        "tatc.tradespace.optimize_optuna",
+        "tatc.tradespace.optimize_pymoo",
+        "tatc.tradespace.pareto.hypervolume",
+        "tatc.tradespace.pareto.hypervolume_progress",
+        "tatc.tradespace.pareto.pareto_front",
+        "tatc.tradespace.pareto.pareto_ranks",
+        "tatc.tradespace.pareto_front",
+        "tatc.tradespace.pareto_probability",
+        "tatc.tradespace.pareto_ranks",
+        "tatc.tradespace.planes_space",
+        "tatc.tradespace.plans.Failures",
+        "tatc.tradespace.plans.MissionPlan",
+        "tatc.tradespace.plans.MissionPlan.plan_mission",
+        "tatc.tradespace.plot_designs",
+        "tatc.tradespace.plot_exceedance",
+        "tatc.tradespace.plot_means",
+        "tatc.tradespace.plot_progress",
+        "tatc.tradespace.plot_shares",
+        "tatc.tradespace.plotting.plot_designs",
+        "tatc.tradespace.plotting.plot_exceedance",
+        "tatc.tradespace.plotting.plot_means",
+        "tatc.tradespace.plotting.plot_progress",
+        "tatc.tradespace.plotting.plot_shares",
+        "tatc.tradespace.plotting.style_axes",
+        "tatc.tradespace.plotting.use_style",
+        "tatc.tradespace.policy_space",
+        "tatc.tradespace.references.Reference",
+        "tatc.tradespace.references.configure",
+        "tatc.tradespace.references.value_of",
+        "tatc.tradespace.refine",
+        "tatc.tradespace.refinement.Refinement",
+        "tatc.tradespace.refinement.Refinement.evaluations",
+        "tatc.tradespace.refinement.refine",
+        "tatc.tradespace.risk_space",
+        "tatc.tradespace.robustness",
+        "tatc.tradespace.scenarios.robustness",
+        "tatc.tradespace.screen",
+        "tatc.tradespace.screening.Screening",
+        "tatc.tradespace.screening.screen",
+        "tatc.tradespace.sensitivity",
+        "tatc.tradespace.sensitivity.main_effects",
+        "tatc.tradespace.sensitivity.sensitivity",
+        "tatc.tradespace.soc_space",
+        "tatc.tradespace.space.Design",
+        "tatc.tradespace.space.Design.flat",
+        "tatc.tradespace.space.Design.realize",
+        "tatc.tradespace.space.Design.scenario",
+        "tatc.tradespace.space.Design.uncertain_values",
+        "tatc.tradespace.space.Design.values",
+        "tatc.tradespace.space.DesignSpace",
+        "tatc.tradespace.space.DesignSpace.design",
+        "tatc.tradespace.space.DesignSpace.designs_of",
+        "tatc.tradespace.space.DesignSpace.enumerate",
+        "tatc.tradespace.space.DesignSpace.extend",
+        "tatc.tradespace.space.DesignSpace.sample",
+        "tatc.tradespace.space.DesignSpace.size",
+        "tatc.tradespace.space.DesignSpace.uncertain_paths",
+        "tatc.tradespace.sso_planes_space",
+        "tatc.tradespace.statistics.Maximum",
+        "tatc.tradespace.statistics.Maximum.name",
+        "tatc.tradespace.statistics.Maximum.reduce",
+        "tatc.tradespace.statistics.Mean",
+        "tatc.tradespace.statistics.Mean.reduce",
+        "tatc.tradespace.statistics.Minimum",
+        "tatc.tradespace.statistics.Minimum.name",
+        "tatc.tradespace.statistics.Minimum.reduce",
+        "tatc.tradespace.statistics.Probability",
+        "tatc.tradespace.statistics.Probability.name",
+        "tatc.tradespace.statistics.Probability.reduce",
+        "tatc.tradespace.statistics.Quantile",
+        "tatc.tradespace.statistics.Quantile.name",
+        "tatc.tradespace.statistics.Quantile.reduce",
+        "tatc.tradespace.statistics.StandardDeviation",
+        "tatc.tradespace.statistics.StandardDeviation.name",
+        "tatc.tradespace.statistics.StandardDeviation.reduce",
+        "tatc.tradespace.statistics.Statistic",
+        "tatc.tradespace.statistics.Statistic.columns",
+        "tatc.tradespace.statistics.Statistic.metric",
+        "tatc.tradespace.statistics.Statistic.name",
+        "tatc.tradespace.statistics.Statistic.reduce",
+        "tatc.tradespace.statistics.Statistic.values_of",
+        "tatc.tradespace.store.ResultStore",
+        "tatc.tradespace.store.ResultStore.clear",
+        "tatc.tradespace.study.Study",
+        "tatc.tradespace.study.Study.definition",
+        "tatc.tradespace.study.Study.fingerprint",
+        "tatc.tradespace.study.Study.prune",
+        "tatc.tradespace.study.Study.realize",
+        "tatc.tradespace.study.Study.replace",
+        "tatc.tradespace.study.Study.run",
+        "tatc.tradespace.study.Study.workers",
+        "tatc.tradespace.style_axes",
+        "tatc.tradespace.summarize",
+        "tatc.tradespace.summary.pareto_probability",
+        "tatc.tradespace.summary.summarize",
+        "tatc.tradespace.tables.check_records",
+        "tatc.tradespace.tables.check_summary",
+        "tatc.tradespace.tables.design_values",
+        "tatc.tradespace.tables.draw_resamples",
+        "tatc.tradespace.tables.efficient_keys",
+        "tatc.tradespace.tables.feasible_records",
+        "tatc.tradespace.tables.groups",
+        "tatc.tradespace.tables.matrices",
+        "tatc.tradespace.tables.names",
+        "tatc.tradespace.tables.value_columns",
+        "tatc.tradespace.tables.with_values",
+        "tatc.tradespace.use_style",
+        "tatc.tradespace.utility.ExponentialUtility",
+        "tatc.tradespace.utility.LinearUtility",
+        "tatc.tradespace.utility.PiecewiseUtility",
+        "tatc.tradespace.utility.Utility",
+        "tatc.tradespace.utility.Utility.columns",
+        "tatc.tradespace.utility.Utility.evaluate",
+        "tatc.tradespace.utility.Utility.scaling",
+        "tatc.tradespace.value_of",
+        "tatc.tradespace.values.ChoiceValues",
+        "tatc.tradespace.values.ChoiceValues.choice",
+        "tatc.tradespace.values.ChoiceValues.value",
+        "tatc.tradespace.values.RepeatValues",
+        "tatc.tradespace.values.RepeatValues.count",
+        "tatc.tradespace.values.Scope",
+        "tatc.tradespace.values.Scope.get",
+        "tatc.tradespace.values.Scope.push",
+        "tatc.tradespace.values.Values",
+        "tatc.tradespace.values.generic_path",
+        "tatc.tradespace.values.is_number",
+        "tatc.tradespace.walker_space",
+        "tatc.utils.compute_ascending_argument_of_latitude",
+        "tatc.utils.compute_geoid_height",
+        "tatc.utils.compute_subsolar_latitude",
+        "tatc.utils.geoid.compute_geoid_height",
+        "tatc.utils.glint.compute_subsolar_latitude",
+        "tatc.utils.orbital.compute_ascending_argument_of_latitude"
+      ],
+      "changed_ast_symbols": [
+        "tatc.analysis.coincidence.find_coincident_ground_track",
+        "tatc.analysis.coincidence.find_coincident_observations",
+        "tatc.analysis.collect_platform_track",
+        "tatc.analysis.compute_platform_track",
+        "tatc.analysis.coverage_metrics.aggregate_observations",
+        "tatc.analysis.coverage_metrics.grid_observations",
+        "tatc.analysis.coverage_metrics.reduce_observations",
+        "tatc.analysis.dop_sampling.compute_dop",
+        "tatc.analysis.feature_sampling.collect_feature_observations",
+        "tatc.analysis.ground_track.collect_ground_pixels",
+        "tatc.analysis.ground_track.collect_ground_track",
+        "tatc.analysis.ground_track.compute_ground_track",
+        "tatc.analysis.latency_sampling.collect_downlinks",
+        "tatc.analysis.latency_sampling.compute_latencies",
+        "tatc.analysis.latency_sampling.grid_latencies",
+        "tatc.analysis.latency_sampling.reduce_latencies",
+        "tatc.analysis.limb_sampling.collect_limb_observations",
+        "tatc.analysis.orbit_track.collect_orbit_track",
+        "tatc.analysis.point_sampling.collect_multi_observations",
+        "tatc.analysis.point_sampling.collect_observations",
+        "tatc.analysis.point_sampling.compute_access_periods",
+        "tatc.analysis.radar_track.collect_radar_track",
+        "tatc.analysis.radar_track.compute_radar_track",
+        "tatc.analysis.region_sampling.collect_multi_region_observations",
+        "tatc.analysis.region_sampling.collect_region_observations",
+        "tatc.analysis.region_sampling.compute_region_access_periods",
+        "tatc.analysis.sample_sizes.compute_sample_sizes",
+        "tatc.analysis.space_sampling.collect_space_observations",
+        "tatc.catalog.ConfigurationValidation",
+        "tatc.catalog.EntryValidation",
+        "tatc.catalog.GateResult",
+        "tatc.catalog.loader.list_entries",
+        "tatc.catalog.schemas.Configuration",
+        "tatc.catalog.schemas.Configuration.digest",
+        "tatc.catalog.schemas.InstrumentEntry",
+        "tatc.catalog.schemas.InstrumentEntry.build",
+        "tatc.catalog.schemas.InstrumentEntry.to_satellite",
+        "tatc.catalog.schemas.InstrumentEntry.validation",
+        "tatc.catalog.schemas.InstrumentPayload",
+        "tatc.catalog.schemas.InstrumentSpecification",
+        "tatc.catalog.schemas.Provenance",
+        "tatc.catalog.schemas.TiltSchedule",
+        "tatc.catalog.schemas.TiltSchedule.build_schedule",
+        "tatc.catalog.schemas.TiltSchedule.get_blind_intervals",
+        "tatc.catalog.schemas.TiltSchedule.get_pitch_angle_profile",
+        "tatc.catalog.schemas.TiltSchedule.get_switch_latitude",
+        "tatc.catalog.standard.Gate",
+        "tatc.catalog.standard.InstrumentClass",
+        "tatc.catalog.standard.Tier",
+        "tatc.catalog.standard.get_gates",
+        "tatc.catalog.standard.get_required_grades",
+        "tatc.generation.cells.generate_cells_uniform_angular_spacing",
+        "tatc.generation.cells.generate_cells_uniform_spacing",
+        "tatc.generation.points.generate_points_fibonacci_lattice",
+        "tatc.generation.points.generate_points_random",
+        "tatc.generation.points.generate_points_uniform_angular_distance",
+        "tatc.generation.points.generate_points_uniform_spacing",
+        "tatc.preprocess.terrain.add_local_incidence_angles",
+        "tatc.preprocess.terrain.compute_terrain_mask",
+        "tatc.preprocess.terrain.compute_terrain_mask_for_platform",
+        "tatc.preprocess.terrain.compute_terrain_mask_for_station",
+        "tatc.preprocess.terrain.sample_dem_elevation",
+        "tatc.schemas.attitude.Attitude",
+        "tatc.schemas.instrument.AllInstruments",
+        "tatc.schemas.instrument.pointed.PointedInstrument",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_footprint",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_footprint_center",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_projected_pixel_position",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_swept_footprints",
+        "tatc.schemas.instrument.pointed.PointedInstrument.is_in_field_of_view",
+        "tatc.schemas.orbit.AllOrbits",
+        "tatc.schemas.orbit.geosynchronous.GeosynchronousOrbit",
+        "tatc.schemas.orbit.gp.GeneralPerturbationsOrbit",
+        "tatc.schemas.orbit.gp_elements.GeneralPerturbationsElements",
+        "tatc.schemas.orbit.gp_elements.GeneralPerturbationsElements.get_repeat_element",
+        "tatc.schemas.space.base.SpaceSystem",
+        "tatc.schemas.space.satellite.Satellite",
+        "tatc.schemas.surface.platform.SurfacePlatform",
+        "tatc.schemas.surface.platform.SurfacePlatform.check_instruments",
+        "tatc.schemas.surface.platform.SurfacePlatform.compute_visible_region",
+        "tatc.schemas.surface.point.Point",
+        "tatc.schemas.surface.radar.RadarStation",
+        "tatc.schemas.surface.radar.RadarStation.compute_footprint",
+        "tatc.schemas.surface.radar.RadarStation.compute_ground_range_profile",
+        "tatc.schemas.surface.radar.RadarStation.compute_ground_ranges",
+        "tatc.utils.geometry.project_polygon_to_elevation",
+        "tatc.utils.observation.compute_local_incidence_angle",
+        "tatc.utils.projection.compute_footprint",
+        "tatc.utils.projection.compute_ground_sample_size",
+        "tatc.utils.projection.compute_projected_ray_position",
+        "tatc.utils.projection.compute_static_track",
+        "tatc.utils.projection.compute_swept_footprints",
+        "tatc.utils.projection.compute_view_angles",
+        "tatc.utils.projection.compute_view_tangents"
+      ],
+      "changed_signatures": [
+        "tatc.analysis.coincidence.find_coincident_ground_track",
+        "tatc.analysis.collect_platform_track",
+        "tatc.analysis.compute_platform_track",
+        "tatc.analysis.coverage_metrics.reduce_observations",
+        "tatc.analysis.dop_sampling.compute_dop",
+        "tatc.analysis.feature_sampling.collect_feature_observations",
+        "tatc.analysis.ground_track.collect_ground_pixels",
+        "tatc.analysis.ground_track.collect_ground_track",
+        "tatc.analysis.ground_track.compute_ground_track",
+        "tatc.analysis.latency_sampling.reduce_latencies",
+        "tatc.analysis.radar_track.collect_radar_track",
+        "tatc.analysis.radar_track.compute_radar_track",
+        "tatc.analysis.sample_sizes.compute_sample_sizes",
+        "tatc.analysis.space_sampling.collect_space_observations",
+        "tatc.catalog.ConfigurationValidation",
+        "tatc.catalog.EntryValidation",
+        "tatc.catalog.GateResult",
+        "tatc.catalog.loader.list_entries",
+        "tatc.catalog.schemas.InstrumentEntry.build",
+        "tatc.catalog.schemas.InstrumentEntry.to_satellite",
+        "tatc.catalog.schemas.TiltSchedule.build_schedule",
+        "tatc.catalog.schemas.TiltSchedule.get_blind_intervals",
+        "tatc.catalog.schemas.TiltSchedule.get_pitch_angle_profile",
+        "tatc.generation.points.generate_points_fibonacci_lattice",
+        "tatc.preprocess.terrain.compute_terrain_mask",
+        "tatc.preprocess.terrain.compute_terrain_mask_for_platform",
+        "tatc.preprocess.terrain.compute_terrain_mask_for_station",
+        "tatc.preprocess.terrain.sample_dem_elevation",
+        "tatc.schemas.instrument.AllInstruments",
+        "tatc.schemas.orbit.AllOrbits",
+        "tatc.utils.projection.compute_footprint",
+        "tatc.utils.projection.compute_ground_sample_size",
+        "tatc.utils.projection.compute_projected_ray_position",
+        "tatc.utils.projection.compute_swept_footprints",
+        "tatc.utils.projection.compute_view_angles",
+        "tatc.utils.projection.compute_view_tangents"
+      ],
+      "removed_symbols": [
+        "tatc.analysis.platform_track.collect_platform_track",
+        "tatc.analysis.platform_track.compute_platform_track",
+        "tatc.catalog.COMPATIBLE_VERSIONS",
+        "tatc.catalog.Configuration",
+        "tatc.catalog.ConfigurationRecord",
+        "tatc.catalog.DataProduct",
+        "tatc.catalog.Gate",
+        "tatc.catalog.InstrumentSpecification",
+        "tatc.catalog.MIN_HOLDOUT_GAP_DAYS",
+        "tatc.catalog.Metric",
+        "tatc.catalog.Platform",
+        "tatc.catalog.Provenance",
+        "tatc.catalog.TiltSchedule",
+        "tatc.catalog.ValidationRecord",
+        "tatc.catalog.get_gates",
+        "tatc.catalog.get_required_grades",
+        "tatc.catalog.get_subsolar_latitude",
+        "tatc.catalog.schemas.Configuration.is_fitted",
+        "tatc.catalog.schemas.ConfigurationRecord",
+        "tatc.catalog.schemas.ConfigurationValidation",
+        "tatc.catalog.schemas.EntryValidation",
+        "tatc.catalog.schemas.GateResult",
+        "tatc.catalog.schemas.GateResult.passed",
+        "tatc.catalog.schemas.Metric",
+        "tatc.catalog.schemas.Platform",
+        "tatc.catalog.schemas.ValidationRecord",
+        "tatc.catalog.schemas.get_subsolar_latitude"
+      ]
+    },
+    "stable_to_current_main": {
+      "added_symbols": [
+        "tatc.analysis.ArchitectureEvaluation",
+        "tatc.analysis.DataFlowResult",
+        "tatc.analysis.analyze_data_flow",
+        "tatc.analysis.architecture.ArchitectureEvaluation",
+        "tatc.analysis.architecture.ArchitectureEvaluation.add_one",
+        "tatc.analysis.architecture.ArchitectureEvaluation.leave_one_out",
+        "tatc.analysis.architecture.ArchitectureEvaluation.with_members",
+        "tatc.analysis.architecture.ArchitectureEvaluation.without_members",
+        "tatc.analysis.architecture.collect_platform_observations",
+        "tatc.analysis.architecture.evaluate_architecture",
+        "tatc.analysis.collect_platform_observations",
+        "tatc.analysis.collect_relay_contacts",
+        "tatc.analysis.compute_data_flow",
+        "tatc.analysis.compute_generation",
+        "tatc.analysis.compute_link_rates",
+        "tatc.analysis.compute_observation_quality",
+        "tatc.analysis.data_flow.DataFlowResult",
+        "tatc.analysis.data_flow.DataFlowResult.find",
+        "tatc.analysis.data_flow.DataFlowResult.satellites",
+        "tatc.analysis.data_flow.analyze_data_flow",
+        "tatc.analysis.data_flow.compute_data_flow",
+        "tatc.analysis.data_flow.compute_generation",
+        "tatc.analysis.data_flow.find_data_flow_downlinks",
+        "tatc.analysis.data_flow.is_data_flow_modeled",
+        "tatc.analysis.evaluate_architecture",
+        "tatc.analysis.field_sampling.sample_field",
+        "tatc.analysis.field_sampling.sample_profiles",
+        "tatc.analysis.find_data_flow_downlinks",
+        "tatc.analysis.get_generation_rate",
+        "tatc.analysis.is_data_flow_modeled",
+        "tatc.analysis.latency_sampling.collect_relay_contacts",
+        "tatc.analysis.link_sampling.compute_link_rates",
+        "tatc.analysis.link_sampling.get_generation_rate",
+        "tatc.analysis.link_sampling.sample_link_geometry",
+        "tatc.analysis.observation_quality.compute_observation_quality",
+        "tatc.analysis.observation_quality.simulate_observation_errors",
+        "tatc.analysis.sample_link_geometry",
+        "tatc.analysis.sample_profiles",
+        "tatc.analysis.simulate_observation_errors",
+        "tatc.catalog.GroundNetwork",
+        "tatc.catalog.schemas.InstrumentEntry.get_performance",
+        "tatc.catalog.schemas.InstrumentEntry.get_resources",
+        "tatc.catalog.schemas.InstrumentEntry.get_tier",
+        "tatc.catalog.schemas.PerformanceSpecification",
+        "tatc.catalog.schemas.PerformanceSpecification.to_performance",
+        "tatc.catalog.schemas.ReceiverSpecification",
+        "tatc.catalog.schemas.ReceiverSpecification.to_receiver",
+        "tatc.catalog.schemas.RelayServiceSpecification",
+        "tatc.catalog.schemas.RelayServiceSpecification.to_communications",
+        "tatc.catalog.schemas.ResourceSpecification",
+        "tatc.catalog.schemas.ResourceSpecification.to_resources",
+        "tatc.catalog.schemas.SpacecraftCommunicationsSpecification",
+        "tatc.catalog.schemas.SpacecraftCommunicationsSpecification.to_communications",
+        "tatc.catalog.schemas.SpacecraftResourceSpecification",
+        "tatc.catalog.schemas.SpacecraftResourceSpecification.to_resources",
+        "tatc.catalog.schemas.StationCommunicationsSpecification",
+        "tatc.catalog.schemas.StationCommunicationsSpecification.to_communications",
+        "tatc.catalog.schemas.TransmitterSpecification",
+        "tatc.catalog.schemas.TransmitterSpecification.to_transmitter",
+        "tatc.catalog.system_schemas.GroundConfiguration",
+        "tatc.catalog.system_schemas.GroundConfiguration.get_content",
+        "tatc.catalog.system_schemas.GroundConfiguration.get_fitted",
+        "tatc.catalog.system_schemas.GroundNetwork",
+        "tatc.catalog.system_schemas.GroundNetwork.build",
+        "tatc.catalog.system_schemas.SatelliteSystem.build_relay",
+        "tatc.catalog.system_schemas.SystemEntry.get_tier",
+        "tatc.export",
+        "tatc.export.cf.to_cf_netcdf",
+        "tatc.export.ioda.to_ioda",
+        "tatc.export.to_cf_netcdf",
+        "tatc.export.to_ioda",
+        "tatc.preprocess.features.find_features",
+        "tatc.preprocess.find_features",
+        "tatc.schemas.ActiveWindow",
+        "tatc.schemas.AllReceivers",
+        "tatc.schemas.AllTransmitters",
+        "tatc.schemas.Band",
+        "tatc.schemas.DataFlow",
+        "tatc.schemas.DataGeneration",
+        "tatc.schemas.InstrumentPerformance",
+        "tatc.schemas.InstrumentResources",
+        "tatc.schemas.LinkMode",
+        "tatc.schemas.Receiver",
+        "tatc.schemas.Relay",
+        "tatc.schemas.RelayCommunications",
+        "tatc.schemas.ShannonModem",
+        "tatc.schemas.SpacecraftCommunications",
+        "tatc.schemas.SpacecraftResources",
+        "tatc.schemas.StationCommunications",
+        "tatc.schemas.Transmitter",
+        "tatc.schemas.architecture.ActiveWindow",
+        "tatc.schemas.architecture.ActiveWindow.contains",
+        "tatc.schemas.architecture.ActiveWindow.overlap",
+        "tatc.schemas.architecture.Architecture.evaluate",
+        "tatc.schemas.architecture.Architecture.get_active_period",
+        "tatc.schemas.architecture.Architecture.get_member",
+        "tatc.schemas.architecture.Architecture.get_window",
+        "tatc.schemas.architecture.Architecture.is_active",
+        "tatc.schemas.architecture.Architecture.members",
+        "tatc.schemas.architecture.Architecture.merge",
+        "tatc.schemas.architecture.Architecture.platforms",
+        "tatc.schemas.architecture.Architecture.with_members",
+        "tatc.schemas.architecture.Architecture.without_members",
+        "tatc.schemas.architecture.Member",
+        "tatc.schemas.architecture.ObservingPlatform",
+        "tatc.schemas.architecture.Relay",
+        "tatc.schemas.communication.AllReceivers",
+        "tatc.schemas.communication.AllTransmitters",
+        "tatc.schemas.communication.Band",
+        "tatc.schemas.communication.DataFlow",
+        "tatc.schemas.communication.DataGeneration",
+        "tatc.schemas.communication.LinkMode",
+        "tatc.schemas.communication.Receiver",
+        "tatc.schemas.communication.Receiver.has_budget",
+        "tatc.schemas.communication.RelayCommunications",
+        "tatc.schemas.communication.ShannonModem",
+        "tatc.schemas.communication.SpacecraftCommunications",
+        "tatc.schemas.communication.StationCommunications",
+        "tatc.schemas.communication.Transmitter",
+        "tatc.schemas.communication.Transmitter.get_max_data_rate",
+        "tatc.schemas.communication.Transmitter.get_name",
+        "tatc.schemas.communication.Transmitter.has_budget",
+        "tatc.schemas.instrument.conical.ConicalInstrument.compute_sample_azimuth",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_sample_azimuth",
+        "tatc.schemas.resources.InstrumentPerformance",
+        "tatc.schemas.resources.InstrumentPerformance.get_ground_sample_distance",
+        "tatc.schemas.resources.InstrumentPerformance.get_noise_scale",
+        "tatc.schemas.resources.InstrumentPerformance.get_signal_to_noise_ratio",
+        "tatc.schemas.resources.InstrumentResources",
+        "tatc.schemas.resources.InstrumentResources.get_data_volume",
+        "tatc.schemas.resources.InstrumentResources.total",
+        "tatc.schemas.resources.SpacecraftResources",
+        "tatc.schemas.space.base.SpaceSystem.get_payload_resources",
+        "tatc.tradespace.BathtubLifetime",
+        "tatc.tradespace.ExponentialLifetime",
+        "tatc.tradespace.PiecewiseLifetime",
+        "tatc.tradespace.WeibullLifetime",
+        "tatc.tradespace.attribution.Share",
+        "tatc.tradespace.criteria.Direction",
+        "tatc.tradespace.criteria.Rule",
+        "tatc.tradespace.failures.BathtubLifetime",
+        "tatc.tradespace.failures.BathtubLifetime.causes",
+        "tatc.tradespace.failures.BathtubLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.BathtubLifetime.dimensions",
+        "tatc.tradespace.failures.BathtubLifetime.from_uniform",
+        "tatc.tradespace.failures.BathtubLifetime.hazard",
+        "tatc.tradespace.failures.ExponentialLifetime",
+        "tatc.tradespace.failures.ExponentialLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.ExponentialLifetime.from_uniform",
+        "tatc.tradespace.failures.ExponentialLifetime.hazard",
+        "tatc.tradespace.failures.PiecewiseLifetime",
+        "tatc.tradespace.failures.PiecewiseLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.PiecewiseLifetime.from_uniform",
+        "tatc.tradespace.failures.PiecewiseLifetime.hazard",
+        "tatc.tradespace.failures.WeibullLifetime",
+        "tatc.tradespace.failures.WeibullLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.WeibullLifetime.from_uniform",
+        "tatc.tradespace.failures.WeibullLifetime.hazard",
+        "tatc.tradespace.observations.ObservationStudy.architecture_of",
+        "tatc.tradespace.observations.ObservationStudy.evaluation_of",
+        "tatc.tradespace.observations.Observations.evaluate",
+        "tatc.tradespace.simulation.Sampling",
+        "tatc.tradespace.statistics.Operator",
+        "tatc.tradespace.utility.Form",
+        "tatc.tradespace.values.missing_value",
+        "tatc.tradespace.values.named",
+        "tatc.tradespace.values.suggestion",
+        "tatc.utils.BandDefaults",
+        "tatc.utils.compute_antenna_gain",
+        "tatc.utils.compute_atmospheric_loss",
+        "tatc.utils.compute_carrier_to_noise_density",
+        "tatc.utils.compute_free_space_path_loss",
+        "tatc.utils.compute_ground_sample_azimuth",
+        "tatc.utils.compute_incidence_angle",
+        "tatc.utils.compute_link_rate",
+        "tatc.utils.compute_mode_rate",
+        "tatc.utils.compute_shannon_rate",
+        "tatc.utils.get_band",
+        "tatc.utils.get_eirp",
+        "tatc.utils.get_frequency",
+        "tatc.utils.get_g_over_t",
+        "tatc.utils.get_link_modes",
+        "tatc.utils.link_budget.BandDefaults",
+        "tatc.utils.link_budget.compute_antenna_gain",
+        "tatc.utils.link_budget.compute_atmospheric_loss",
+        "tatc.utils.link_budget.compute_carrier_to_noise_density",
+        "tatc.utils.link_budget.compute_free_space_path_loss",
+        "tatc.utils.link_budget.compute_link_rate",
+        "tatc.utils.link_budget.compute_mode_rate",
+        "tatc.utils.link_budget.compute_shannon_rate",
+        "tatc.utils.link_budget.get_band",
+        "tatc.utils.link_budget.get_eirp",
+        "tatc.utils.link_budget.get_frequency",
+        "tatc.utils.link_budget.get_g_over_t",
+        "tatc.utils.link_budget.get_link_modes",
+        "tatc.utils.projection.ViewGeometry.is_scan",
+        "tatc.utils.projection.compute_ground_sample_azimuth",
+        "tatc.utils.projection.compute_incidence_angle"
+      ],
+      "changed_ast_symbols": [
+        "tatc.analysis.footprints.collect_footprint_observations",
+        "tatc.analysis.latency_sampling.compute_latencies",
+        "tatc.analysis.sample_field",
+        "tatc.analysis.sample_sizes.compute_sample_sizes",
+        "tatc.analysis.sufficiency.compare_sampled_means",
+        "tatc.analysis.sufficiency.estimate_sampling_error",
+        "tatc.catalog.loader.list_entries",
+        "tatc.catalog.loader.list_systems",
+        "tatc.catalog.schemas.Configuration",
+        "tatc.catalog.schemas.InstrumentEntry",
+        "tatc.catalog.schemas.InstrumentEntry.build",
+        "tatc.catalog.schemas.InstrumentPayload",
+        "tatc.catalog.schemas.InstrumentPayload.to_satellite",
+        "tatc.catalog.schemas.InstrumentSpecification",
+        "tatc.catalog.schemas.InstrumentSpecification.construct_instrument",
+        "tatc.catalog.standard.EntryValidation",
+        "tatc.catalog.standard.evaluate_entry",
+        "tatc.catalog.standard.get_required_grades",
+        "tatc.catalog.standard.is_compatible",
+        "tatc.catalog.system_schemas.AnySystem",
+        "tatc.catalog.system_schemas.SatelliteSystem",
+        "tatc.catalog.system_schemas.SatelliteSystem.build",
+        "tatc.catalog.system_schemas.SatelliteSystem.get_default_members",
+        "tatc.catalog.system_schemas.Spacecraft",
+        "tatc.catalog.system_schemas.SystemEntry",
+        "tatc.catalog.system_schemas.SystemEntry.summarize",
+        "tatc.catalog.system_schemas.parse_system",
+        "tatc.catalog.system_standard.SystemClass",
+        "tatc.catalog.system_standard.get_required_system_grades",
+        "tatc.schemas.architecture.Architecture",
+        "tatc.schemas.instrument.conical.ConicalInstrument",
+        "tatc.schemas.instrument.pointed.PointedInstrument",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_projected_pixel_position",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_sample_size",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_sample_spacing",
+        "tatc.schemas.instrument.pointed.PointedInstrument.is_in_field_of_view",
+        "tatc.schemas.instrument.simple.Instrument",
+        "tatc.schemas.orbit.geosynchronous.GeosynchronousOrbit",
+        "tatc.schemas.orbit.geosynchronous.GeosynchronousOrbit.get_right_ascension_ascending_node",
+        "tatc.schemas.space.base.SpaceSystem",
+        "tatc.schemas.space.mog.MOGConstellation",
+        "tatc.schemas.space.mog.MOGConstellation.generate_members",
+        "tatc.schemas.space.soc.SOCConstellation",
+        "tatc.schemas.space.soc.SOCConstellation.generate_members",
+        "tatc.schemas.space.soc.SOCConstellation.generate_walker",
+        "tatc.schemas.space.train.TrainConstellation",
+        "tatc.schemas.space.train.TrainConstellation.generate_members",
+        "tatc.schemas.space.walker.WalkerConstellation",
+        "tatc.schemas.space.walker.WalkerConstellation.generate_members",
+        "tatc.schemas.surface.station.GroundStation",
+        "tatc.tradespace.attribution.Attribution",
+        "tatc.tradespace.attribution.Attribution.summary_of",
+        "tatc.tradespace.cache.SatelliteCache",
+        "tatc.tradespace.cache.get_satellite_key",
+        "tatc.tradespace.confirmation.confirm",
+        "tatc.tradespace.cost.CostEstimate",
+        "tatc.tradespace.cost.CostEstimate.annual",
+        "tatc.tradespace.criteria.Across",
+        "tatc.tradespace.criteria.Criteria",
+        "tatc.tradespace.criteria.Requirement",
+        "tatc.tradespace.deployment.Deployment",
+        "tatc.tradespace.deployment.Deployment.simulate_many",
+        "tatc.tradespace.mission.Capability",
+        "tatc.tradespace.mission.PhaseCache",
+        "tatc.tradespace.observations.ObservationStudy",
+        "tatc.tradespace.observations.ObservationStudy.mission_of",
+        "tatc.tradespace.observations.ObservationStudy.observations_of",
+        "tatc.tradespace.observations.ObservationStudy.satellites_of",
+        "tatc.tradespace.observations.Observations",
+        "tatc.tradespace.observations.Observations.prune",
+        "tatc.tradespace.observations.Targets",
+        "tatc.tradespace.optimization.Evaluations",
+        "tatc.tradespace.optimization.make_pymoo_problem",
+        "tatc.tradespace.optimization.optimize_optuna",
+        "tatc.tradespace.optimization.optimize_pymoo",
+        "tatc.tradespace.pareto.hypervolume",
+        "tatc.tradespace.pareto.hypervolume_progress",
+        "tatc.tradespace.pareto.pareto_front",
+        "tatc.tradespace.pareto.pareto_ranks",
+        "tatc.tradespace.plans.Failures",
+        "tatc.tradespace.plans.MissionPlan",
+        "tatc.tradespace.plotting.plot_shares",
+        "tatc.tradespace.refinement.refine",
+        "tatc.tradespace.scenarios.robustness",
+        "tatc.tradespace.screening.screen",
+        "tatc.tradespace.space.Design",
+        "tatc.tradespace.space.DesignSpace",
+        "tatc.tradespace.space.DesignSpace.sample",
+        "tatc.tradespace.statistics.Probability",
+        "tatc.tradespace.study.Study",
+        "tatc.tradespace.summary.pareto_probability",
+        "tatc.tradespace.summary.summarize",
+        "tatc.tradespace.utility.Utility",
+        "tatc.tradespace.values.ChoiceValues",
+        "tatc.tradespace.values.Values",
+        "tatc.utils.projection.ViewGeometry",
+        "tatc.utils.projection.compute_footprint",
+        "tatc.utils.projection.compute_ground_sample_size",
+        "tatc.utils.projection.compute_swept_footprints",
+        "tatc.utils.projection.compute_view_angles"
+      ],
+      "changed_signatures": [
+        "tatc.analysis.sample_field",
+        "tatc.catalog.loader.list_entries",
+        "tatc.catalog.loader.list_systems",
+        "tatc.catalog.schemas.InstrumentPayload.to_satellite",
+        "tatc.catalog.schemas.InstrumentSpecification.construct_instrument",
+        "tatc.catalog.standard.is_compatible",
+        "tatc.catalog.system_schemas.AnySystem",
+        "tatc.tradespace.attribution.Attribution.summary_of",
+        "tatc.tradespace.cache.get_satellite_key",
+        "tatc.tradespace.confirmation.confirm",
+        "tatc.tradespace.deployment.Deployment.simulate_many",
+        "tatc.tradespace.optimization.make_pymoo_problem",
+        "tatc.tradespace.optimization.optimize_optuna",
+        "tatc.tradespace.optimization.optimize_pymoo",
+        "tatc.tradespace.pareto.hypervolume",
+        "tatc.tradespace.pareto.hypervolume_progress",
+        "tatc.tradespace.pareto.pareto_front",
+        "tatc.tradespace.pareto.pareto_ranks",
+        "tatc.tradespace.plotting.plot_shares",
+        "tatc.tradespace.refinement.refine",
+        "tatc.tradespace.scenarios.robustness",
+        "tatc.tradespace.screening.screen",
+        "tatc.tradespace.space.DesignSpace.sample",
+        "tatc.tradespace.summary.pareto_probability",
+        "tatc.tradespace.summary.summarize",
+        "tatc.utils.projection.compute_view_angles"
+      ],
+      "removed_symbols": [
+        "tatc.analysis.sufficiency.sample_field",
+        "tatc.tradespace.Bathtub",
+        "tatc.tradespace.Exponential",
+        "tatc.tradespace.Piecewise",
+        "tatc.tradespace.Weibull",
+        "tatc.tradespace.failures.Bathtub",
+        "tatc.tradespace.failures.Bathtub.causes",
+        "tatc.tradespace.failures.Bathtub.cumulative_hazard",
+        "tatc.tradespace.failures.Bathtub.dimensions",
+        "tatc.tradespace.failures.Bathtub.from_uniform",
+        "tatc.tradespace.failures.Bathtub.hazard",
+        "tatc.tradespace.failures.Exponential",
+        "tatc.tradespace.failures.Exponential.cumulative_hazard",
+        "tatc.tradespace.failures.Exponential.from_uniform",
+        "tatc.tradespace.failures.Exponential.hazard",
+        "tatc.tradespace.failures.Piecewise",
+        "tatc.tradespace.failures.Piecewise.cumulative_hazard",
+        "tatc.tradespace.failures.Piecewise.from_uniform",
+        "tatc.tradespace.failures.Piecewise.hazard",
+        "tatc.tradespace.failures.Weibull",
+        "tatc.tradespace.failures.Weibull.cumulative_hazard",
+        "tatc.tradespace.failures.Weibull.from_uniform",
+        "tatc.tradespace.failures.Weibull.hazard"
+      ]
+    },
+    "stable_to_main": {
+      "added_symbols": [
+        "tatc.analysis.ArchitectureEvaluation",
+        "tatc.analysis.architecture.ArchitectureEvaluation",
+        "tatc.analysis.architecture.ArchitectureEvaluation.add_one",
+        "tatc.analysis.architecture.ArchitectureEvaluation.leave_one_out",
+        "tatc.analysis.architecture.ArchitectureEvaluation.with_members",
+        "tatc.analysis.architecture.ArchitectureEvaluation.without_members",
+        "tatc.analysis.architecture.collect_platform_observations",
+        "tatc.analysis.architecture.evaluate_architecture",
+        "tatc.analysis.collect_platform_observations",
+        "tatc.analysis.collect_relay_contacts",
+        "tatc.analysis.evaluate_architecture",
+        "tatc.analysis.latency_sampling.collect_relay_contacts",
+        "tatc.catalog.GroundNetwork",
+        "tatc.catalog.schemas.InstrumentEntry.get_performance",
+        "tatc.catalog.schemas.InstrumentEntry.get_resources",
+        "tatc.catalog.schemas.InstrumentEntry.get_tier",
+        "tatc.catalog.schemas.PerformanceSpecification",
+        "tatc.catalog.schemas.PerformanceSpecification.to_performance",
+        "tatc.catalog.schemas.ResourceSpecification",
+        "tatc.catalog.schemas.ResourceSpecification.to_resources",
+        "tatc.catalog.schemas.SpacecraftResourceSpecification",
+        "tatc.catalog.schemas.SpacecraftResourceSpecification.to_resources",
+        "tatc.catalog.system_schemas.GroundConfiguration",
+        "tatc.catalog.system_schemas.GroundConfiguration.get_content",
+        "tatc.catalog.system_schemas.GroundConfiguration.get_fitted",
+        "tatc.catalog.system_schemas.GroundNetwork",
+        "tatc.catalog.system_schemas.GroundNetwork.build",
+        "tatc.catalog.system_schemas.SatelliteSystem.build_relay",
+        "tatc.catalog.system_schemas.SystemEntry.get_tier",
+        "tatc.schemas.ActiveWindow",
+        "tatc.schemas.InstrumentPerformance",
+        "tatc.schemas.InstrumentResources",
+        "tatc.schemas.Relay",
+        "tatc.schemas.SpacecraftResources",
+        "tatc.schemas.architecture.ActiveWindow",
+        "tatc.schemas.architecture.ActiveWindow.contains",
+        "tatc.schemas.architecture.ActiveWindow.overlap",
+        "tatc.schemas.architecture.Architecture.evaluate",
+        "tatc.schemas.architecture.Architecture.get_active_period",
+        "tatc.schemas.architecture.Architecture.get_member",
+        "tatc.schemas.architecture.Architecture.get_window",
+        "tatc.schemas.architecture.Architecture.is_active",
+        "tatc.schemas.architecture.Architecture.members",
+        "tatc.schemas.architecture.Architecture.merge",
+        "tatc.schemas.architecture.Architecture.platforms",
+        "tatc.schemas.architecture.Architecture.with_members",
+        "tatc.schemas.architecture.Architecture.without_members",
+        "tatc.schemas.architecture.Member",
+        "tatc.schemas.architecture.ObservingPlatform",
+        "tatc.schemas.architecture.Relay",
+        "tatc.schemas.resources.InstrumentPerformance",
+        "tatc.schemas.resources.InstrumentPerformance.get_ground_sample_distance",
+        "tatc.schemas.resources.InstrumentPerformance.get_noise_scale",
+        "tatc.schemas.resources.InstrumentPerformance.get_signal_to_noise_ratio",
+        "tatc.schemas.resources.InstrumentResources",
+        "tatc.schemas.resources.InstrumentResources.get_data_volume",
+        "tatc.schemas.resources.InstrumentResources.total",
+        "tatc.schemas.resources.SpacecraftResources",
+        "tatc.schemas.space.base.SpaceSystem.get_payload_resources",
+        "tatc.tradespace.BathtubLifetime",
+        "tatc.tradespace.ExponentialLifetime",
+        "tatc.tradespace.PiecewiseLifetime",
+        "tatc.tradespace.WeibullLifetime",
+        "tatc.tradespace.attribution.Share",
+        "tatc.tradespace.criteria.Direction",
+        "tatc.tradespace.criteria.Rule",
+        "tatc.tradespace.failures.BathtubLifetime",
+        "tatc.tradespace.failures.BathtubLifetime.causes",
+        "tatc.tradespace.failures.BathtubLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.BathtubLifetime.dimensions",
+        "tatc.tradespace.failures.BathtubLifetime.from_uniform",
+        "tatc.tradespace.failures.BathtubLifetime.hazard",
+        "tatc.tradespace.failures.ExponentialLifetime",
+        "tatc.tradespace.failures.ExponentialLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.ExponentialLifetime.from_uniform",
+        "tatc.tradespace.failures.ExponentialLifetime.hazard",
+        "tatc.tradespace.failures.PiecewiseLifetime",
+        "tatc.tradespace.failures.PiecewiseLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.PiecewiseLifetime.from_uniform",
+        "tatc.tradespace.failures.PiecewiseLifetime.hazard",
+        "tatc.tradespace.failures.WeibullLifetime",
+        "tatc.tradespace.failures.WeibullLifetime.cumulative_hazard",
+        "tatc.tradespace.failures.WeibullLifetime.from_uniform",
+        "tatc.tradespace.failures.WeibullLifetime.hazard",
+        "tatc.tradespace.observations.ObservationStudy.architecture_of",
+        "tatc.tradespace.observations.ObservationStudy.evaluation_of",
+        "tatc.tradespace.observations.Observations.evaluate",
+        "tatc.tradespace.simulation.Sampling",
+        "tatc.tradespace.statistics.Operator",
+        "tatc.tradespace.utility.Form",
+        "tatc.tradespace.values.missing_value",
+        "tatc.tradespace.values.named",
+        "tatc.tradespace.values.suggestion",
+        "tatc.utils.compute_incidence_angle",
+        "tatc.utils.projection.ViewGeometry.is_scan",
+        "tatc.utils.projection.compute_incidence_angle"
+      ],
+      "changed_ast_symbols": [
+        "tatc.analysis.footprints.collect_footprint_observations",
+        "tatc.analysis.latency_sampling.compute_latencies",
+        "tatc.analysis.sample_sizes.compute_sample_sizes",
+        "tatc.analysis.sufficiency.estimate_sampling_error",
+        "tatc.catalog.loader.list_entries",
+        "tatc.catalog.loader.list_systems",
+        "tatc.catalog.schemas.Configuration",
+        "tatc.catalog.schemas.InstrumentEntry",
+        "tatc.catalog.schemas.InstrumentEntry.build",
+        "tatc.catalog.schemas.InstrumentPayload",
+        "tatc.catalog.schemas.InstrumentPayload.to_satellite",
+        "tatc.catalog.schemas.InstrumentSpecification",
+        "tatc.catalog.schemas.InstrumentSpecification.construct_instrument",
+        "tatc.catalog.standard.EntryValidation",
+        "tatc.catalog.standard.evaluate_entry",
+        "tatc.catalog.standard.get_required_grades",
+        "tatc.catalog.standard.is_compatible",
+        "tatc.catalog.system_schemas.AnySystem",
+        "tatc.catalog.system_schemas.SatelliteSystem",
+        "tatc.catalog.system_schemas.SatelliteSystem.build",
+        "tatc.catalog.system_schemas.SatelliteSystem.get_default_members",
+        "tatc.catalog.system_schemas.Spacecraft",
+        "tatc.catalog.system_schemas.SystemEntry",
+        "tatc.catalog.system_schemas.SystemEntry.summarize",
+        "tatc.catalog.system_schemas.parse_system",
+        "tatc.catalog.system_standard.SystemClass",
+        "tatc.catalog.system_standard.get_required_system_grades",
+        "tatc.schemas.architecture.Architecture",
+        "tatc.schemas.instrument.pointed.PointedInstrument",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_projected_pixel_position",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_sample_size",
+        "tatc.schemas.instrument.pointed.PointedInstrument.compute_sample_spacing",
+        "tatc.schemas.instrument.pointed.PointedInstrument.is_in_field_of_view",
+        "tatc.schemas.instrument.simple.Instrument",
+        "tatc.schemas.orbit.geosynchronous.GeosynchronousOrbit",
+        "tatc.schemas.orbit.geosynchronous.GeosynchronousOrbit.get_right_ascension_ascending_node",
+        "tatc.schemas.space.base.SpaceSystem",
+        "tatc.schemas.space.mog.MOGConstellation",
+        "tatc.schemas.space.mog.MOGConstellation.generate_members",
+        "tatc.schemas.space.soc.SOCConstellation",
+        "tatc.schemas.space.soc.SOCConstellation.generate_members",
+        "tatc.schemas.space.soc.SOCConstellation.generate_walker",
+        "tatc.schemas.space.train.TrainConstellation",
+        "tatc.schemas.space.train.TrainConstellation.generate_members",
+        "tatc.schemas.space.walker.WalkerConstellation",
+        "tatc.schemas.space.walker.WalkerConstellation.generate_members",
+        "tatc.tradespace.attribution.Attribution",
+        "tatc.tradespace.attribution.Attribution.summary_of",
+        "tatc.tradespace.cache.SatelliteCache",
+        "tatc.tradespace.cache.get_satellite_key",
+        "tatc.tradespace.confirmation.confirm",
+        "tatc.tradespace.cost.CostEstimate",
+        "tatc.tradespace.cost.CostEstimate.annual",
+        "tatc.tradespace.criteria.Across",
+        "tatc.tradespace.criteria.Criteria",
+        "tatc.tradespace.criteria.Requirement",
+        "tatc.tradespace.deployment.Deployment",
+        "tatc.tradespace.deployment.Deployment.simulate_many",
+        "tatc.tradespace.mission.Capability",
+        "tatc.tradespace.mission.PhaseCache",
+        "tatc.tradespace.observations.ObservationStudy",
+        "tatc.tradespace.observations.ObservationStudy.mission_of",
+        "tatc.tradespace.observations.ObservationStudy.observations_of",
+        "tatc.tradespace.observations.ObservationStudy.satellites_of",
+        "tatc.tradespace.observations.Observations",
+        "tatc.tradespace.observations.Observations.prune",
+        "tatc.tradespace.observations.Targets",
+        "tatc.tradespace.optimization.Evaluations",
+        "tatc.tradespace.optimization.make_pymoo_problem",
+        "tatc.tradespace.optimization.optimize_optuna",
+        "tatc.tradespace.optimization.optimize_pymoo",
+        "tatc.tradespace.pareto.hypervolume",
+        "tatc.tradespace.pareto.hypervolume_progress",
+        "tatc.tradespace.pareto.pareto_front",
+        "tatc.tradespace.pareto.pareto_ranks",
+        "tatc.tradespace.plans.Failures",
+        "tatc.tradespace.plans.MissionPlan",
+        "tatc.tradespace.plotting.plot_shares",
+        "tatc.tradespace.refinement.refine",
+        "tatc.tradespace.scenarios.robustness",
+        "tatc.tradespace.screening.screen",
+        "tatc.tradespace.space.Design",
+        "tatc.tradespace.space.DesignSpace",
+        "tatc.tradespace.space.DesignSpace.sample",
+        "tatc.tradespace.statistics.Probability",
+        "tatc.tradespace.study.Study",
+        "tatc.tradespace.summary.pareto_probability",
+        "tatc.tradespace.summary.summarize",
+        "tatc.tradespace.utility.Utility",
+        "tatc.tradespace.values.ChoiceValues",
+        "tatc.tradespace.values.Values",
+        "tatc.utils.projection.ViewGeometry",
+        "tatc.utils.projection.compute_footprint",
+        "tatc.utils.projection.compute_swept_footprints",
+        "tatc.utils.projection.compute_view_angles"
+      ],
+      "changed_signatures": [
+        "tatc.catalog.loader.list_entries",
+        "tatc.catalog.loader.list_systems",
+        "tatc.catalog.schemas.InstrumentPayload.to_satellite",
+        "tatc.catalog.schemas.InstrumentSpecification.construct_instrument",
+        "tatc.catalog.standard.is_compatible",
+        "tatc.catalog.system_schemas.AnySystem",
+        "tatc.tradespace.attribution.Attribution.summary_of",
+        "tatc.tradespace.cache.get_satellite_key",
+        "tatc.tradespace.confirmation.confirm",
+        "tatc.tradespace.deployment.Deployment.simulate_many",
+        "tatc.tradespace.optimization.make_pymoo_problem",
+        "tatc.tradespace.optimization.optimize_optuna",
+        "tatc.tradespace.optimization.optimize_pymoo",
+        "tatc.tradespace.pareto.hypervolume",
+        "tatc.tradespace.pareto.hypervolume_progress",
+        "tatc.tradespace.pareto.pareto_front",
+        "tatc.tradespace.pareto.pareto_ranks",
+        "tatc.tradespace.plotting.plot_shares",
+        "tatc.tradespace.refinement.refine",
+        "tatc.tradespace.scenarios.robustness",
+        "tatc.tradespace.screening.screen",
+        "tatc.tradespace.space.DesignSpace.sample",
+        "tatc.tradespace.summary.pareto_probability",
+        "tatc.tradespace.summary.summarize",
+        "tatc.utils.projection.compute_view_angles"
+      ],
+      "removed_symbols": [
+        "tatc.tradespace.Bathtub",
+        "tatc.tradespace.Exponential",
+        "tatc.tradespace.Piecewise",
+        "tatc.tradespace.Weibull",
+        "tatc.tradespace.failures.Bathtub",
+        "tatc.tradespace.failures.Bathtub.causes",
+        "tatc.tradespace.failures.Bathtub.cumulative_hazard",
+        "tatc.tradespace.failures.Bathtub.dimensions",
+        "tatc.tradespace.failures.Bathtub.from_uniform",
+        "tatc.tradespace.failures.Bathtub.hazard",
+        "tatc.tradespace.failures.Exponential",
+        "tatc.tradespace.failures.Exponential.cumulative_hazard",
+        "tatc.tradespace.failures.Exponential.from_uniform",
+        "tatc.tradespace.failures.Exponential.hazard",
+        "tatc.tradespace.failures.Piecewise",
+        "tatc.tradespace.failures.Piecewise.cumulative_hazard",
+        "tatc.tradespace.failures.Piecewise.from_uniform",
+        "tatc.tradespace.failures.Piecewise.hazard",
+        "tatc.tradespace.failures.Weibull",
+        "tatc.tradespace.failures.Weibull.cumulative_hazard",
+        "tatc.tradespace.failures.Weibull.from_uniform",
+        "tatc.tradespace.failures.Weibull.hazard"
+      ]
+    }
+  },
+  "counting_policy": "AST public definitions/methods/properties/validators; explicit package reexports, lazy _MODULES, named typing aliases; overloads collapsed; no inherited/generated/dunder/private definitions, fields, third-party imports or ordinary constants",
+  "csv_sha256": "2d57bb8b4349eb76240c1a8af8efbec56ea234bd9c9a1649fd6f4cb07e64339e",
+  "http_parity_claimed": false,
+  "license": "BSD-3-Clause; exact stable notice retained in TATC-LICENSE.txt; no upstream algorithm copied",
+  "license_notice_sha256": "cf6886fd223c4b8cfc410049ddb5c381ca43e4caa3a6ac67c5f8ac71e9598ee5",
+  "limitations": [
+    "Static source inventory is not runtime import/behavior validation.",
+    "Public-by-convention module definitions can be implementation helpers; package exports are separately marked.",
+    "Family crosswalk describes actual partial primitives, not signature/drop-in or scientific equivalence.",
+    "Full upstream resources/tests/docs are not inventoried; source tree identity pins them but numerical/catalog performance was not rerun.",
+    "SOMA missing counterparts are a repository source audit, not proof about all private code or future deployments."
+  ],
+  "main_snapshot_verified": "2026-11-26",
+  "python_api_only": true,
+  "repository": "https://github.com/code-lab-org/tatc",
+  "reviewed_canonical_symbols": 82,
+  "revisions": {
+    "current_main": {
+      "commit": "0ddf1bf7dc6709a43bc0da153055c0d2a8fa6bba",
+      "counts": {
+        "declared_export_target_kinds": {
+          "class": 112,
+          "enum": 14,
+          "function": 206,
+          "type_alias": 8
+        },
+        "definition_rows": 1009,
+        "families": {
+          "access": 6,
+          "airborne": 36,
+          "architecture": 43,
+          "atmosphere": 6,
+          "attitude": 25,
+          "catalog": 190,
+          "constellations": 95,
+          "coverage": 22,
+          "data_flow": 14,
+          "dop": 4,
+          "earth_orbits": 93,
+          "field_quality": 10,
+          "generation": 15,
+          "infrastructure": 81,
+          "instruments": 119,
+          "latency": 10,
+          "math_geometry": 22,
+          "occultation": 6,
+          "orbit_math": 32,
+          "orbits": 77,
+          "radar": 18,
+          "raster": 2,
+          "rf": 60,
+          "risk_cost": 130,
+          "science_exports": 4,
+          "statistics": 10,
+          "surface": 37,
+          "terrain": 14,
+          "tracks": 20,
+          "trade": 188
+        },
+        "kinds": {
+          "class": 183,
+          "enum": 14,
+          "function": 267,
+          "method": 436,
+          "module_export": 9,
+          "property": 66,
+          "reexport": 366,
+          "type_alias": 33,
+          "validator": 10,
+          "value_export": 5
+        },
+        "overload_declarations_collapsed": 19,
+        "rows": 1389,
+        "unique_declared_package_export_targets": 340
+      },
+      "files": {
+        "LICENSE": {
+          "bytes": 1560,
+          "sha256": "cf6886fd223c4b8cfc410049ddb5c381ca43e4caa3a6ac67c5f8ac71e9598ee5"
+        },
+        "README.md": {
+          "bytes": 5519,
+          "sha256": "aedac79e5e820a8203e2383b69897719faaea73ec98dadf2d47583d047180d0b"
+        },
+        "pyproject.toml": {
+          "bytes": 2860,
+          "sha256": "97015eadd08801de75f0d72dccc57d28976c5d97e3ec9e44c5b3276a3aa54ba6"
+        },
+        "src/tatc/__init__.py": {
+          "bytes": 380,
+          "sha256": "8a8e12b560ec4351f93f687db1e7f478a37a03bccf8b12483810b8b8d781470d"
+        },
+        "src/tatc/_warnings.py": {
+          "bytes": 1597,
+          "sha256": "559b7f4ef16077e1a3a96f7c848aa1e908a22742ba1132312fb82a42dc6d1294"
+        },
+        "src/tatc/analysis/__init__.py": {
+          "bytes": 4253,
+          "sha256": "1bca85a15023380db9fc558aa5e98a63c04c1346a029382797ec84ee999567f3"
+        },
+        "src/tatc/analysis/_tracks.py": {
+          "bytes": 37281,
+          "sha256": "aedb3dc0da48ff4a70e77bf26208a73892989223d170cf3604dfee6d77c092f2"
+        },
+        "src/tatc/analysis/airborne_track.py": {
+          "bytes": 8841,
+          "sha256": "f810a48106b7079b089a38b118ebc7e5a11fb4a8cb3ffa2271e58a0f1beda196"
+        },
+        "src/tatc/analysis/architecture.py": {
+          "bytes": 36629,
+          "sha256": "68451b310d257e4f3f2dc13d6df1992c80fb44b09aed9e70defe9f52c01aaed2"
+        },
+        "src/tatc/analysis/check.py": {
+          "bytes": 26838,
+          "sha256": "e64c8f60f44da20ca6eba8fe651cb431106fd5763c8df2f6af34ad5927760c53"
+        },
+        "src/tatc/analysis/coincidence.py": {
+          "bytes": 29866,
+          "sha256": "2f0c3b6986a1960c82e9d653a34c5aa1d481e67d5a24ad2b97b786bbf1070c38"
+        },
+        "src/tatc/analysis/coverage_metrics.py": {
+          "bytes": 23152,
+          "sha256": "e4280f001ad59bff305ea87420780406003328badcf978d2daa592358c94b518"
+        },
+        "src/tatc/analysis/data_flow.py": {
+          "bytes": 39794,
+          "sha256": "3799e568513cd462c231cf69622f4f94259f358331b8a41577b5371db5993ff6"
+        },
+        "src/tatc/analysis/dop_sampling.py": {
+          "bytes": 8291,
+          "sha256": "87cb15fffe87bea5355065b6cdc96c4357d9ef4a9b7cc869d61a38ebd42149e2"
+        },
+        "src/tatc/analysis/feature_sampling.py": {
+          "bytes": 18772,
+          "sha256": "9c8255acf4a05b3bf060fac35a57e9802a88ae33dd2ae5ff5e8b36f3cde0603a"
+        },
+        "src/tatc/analysis/field_sampling.py": {
+          "bytes": 47736,
+          "sha256": "3bc8e5fc57ae6ad2ff767ca6139a076a153c1ac2ed08217906b8d97c88bb2813"
+        },
+        "src/tatc/analysis/footprints.py": {
+          "bytes": 31231,
+          "sha256": "134b6599e2dccebb40d921ce61454bc265efb1f4acb0150481df12e6cadd6182"
+        },
+        "src/tatc/analysis/ground_track.py": {
+          "bytes": 18221,
+          "sha256": "8285d23793d0a1ed5bcbafd3ac2048628c9ce3f58a14a070aee02e70c954fdf7"
+        },
+        "src/tatc/analysis/latency_sampling.py": {
+          "bytes": 23842,
+          "sha256": "93b6b39311ec0df0108be06056a604ade377bb2827a59c274b124cc165167b9c"
+        },
+        "src/tatc/analysis/limb_sampling.py": {
+          "bytes": 16209,
+          "sha256": "7120d10d63bfd5b365c2706fdb4def0cc2ea9497574747f366a61737152fe24b"
+        },
+        "src/tatc/analysis/link_sampling.py": {
+          "bytes": 15018,
+          "sha256": "add51d4a5c795c99a225027ecb387fa9c5478eeca282be44c38c26efaba501e0"
+        },
+        "src/tatc/analysis/observation_quality.py": {
+          "bytes": 9952,
+          "sha256": "478ab8bdc465c2b3477561f97553bebfbf8fbb3723f19a90bd40eb29ffce4d00"
+        },
+        "src/tatc/analysis/orbit_track.py": {
+          "bytes": 12459,
+          "sha256": "e7766b0a90de45eb5a9c19c6c168bb26b05c1ca1c3bcddabd818e319f4fd1698"
+        },
+        "src/tatc/analysis/point_sampling.py": {
+          "bytes": 47085,
+          "sha256": "c52b09cae7a555b53bf6b6c5fad02507b7d119ba0e2e0e2ca263f0e678c0ef26"
+        },
+        "src/tatc/analysis/radar_track.py": {
+          "bytes": 6512,
+          "sha256": "e4d9a3d3ac9c3fa854170687d7528c2e08a9b6d3f82ac547bf00de8fce8b2515"
+        },
+        "src/tatc/analysis/region_sampling.py": {
+          "bytes": 44074,
+          "sha256": "9c21e6e25341b9db334a38549028e53278242cb6efa0468b32cde84cd4b1addc"
+        },
+        "src/tatc/analysis/ro_sampling.py": {
+          "bytes": 27386,
+          "sha256": "5e12431ad7eba3d65838d42091b7a8e24986bd751cece3e0738b4d3af6766226"
+        },
+        "src/tatc/analysis/sample_sizes.py": {
+          "bytes": 9898,
+          "sha256": "781a1188c71f1354a74023831c6efaf911ae0431e206f9ca24f1e96c5e64bd39"
+        },
+        "src/tatc/analysis/sampling.py": {
+          "bytes": 16102,
+          "sha256": "a36d45284803c4733f93dd7b0ade67ad7a355183b35fb221c04ef536d86847fd"
+        },
+        "src/tatc/analysis/space_sampling.py": {
+          "bytes": 19959,
+          "sha256": "4235ee58ffe79ebc54f684c03b33226610830866bca1c6ca942363ad48416f44"
+        },
+        "src/tatc/analysis/sufficiency.py": {
+          "bytes": 32304,
+          "sha256": "53277eeefbafe11652600644c183b1d4074a93c7198b8efd6d0a2e7a3b31e443"
+        },
+        "src/tatc/analysis/surface_track.py": {
+          "bytes": 12810,
+          "sha256": "fb7b40295ae1d68bb3008640bec09cbc3ecc2aae7d0e75fb8e8dff94098473ca"
+        },
+        "src/tatc/catalog/__init__.py": {
+          "bytes": 2211,
+          "sha256": "e715422d5502e72cc5d2b90ee7504bd287223330b4dfcb7160392e8c93234adf"
+        },
+        "src/tatc/catalog/loader.py": {
+          "bytes": 15787,
+          "sha256": "d2df7eafa7b3bd7ecc80f6a27fec00e40ab65a3b0bf34c5f266edb087a24cf44"
+        },
+        "src/tatc/catalog/metrics.py": {
+          "bytes": 3985,
+          "sha256": "f410238b3a30bbc6e4c9f3d6e4917525866dffe724f8b29b77da9126464074c3"
+        },
+        "src/tatc/catalog/records.py": {
+          "bytes": 6785,
+          "sha256": "6ce5136140a40facabb91fff49d8cfece6eeaa57cfecafe0e7d470295c15fee6"
+        },
+        "src/tatc/catalog/schemas.py": {
+          "bytes": 69358,
+          "sha256": "d301ee45f167c748457d1edaac247994880579206b01f5247788e42e891761a2"
+        },
+        "src/tatc/catalog/standard.py": {
+          "bytes": 28227,
+          "sha256": "b8c8500cbe7f7bff900eb1fe9a9e091c111c8df8b6e3564e90f1ac1b92706464"
+        },
+        "src/tatc/catalog/system_orbits.py": {
+          "bytes": 13574,
+          "sha256": "43695cd9d20b03af3b57327041d5ecefdcd1b51948acf835bf43b30c5862bc6d"
+        },
+        "src/tatc/catalog/system_schemas.py": {
+          "bytes": 64654,
+          "sha256": "6b9481d40e089ca2089c974639e2c82961aba52a4166485c1487cae053978c6a"
+        },
+        "src/tatc/catalog/system_standard.py": {
+          "bytes": 16527,
+          "sha256": "0034d38fe51a0aa238cff3f083f513eee58d8dd7174875879449aec4e9e01054"
+        },
+        "src/tatc/config.py": {
+          "bytes": 5384,
+          "sha256": "d7a5100601bb6beeaa8bbac46fe1009b3eb1229c1f0f99a995e4a0ae1037f29a"
+        },
+        "src/tatc/constants.py": {
+          "bytes": 2307,
+          "sha256": "22156dce5da1a5b2943ab61ac6252d78e60279ef686e9c7454039ed89080b635"
+        },
+        "src/tatc/export/__init__.py": {
+          "bytes": 1138,
+          "sha256": "fc004be7b59e85bcc1a980b2f58ada94834c527eb54c4f54cc739a98a1df8c62"
+        },
+        "src/tatc/export/_common.py": {
+          "bytes": 1305,
+          "sha256": "64b3f13aee33ac566a9a8bf3c93e6b251ae6da2c4c73793d10af90a6dca032a7"
+        },
+        "src/tatc/export/cf.py": {
+          "bytes": 4763,
+          "sha256": "23ffc6e2e21c4f5311c5f8b2cb5a9b5499e994f52b8980a4c965f392b3dec8ae"
+        },
+        "src/tatc/export/ioda.py": {
+          "bytes": 10516,
+          "sha256": "d49372014fb64798f1d2286d5eb69194e482c09a011c12a012b6aa97ed3d0665"
+        },
+        "src/tatc/generation/__init__.py": {
+          "bytes": 573,
+          "sha256": "40d53c8aae1ced2b5e723c23e2321d814e2a1edb9ced5108651bcbb5f63f80ad"
+        },
+        "src/tatc/generation/_grid.py": {
+          "bytes": 3238,
+          "sha256": "6c0c1c34e4a5092016e223b44e9838aed0d7376edd77dadc10c726e56704c516"
+        },
+        "src/tatc/generation/cells.py": {
+          "bytes": 5047,
+          "sha256": "5d02179d423e1b3195118adb5f9bb7534d5084f441409fbb62f04a4b4b6fd058"
+        },
+        "src/tatc/generation/points.py": {
+          "bytes": 20755,
+          "sha256": "2b8b78739e389da61f1c4424caea067bbcc76db9916f2d3b996d24589738afd3"
+        },
+        "src/tatc/preprocess/__init__.py": {
+          "bytes": 1962,
+          "sha256": "38124f58ce738c492d108e0047ffdd62862fcc8a750322184f52d2ba83a1a5fc"
+        },
+        "src/tatc/preprocess/airborne.py": {
+          "bytes": 26253,
+          "sha256": "0a1c1fb1cf1a26575dd4e2195ddecf6beaed6966ed09652bf03e2f9404f2983e"
+        },
+        "src/tatc/preprocess/features.py": {
+          "bytes": 19804,
+          "sha256": "5da5776060958ee07f4936596cae95d0d682bb16f7c5a5c258c929cbdf426013"
+        },
+        "src/tatc/preprocess/raster.py": {
+          "bytes": 7508,
+          "sha256": "0c90fb3409083605be32fda0df1df26421676032a9a6af2a982116d3ad89afa2"
+        },
+        "src/tatc/preprocess/terrain.py": {
+          "bytes": 36471,
+          "sha256": "6e6772b333094abedca00fc8f6a5bd003b8cb06cd1a73747942533f117a4bf90"
+        },
+        "src/tatc/schemas/__init__.py": {
+          "bytes": 2728,
+          "sha256": "57113c54522634f7d63885e2b11fde328c6f68d77d708da29d5b2bcd00c4a0a4"
+        },
+        "src/tatc/schemas/air/__init__.py": {
+          "bytes": 203,
+          "sha256": "eec9dee5aefad11767861e9bec568f35f4348f39cab9cebcb1c158f7acf9baaa"
+        },
+        "src/tatc/schemas/air/aircraft.py": {
+          "bytes": 7924,
+          "sha256": "402d755ae708b7ea4ed2259a669918d1c07e045e86a7cfcdad6a24a3e21ffb4a"
+        },
+        "src/tatc/schemas/air/trajectory.py": {
+          "bytes": 28775,
+          "sha256": "54d6a24f5f3cbc804b576dc673e894a47ea1b90013fc3fadf4c038eb19e79a3f"
+        },
+        "src/tatc/schemas/architecture.py": {
+          "bytes": 17303,
+          "sha256": "742e1b0f1da577bec1d32e4ef1f58d1a2b1437c7190e22c7e87342fafdc9be6b"
+        },
+        "src/tatc/schemas/attitude.py": {
+          "bytes": 33035,
+          "sha256": "14cbf50cea2f8428530f822c91f929cf72c4fc7d612c61da2f52cecbd74d0ff0"
+        },
+        "src/tatc/schemas/communication.py": {
+          "bytes": 17497,
+          "sha256": "8992ffb1bd1994a88f14a61a0cf0401e947aa0a06050d892a0c85cbd462b7f9c"
+        },
+        "src/tatc/schemas/instrument/__init__.py": {
+          "bytes": 4342,
+          "sha256": "c160ecb16a95de457d1270e42c14958d9a5f337d12279360488a9ccd69a51ed4"
+        },
+        "src/tatc/schemas/instrument/conical.py": {
+          "bytes": 20735,
+          "sha256": "c827baa068040025f916fd8bb0f009834d17511ae16cf6c0bcb180a9efbd0411"
+        },
+        "src/tatc/schemas/instrument/in_situ.py": {
+          "bytes": 4897,
+          "sha256": "9844e516be8fd8db5ebdbe1ae511c4a7d29bdafa2f24b84eab4ab57ef576edf7"
+        },
+        "src/tatc/schemas/instrument/pointed.py": {
+          "bytes": 38409,
+          "sha256": "a3a1155e06398774a8e914d31082ba0b596a68c4417604e8bd8f3dbcf7393b54"
+        },
+        "src/tatc/schemas/instrument/simple.py": {
+          "bytes": 13745,
+          "sha256": "76ccc68b01127f3248a3c1708272659c92604ee5bb6091c5c54f2d8cf649b4f5"
+        },
+        "src/tatc/schemas/orbit/__init__.py": {
+          "bytes": 983,
+          "sha256": "3cc1f035b48359da5394d35cb67058f039df63cd07d702cf91cac32e2a9e6dab"
+        },
+        "src/tatc/schemas/orbit/base.py": {
+          "bytes": 7756,
+          "sha256": "679bea46b900b71825959218cdc555155a18844bd9459b561379337ee80955fa"
+        },
+        "src/tatc/schemas/orbit/base_circular.py": {
+          "bytes": 1564,
+          "sha256": "cbed3031324378d22d9526666a6facf9fa08ebacb01e3aea5fa03265225f575f"
+        },
+        "src/tatc/schemas/orbit/base_molniya_tundra.py": {
+          "bytes": 14649,
+          "sha256": "5eddc754fdbc8e6becdb0bcd0934a724a5e6c84c88ae436092797489f03a7118"
+        },
+        "src/tatc/schemas/orbit/circular.py": {
+          "bytes": 2235,
+          "sha256": "5bfe4d0103bb15381c9cc8c2b735c55e93293ea1fc7380cb5bb89e22f9dd02eb"
+        },
+        "src/tatc/schemas/orbit/geosynchronous.py": {
+          "bytes": 7872,
+          "sha256": "92572359c51b1ae22a3d5707cf6f1ed973bd438be7a39f3ae4ebb957caef8c9c"
+        },
+        "src/tatc/schemas/orbit/gp.py": {
+          "bytes": 48491,
+          "sha256": "199be87dbafa971ce3d75002fe2ee961bc14b7e2b113cd1cfec7036d81970022"
+        },
+        "src/tatc/schemas/orbit/gp_elements.py": {
+          "bytes": 20608,
+          "sha256": "dfc6b2300b2469c2c8d8b1a33a1466c0e7742cdc89dbb4e9ab013f2d40fd471a"
+        },
+        "src/tatc/schemas/orbit/keplerian.py": {
+          "bytes": 4361,
+          "sha256": "72aa873e5437540a358838a22e58309229376ad4c1ce77aabc9a30efef06c679"
+        },
+        "src/tatc/schemas/orbit/molniya.py": {
+          "bytes": 1933,
+          "sha256": "9e98a2ee3f512b15e2401574ffa04efb7720c9301c99a5d17e2c5e529f3f0ed8"
+        },
+        "src/tatc/schemas/orbit/repeat_ground_track.py": {
+          "bytes": 16088,
+          "sha256": "59e6c5e6f1f26321b2584712d71605c5c1296aa8fa7965de3d837b527ff22b87"
+        },
+        "src/tatc/schemas/orbit/sun_synchronous.py": {
+          "bytes": 6206,
+          "sha256": "d20a4fed1b999df3a3d916333804b5d15f6ea0107003cf810c9a3a2828f6c279"
+        },
+        "src/tatc/schemas/orbit/tundra.py": {
+          "bytes": 1943,
+          "sha256": "6832c07a1fd2c2a83807342ddd3a9b314db45f3ba7e23113f668c0455055cbcb"
+        },
+        "src/tatc/schemas/orbit/two_line_elements.py": {
+          "bytes": 6231,
+          "sha256": "1ed94f6150470ab5eb11e7b5b8c6e49e2a7758f32ab4a046a2a3287c339fdfd7"
+        },
+        "src/tatc/schemas/resources.py": {
+          "bytes": 9666,
+          "sha256": "f7151eee7319214e0a30d8a1e95285fda8602fea488a6a526587d0ac2b7d3674"
+        },
+        "src/tatc/schemas/space/__init__.py": {
+          "bytes": 607,
+          "sha256": "e205146a59150f3985e74b873c51a676b620aa6aa27941c8f6dd92f28b48ecae"
+        },
+        "src/tatc/schemas/space/base.py": {
+          "bytes": 5152,
+          "sha256": "5884153fa8a318d5027c72279ce40a531f535a68f2e9700490d367c626b7a7cd"
+        },
+        "src/tatc/schemas/space/base_constellation.py": {
+          "bytes": 605,
+          "sha256": "50213cb065a7a2631aaf83da4ea18997f72448638d3054a360e96855e42757d2"
+        },
+        "src/tatc/schemas/space/mog.py": {
+          "bytes": 6482,
+          "sha256": "4dbb1409b81499662a31455307a03363b41c8d116cf0ac4c636a2d8a6ce00710"
+        },
+        "src/tatc/schemas/space/satellite.py": {
+          "bytes": 1374,
+          "sha256": "259dccab5c2f166a1723a141fdb6eadc67ad278f341d0b45b4c4c8b4521fbf58"
+        },
+        "src/tatc/schemas/space/soc.py": {
+          "bytes": 11309,
+          "sha256": "55f79bb21ad5df0efb6f7353e57fc2c34bd7c3d260ce80a6d70ec93bfecb131b"
+        },
+        "src/tatc/schemas/space/train.py": {
+          "bytes": 4188,
+          "sha256": "1d09cf2fc5048c6bf248f1383ea9f1e7544cef092bbdc45a355f3c8230183047"
+        },
+        "src/tatc/schemas/space/walker.py": {
+          "bytes": 7194,
+          "sha256": "b49b452a9ba9ac73fc34f124fa03430bd7a81ee3516b4480f4ec45a2a8ce144b"
+        },
+        "src/tatc/schemas/surface/__init__.py": {
+          "bytes": 495,
+          "sha256": "4fc26b8587719d425a3be7df81a60672bc083b468626c7af6514b161cbad43b1"
+        },
+        "src/tatc/schemas/surface/platform.py": {
+          "bytes": 7513,
+          "sha256": "c89b22af099c4d377e82c2508ab4f2b7a43bce67729e8181e844243490f878e4"
+        },
+        "src/tatc/schemas/surface/point.py": {
+          "bytes": 1125,
+          "sha256": "b398d52f7d2558c6fd53d1e2d2fd2347056bc069cac2943c196af565885eee7f"
+        },
+        "src/tatc/schemas/surface/radar.py": {
+          "bytes": 18631,
+          "sha256": "4f0795405c6500ecc37eb527445190e276a717129fc5594eb76bd5c4a7ccda04"
+        },
+        "src/tatc/schemas/surface/station.py": {
+          "bytes": 1117,
+          "sha256": "0f4f93bc5433e4977bdf2296e7af3c37af8ab2d6d2ae22304f0d43deba09ebf3"
+        },
+        "src/tatc/schemas/surface/terrain.py": {
+          "bytes": 4030,
+          "sha256": "d81546e9228e4627396abb3464f0e1f0244fa6c826e524cd68e4c80eb203d01e"
+        },
+        "src/tatc/tradespace/__init__.py": {
+          "bytes": 5120,
+          "sha256": "2ff4d71d8592292cded9c8b12d72beb08489c728eed7bd6caeb3414d978dc07d"
+        },
+        "src/tatc/tradespace/alerts.py": {
+          "bytes": 1311,
+          "sha256": "a2fec94c6f05572f216aca9310b5be225588daf59ba25cbd7aa838a3556e6692"
+        },
+        "src/tatc/tradespace/attribution.py": {
+          "bytes": 27360,
+          "sha256": "7d74435af8960542862c6c6a0eb351a6446ee0e55bfd2a0e3061d2aa7f6b92b5"
+        },
+        "src/tatc/tradespace/cache.py": {
+          "bytes": 15398,
+          "sha256": "29f5879d345bb48f16ab5d33d67ab2f80c73238109c3ee5435550bff476c2c75"
+        },
+        "src/tatc/tradespace/comparison.py": {
+          "bytes": 6765,
+          "sha256": "94fb26cbf591fb4d03217f97e14206b4676648c1d776d4bfc3e9bc7d2dc6d76f"
+        },
+        "src/tatc/tradespace/confirmation.py": {
+          "bytes": 7325,
+          "sha256": "0a88e9d5aa8d13b01b714a3f1bde75fdf8eb8fc013d87169476917b9c5cc0f96"
+        },
+        "src/tatc/tradespace/constellations.py": {
+          "bytes": 53451,
+          "sha256": "06137efb3da1f8835d3c5871870c00f57aec4460f25007b67382169bc77d4d89"
+        },
+        "src/tatc/tradespace/cost.py": {
+          "bytes": 40916,
+          "sha256": "c5b573bd52561032f5ccd0021b85f6b58da4f7a3b2c36bfc383a0b97f6373873"
+        },
+        "src/tatc/tradespace/criteria.py": {
+          "bytes": 25570,
+          "sha256": "bbddb73b39239684eee12bfcb4cf95707966572baa3c3e0382eaf590efef9baf"
+        },
+        "src/tatc/tradespace/deployment.py": {
+          "bytes": 30218,
+          "sha256": "9baf62af012803b54ea01ea9b69c4653956e271e517820a83995d234f888d75e"
+        },
+        "src/tatc/tradespace/dominance.py": {
+          "bytes": 5598,
+          "sha256": "4e372620f4faae44afdfae63ab726611d38edaae4747180ef8d70387495e8782"
+        },
+        "src/tatc/tradespace/events.py": {
+          "bytes": 14278,
+          "sha256": "1be78192effd687d1c6870ec31df2286ed35b538a53ad4861272e8814cc74b29"
+        },
+        "src/tatc/tradespace/expectations.py": {
+          "bytes": 12608,
+          "sha256": "12b7c83526f74952a3df04656a32a576dbec6a39be97107685e6ef452bc6e858"
+        },
+        "src/tatc/tradespace/failures.py": {
+          "bytes": 20831,
+          "sha256": "57ce4e4a333e4cff661680d8a0f7309fd156f69026da4b861219726f6a66ace0"
+        },
+        "src/tatc/tradespace/fingerprint.py": {
+          "bytes": 45968,
+          "sha256": "1f7263e837ff3429e59ff6005355ed6fad01efcb84a77068273246b628b9e8e7"
+        },
+        "src/tatc/tradespace/hashing.py": {
+          "bytes": 1222,
+          "sha256": "4dd6222d51d82c0626f8b060038e578583b08efc022107225caaf5b7abf20d1f"
+        },
+        "src/tatc/tradespace/histories.py": {
+          "bytes": 18243,
+          "sha256": "4d98047d28f6e66d537adb204e926a3a014f2b03d75d734c7d5789db853edba0"
+        },
+        "src/tatc/tradespace/memory.py": {
+          "bytes": 904,
+          "sha256": "c812b9de29dd42a9720cc052842fac59e6f0fb358039cca230d705728cf2b6c5"
+        },
+        "src/tatc/tradespace/mission.py": {
+          "bytes": 34773,
+          "sha256": "23ccdeaec571b6d761c67ef3c6ea2ed568ff83019680573544030a79e821baec"
+        },
+        "src/tatc/tradespace/nodes.py": {
+          "bytes": 17411,
+          "sha256": "6dbde6af16a0fd3b3be69e8253cfb71fe6dffed0288785d243465f6fa4182a37"
+        },
+        "src/tatc/tradespace/observations.py": {
+          "bytes": 46369,
+          "sha256": "d47c37cdbb2e7e53b5adcc4cce2523f8fe53409839d80e28154c2ddb85135294"
+        },
+        "src/tatc/tradespace/optimization.py": {
+          "bytes": 29567,
+          "sha256": "8eb194358280c40b7686822afa917f8782ec42d93f083b60920f9d00041f358a"
+        },
+        "src/tatc/tradespace/pareto.py": {
+          "bytes": 12234,
+          "sha256": "db73ec5cec1a5d7bf30415b716064c0ded67341a5e924318e952bf03564cc9cc"
+        },
+        "src/tatc/tradespace/plans.py": {
+          "bytes": 20822,
+          "sha256": "6397f1bd09025d0a90e3d51b87a92c100461a8dbe84402429213e5f9ccb00b20"
+        },
+        "src/tatc/tradespace/plotting.py": {
+          "bytes": 24107,
+          "sha256": "3a37c96d9a0a3eec1cc4b90e37ff04181d006bce3e40ea3268ee234b68aa9bbd"
+        },
+        "src/tatc/tradespace/references.py": {
+          "bytes": 8789,
+          "sha256": "2c13dd899e1839e35335699b67763f31fb885ff311bb261699b318398054984e"
+        },
+        "src/tatc/tradespace/refinement.py": {
+          "bytes": 17603,
+          "sha256": "c4e4912d88b25b53c9dd6204860b77bfb7c69982bfb0d5e0987148d8b43c101f"
+        },
+        "src/tatc/tradespace/scenarios.py": {
+          "bytes": 8344,
+          "sha256": "0af612d88ad1e161c5a49b2573e924fc1b2200314f968e31650d0dbe1ff90c46"
+        },
+        "src/tatc/tradespace/screening.py": {
+          "bytes": 8544,
+          "sha256": "54a01f15ffc4dabc763285365cfe204a8b3366c151dcb11eaacf549726c8caf8"
+        },
+        "src/tatc/tradespace/sensitivity.py": {
+          "bytes": 5991,
+          "sha256": "2c5d37b2d56a55f4c78b3ab9bf11d16f957acbdb2100742412b4d472532c6c6c"
+        },
+        "src/tatc/tradespace/simulation.py": {
+          "bytes": 19591,
+          "sha256": "0e1ca83571b3d8c4bedd51fc68d36053566dc7617d07e6f83d51affd0ba335ab"
+        },
+        "src/tatc/tradespace/space.py": {
+          "bytes": 37752,
+          "sha256": "f18413e5df76cd9df90ebfffa836f9c8dd8608eb9f02924c61caa3af6f17132c"
+        },
+        "src/tatc/tradespace/statistics.py": {
+          "bytes": 12199,
+          "sha256": "59cec1fa7db1e298835090169202f249dd816cc1827fce0023e979420ea76427"
+        },
+        "src/tatc/tradespace/store.py": {
+          "bytes": 14809,
+          "sha256": "d0bcb5cf285ff48368070017a15dfd4acccb170f594567b55e9b9228e30af5f9"
+        },
+        "src/tatc/tradespace/study.py": {
+          "bytes": 42830,
+          "sha256": "1e4b4ff2d637622716c724e7939c30d3662141a8ee88a63af9291c09a5b913e7"
+        },
+        "src/tatc/tradespace/summary.py": {
+          "bytes": 39976,
+          "sha256": "3dcdbbcb9b10e8b60fff5d852d6c837aabe1098acee6c22d64e8f89e404060d7"
+        },
+        "src/tatc/tradespace/tables.py": {
+          "bytes": 12210,
+          "sha256": "31f2708cc18228f80327fa09aab81aae48e198380006c1defcea26af90504f60"
+        },
+        "src/tatc/tradespace/utility.py": {
+          "bytes": 11135,
+          "sha256": "1aaf60fd3482e176b66cb3ae3631c010a3c3f093a51d8b0a1bdfa1062dbc74c4"
+        },
+        "src/tatc/tradespace/values.py": {
+          "bytes": 15513,
+          "sha256": "c64376d6d8c993d43db11df7bc2a67ff96b3cedc056b18b8761c204fbded5c6c"
+        },
+        "src/tatc/tradespace/walks.py": {
+          "bytes": 25405,
+          "sha256": "3acd42ed6eefccac02e0850bb25368b675a0bbe24760f3f5bf57f904b947c68c"
+        },
+        "src/tatc/utils/__init__.py": {
+          "bytes": 5368,
+          "sha256": "256d9ac874ce93b53a7dc3459a1e5a9433d369a85b8d00225c335a00a15ad036"
+        },
+        "src/tatc/utils/_grids.py": {
+          "bytes": 23979,
+          "sha256": "6230e58e9fae4770c006130fabd0b7c36e494b08c9e8ea2ce4b125055ef778b6"
+        },
+        "src/tatc/utils/atmosphere.py": {
+          "bytes": 3838,
+          "sha256": "13011c9a0aa34f95f20468b51f7c5cbbfa3b6fc8cbc44ed0baf8b22265a2315f"
+        },
+        "src/tatc/utils/cache.py": {
+          "bytes": 2817,
+          "sha256": "fc96b5e04464ddde46bd5010ed3a4cdd9420bd6ea6f5e2f70c3a409865435871"
+        },
+        "src/tatc/utils/computation.py": {
+          "bytes": 2324,
+          "sha256": "201969a5b6a3f009d8a2d393d7448713be1e919f8b27d5fd707041a24d127c71"
+        },
+        "src/tatc/utils/earth_orientation.py": {
+          "bytes": 8074,
+          "sha256": "51d20d81a933491d622d7cac532eb1da821616b542452044438ea33adddc309b"
+        },
+        "src/tatc/utils/ellipsoid.py": {
+          "bytes": 14604,
+          "sha256": "2af5d2d7d3c52c3671b6b92e2668a97957008d3203d26327d16d6d56321b4fc1"
+        },
+        "src/tatc/utils/formatting.py": {
+          "bytes": 1272,
+          "sha256": "fead897e5820378c10b5660ace48274bb800b4039d0550dd379484a84c1b2cb7"
+        },
+        "src/tatc/utils/geoid.py": {
+          "bytes": 3576,
+          "sha256": "b37078b1132908b0ce4387978a2386b5babc6f008fb2883ffe103198fef56bd0"
+        },
+        "src/tatc/utils/geometry.py": {
+          "bytes": 39882,
+          "sha256": "6c566e0cbf0c2fa99e6e4c4606c34cd0372faded22fc884712c4c76fc8f25e46"
+        },
+        "src/tatc/utils/glint.py": {
+          "bytes": 8239,
+          "sha256": "22f750794650082f0ec6c0a535ff3f21ae24b1fca6764cb671817fea9e47f301"
+        },
+        "src/tatc/utils/link_budget.py": {
+          "bytes": 15014,
+          "sha256": "6e8418424fb18f962174622aefd6e951ba2966c2eaa98150f36c10fda9ad4fc0"
+        },
+        "src/tatc/utils/observation.py": {
+          "bytes": 18514,
+          "sha256": "105c702f9efbf27ac7b7be2e7f1ca185d703dddd31af16d290c2a87b96d76258"
+        },
+        "src/tatc/utils/orbital.py": {
+          "bytes": 18767,
+          "sha256": "b1cd7d91d706a11dda20b8a4fec798a43c137805a35dc8ab4492fa2c6b85536c"
+        },
+        "src/tatc/utils/projection.py": {
+          "bytes": 93702,
+          "sha256": "c5ffc773c7de34851189eb7ff632e10332289b3a0b1a382b407d29231fe13bef"
+        },
+        "src/tatc/utils/propagation.py": {
+          "bytes": 34524,
+          "sha256": "15b6e2c2141d51f95dfdde6f8f0375c8ae01c53e98395aecaff8c54ccf8e1a37"
+        },
+        "src/tatc/utils/radar.py": {
+          "bytes": 21077,
+          "sha256": "9f6a88964d91fe87d35fb54075461d386c36dfec971f0ddacb2e85d6b7279b1e"
+        },
+        "src/tatc/utils/surface.py": {
+          "bytes": 1725,
+          "sha256": "96ee16c55ed567b79fbbb14333fdc7a9e696df8499b85079a2dea7ec2cc60e1f"
+        },
+        "src/tatc/utils/time.py": {
+          "bytes": 6339,
+          "sha256": "d05fcef4994b2d78127ed759bb5c01718ff16950b4f09d651c46d892704d15a1"
+        }
+      },
+      "tree": "f767c89b0f41d0476373a5e89e2f5d8657d990eb",
+      "url": "https://github.com/code-lab-org/tatc/tree/0ddf1bf7dc6709a43bc0da153055c0d2a8fa6bba"
+    },
+    "main": {
+      "commit": "4316e90b7375ad8c135d1254be1fb5816b3eda78",
+      "counts": {
+        "declared_export_target_kinds": {
+          "class": 101,
+          "enum": 14,
+          "function": 179,
+          "type_alias": 5
+        },
+        "definition_rows": 950,
+        "families": {
+          "access": 6,
+          "airborne": 36,
+          "architecture": 43,
+          "atmosphere": 6,
+          "attitude": 25,
+          "catalog": 180,
+          "constellations": 95,
+          "coverage": 22,
+          "dop": 4,
+          "earth_orbits": 93,
+          "generation": 15,
+          "infrastructure": 80,
+          "instruments": 115,
+          "latency": 10,
+          "math_geometry": 22,
+          "occultation": 6,
+          "orbit_math": 32,
+          "orbits": 77,
+          "radar": 18,
+          "raster": 2,
+          "risk_cost": 130,
+          "statistics": 12,
+          "surface": 37,
+          "terrain": 14,
+          "tracks": 20,
+          "trade": 188
+        },
+        "kinds": {
+          "class": 167,
+          "enum": 14,
+          "function": 240,
+          "method": 424,
+          "module_export": 8,
+          "property": 65,
+          "reexport": 325,
+          "type_alias": 30,
+          "validator": 10,
+          "value_export": 5
+        },
+        "overload_declarations_collapsed": 19,
+        "rows": 1288,
+        "unique_declared_package_export_targets": 299
+      },
+      "files": {
+        "LICENSE": {
+          "bytes": 1560,
+          "sha256": "cf6886fd223c4b8cfc410049ddb5c381ca43e4caa3a6ac67c5f8ac71e9598ee5"
+        },
+        "README.md": {
+          "bytes": 5519,
+          "sha256": "aedac79e5e820a8203e2383b69897719faaea73ec98dadf2d47583d047180d0b"
+        },
+        "pyproject.toml": {
+          "bytes": 2822,
+          "sha256": "429e0c3d8fef3c4dd8380101bf9ff3ba0e4c4f066bb5877cf55cf48aeb05c54f"
+        },
+        "src/tatc/__init__.py": {
+          "bytes": 354,
+          "sha256": "f686db34d65b7e17d75f1d3409d1a875d2092154811ea5575f6615024f2797ac"
+        },
+        "src/tatc/_warnings.py": {
+          "bytes": 1597,
+          "sha256": "559b7f4ef16077e1a3a96f7c848aa1e908a22742ba1132312fb82a42dc6d1294"
+        },
+        "src/tatc/analysis/__init__.py": {
+          "bytes": 3499,
+          "sha256": "026de17afb9a7ba51f137287f8dd975f48a42cbefde26086d4b01cb86957e36f"
+        },
+        "src/tatc/analysis/_tracks.py": {
+          "bytes": 37281,
+          "sha256": "aedb3dc0da48ff4a70e77bf26208a73892989223d170cf3604dfee6d77c092f2"
+        },
+        "src/tatc/analysis/airborne_track.py": {
+          "bytes": 8841,
+          "sha256": "f810a48106b7079b089a38b118ebc7e5a11fb4a8cb3ffa2271e58a0f1beda196"
+        },
+        "src/tatc/analysis/architecture.py": {
+          "bytes": 33069,
+          "sha256": "d37e55b58ed999aea517c1edd2e3e917fa8746d776176bd0249ddd36ecb9d41d"
+        },
+        "src/tatc/analysis/check.py": {
+          "bytes": 26838,
+          "sha256": "e64c8f60f44da20ca6eba8fe651cb431106fd5763c8df2f6af34ad5927760c53"
+        },
+        "src/tatc/analysis/coincidence.py": {
+          "bytes": 29866,
+          "sha256": "2f0c3b6986a1960c82e9d653a34c5aa1d481e67d5a24ad2b97b786bbf1070c38"
+        },
+        "src/tatc/analysis/coverage_metrics.py": {
+          "bytes": 23152,
+          "sha256": "e4280f001ad59bff305ea87420780406003328badcf978d2daa592358c94b518"
+        },
+        "src/tatc/analysis/dop_sampling.py": {
+          "bytes": 8291,
+          "sha256": "87cb15fffe87bea5355065b6cdc96c4357d9ef4a9b7cc869d61a38ebd42149e2"
+        },
+        "src/tatc/analysis/feature_sampling.py": {
+          "bytes": 18772,
+          "sha256": "9c8255acf4a05b3bf060fac35a57e9802a88ae33dd2ae5ff5e8b36f3cde0603a"
+        },
+        "src/tatc/analysis/footprints.py": {
+          "bytes": 31231,
+          "sha256": "134b6599e2dccebb40d921ce61454bc265efb1f4acb0150481df12e6cadd6182"
+        },
+        "src/tatc/analysis/ground_track.py": {
+          "bytes": 18221,
+          "sha256": "8285d23793d0a1ed5bcbafd3ac2048628c9ce3f58a14a070aee02e70c954fdf7"
+        },
+        "src/tatc/analysis/latency_sampling.py": {
+          "bytes": 23842,
+          "sha256": "93b6b39311ec0df0108be06056a604ade377bb2827a59c274b124cc165167b9c"
+        },
+        "src/tatc/analysis/limb_sampling.py": {
+          "bytes": 16209,
+          "sha256": "7120d10d63bfd5b365c2706fdb4def0cc2ea9497574747f366a61737152fe24b"
+        },
+        "src/tatc/analysis/orbit_track.py": {
+          "bytes": 12459,
+          "sha256": "e7766b0a90de45eb5a9c19c6c168bb26b05c1ca1c3bcddabd818e319f4fd1698"
+        },
+        "src/tatc/analysis/point_sampling.py": {
+          "bytes": 47085,
+          "sha256": "c52b09cae7a555b53bf6b6c5fad02507b7d119ba0e2e0e2ca263f0e678c0ef26"
+        },
+        "src/tatc/analysis/radar_track.py": {
+          "bytes": 6512,
+          "sha256": "e4d9a3d3ac9c3fa854170687d7528c2e08a9b6d3f82ac547bf00de8fce8b2515"
+        },
+        "src/tatc/analysis/region_sampling.py": {
+          "bytes": 44074,
+          "sha256": "9c21e6e25341b9db334a38549028e53278242cb6efa0468b32cde84cd4b1addc"
+        },
+        "src/tatc/analysis/ro_sampling.py": {
+          "bytes": 27386,
+          "sha256": "5e12431ad7eba3d65838d42091b7a8e24986bd751cece3e0738b4d3af6766226"
+        },
+        "src/tatc/analysis/sample_sizes.py": {
+          "bytes": 8985,
+          "sha256": "f753caf73fe31b4a0f9493cd01a59beebaf9bf2a851d652cd613a3826b08cd45"
+        },
+        "src/tatc/analysis/sampling.py": {
+          "bytes": 16102,
+          "sha256": "a36d45284803c4733f93dd7b0ade67ad7a355183b35fb221c04ef536d86847fd"
+        },
+        "src/tatc/analysis/space_sampling.py": {
+          "bytes": 19959,
+          "sha256": "4235ee58ffe79ebc54f684c03b33226610830866bca1c6ca942363ad48416f44"
+        },
+        "src/tatc/analysis/sufficiency.py": {
+          "bytes": 39706,
+          "sha256": "f454a4b0417b264d3d45fc800b2ddc5d223160f5ce9138011b6ac3bac5d8e698"
+        },
+        "src/tatc/analysis/surface_track.py": {
+          "bytes": 12810,
+          "sha256": "fb7b40295ae1d68bb3008640bec09cbc3ecc2aae7d0e75fb8e8dff94098473ca"
+        },
+        "src/tatc/catalog/__init__.py": {
+          "bytes": 2211,
+          "sha256": "e715422d5502e72cc5d2b90ee7504bd287223330b4dfcb7160392e8c93234adf"
+        },
+        "src/tatc/catalog/loader.py": {
+          "bytes": 15787,
+          "sha256": "d2df7eafa7b3bd7ecc80f6a27fec00e40ab65a3b0bf34c5f266edb087a24cf44"
+        },
+        "src/tatc/catalog/metrics.py": {
+          "bytes": 3985,
+          "sha256": "f410238b3a30bbc6e4c9f3d6e4917525866dffe724f8b29b77da9126464074c3"
+        },
+        "src/tatc/catalog/records.py": {
+          "bytes": 6785,
+          "sha256": "6ce5136140a40facabb91fff49d8cfece6eeaa57cfecafe0e7d470295c15fee6"
+        },
+        "src/tatc/catalog/schemas.py": {
+          "bytes": 62725,
+          "sha256": "c2a3054254dcf5a8dd0a9d7a34878058ca45d07e40a63f594dbcd9682bd7a30d"
+        },
+        "src/tatc/catalog/standard.py": {
+          "bytes": 28227,
+          "sha256": "b8c8500cbe7f7bff900eb1fe9a9e091c111c8df8b6e3564e90f1ac1b92706464"
+        },
+        "src/tatc/catalog/system_orbits.py": {
+          "bytes": 13574,
+          "sha256": "43695cd9d20b03af3b57327041d5ecefdcd1b51948acf835bf43b30c5862bc6d"
+        },
+        "src/tatc/catalog/system_schemas.py": {
+          "bytes": 61503,
+          "sha256": "4fe2c95906c1747a511e5830a85ebf003c9a608ac7317fe294e89da9f4c53036"
+        },
+        "src/tatc/catalog/system_standard.py": {
+          "bytes": 16527,
+          "sha256": "0034d38fe51a0aa238cff3f083f513eee58d8dd7174875879449aec4e9e01054"
+        },
+        "src/tatc/config.py": {
+          "bytes": 5384,
+          "sha256": "d7a5100601bb6beeaa8bbac46fe1009b3eb1229c1f0f99a995e4a0ae1037f29a"
+        },
+        "src/tatc/constants.py": {
+          "bytes": 2307,
+          "sha256": "22156dce5da1a5b2943ab61ac6252d78e60279ef686e9c7454039ed89080b635"
+        },
+        "src/tatc/generation/__init__.py": {
+          "bytes": 573,
+          "sha256": "40d53c8aae1ced2b5e723c23e2321d814e2a1edb9ced5108651bcbb5f63f80ad"
+        },
+        "src/tatc/generation/_grid.py": {
+          "bytes": 3238,
+          "sha256": "6c0c1c34e4a5092016e223b44e9838aed0d7376edd77dadc10c726e56704c516"
+        },
+        "src/tatc/generation/cells.py": {
+          "bytes": 5047,
+          "sha256": "5d02179d423e1b3195118adb5f9bb7534d5084f441409fbb62f04a4b4b6fd058"
+        },
+        "src/tatc/generation/points.py": {
+          "bytes": 20755,
+          "sha256": "2b8b78739e389da61f1c4424caea067bbcc76db9916f2d3b996d24589738afd3"
+        },
+        "src/tatc/preprocess/__init__.py": {
+          "bytes": 1753,
+          "sha256": "53b8117ed3ab35881f766ddc551f630f37c0bcec77676d167c2fdd005cbaa6e7"
+        },
+        "src/tatc/preprocess/airborne.py": {
+          "bytes": 26253,
+          "sha256": "0a1c1fb1cf1a26575dd4e2195ddecf6beaed6966ed09652bf03e2f9404f2983e"
+        },
+        "src/tatc/preprocess/raster.py": {
+          "bytes": 7508,
+          "sha256": "0c90fb3409083605be32fda0df1df26421676032a9a6af2a982116d3ad89afa2"
+        },
+        "src/tatc/preprocess/terrain.py": {
+          "bytes": 36471,
+          "sha256": "6e6772b333094abedca00fc8f6a5bd003b8cb06cd1a73747942533f117a4bf90"
+        },
+        "src/tatc/schemas/__init__.py": {
+          "bytes": 2217,
+          "sha256": "15db078f74a9bf981f9c3564bb3b5da4a8831afc61e23c90f0e1222cee4bbb4a"
+        },
+        "src/tatc/schemas/air/__init__.py": {
+          "bytes": 203,
+          "sha256": "eec9dee5aefad11767861e9bec568f35f4348f39cab9cebcb1c158f7acf9baaa"
+        },
+        "src/tatc/schemas/air/aircraft.py": {
+          "bytes": 7924,
+          "sha256": "402d755ae708b7ea4ed2259a669918d1c07e045e86a7cfcdad6a24a3e21ffb4a"
+        },
+        "src/tatc/schemas/air/trajectory.py": {
+          "bytes": 28775,
+          "sha256": "54d6a24f5f3cbc804b576dc673e894a47ea1b90013fc3fadf4c038eb19e79a3f"
+        },
+        "src/tatc/schemas/architecture.py": {
+          "bytes": 16965,
+          "sha256": "c0150e3d57d5ced4f9e1c37a4b914ef715909241bff4904105fb78eb21ff52cf"
+        },
+        "src/tatc/schemas/attitude.py": {
+          "bytes": 33035,
+          "sha256": "14cbf50cea2f8428530f822c91f929cf72c4fc7d612c61da2f52cecbd74d0ff0"
+        },
+        "src/tatc/schemas/instrument/__init__.py": {
+          "bytes": 4342,
+          "sha256": "c160ecb16a95de457d1270e42c14958d9a5f337d12279360488a9ccd69a51ed4"
+        },
+        "src/tatc/schemas/instrument/conical.py": {
+          "bytes": 19398,
+          "sha256": "7a8a3d0e43b807982801ac0f6c86791005db8427c473ae7aef46d7cb092e1c4a"
+        },
+        "src/tatc/schemas/instrument/in_situ.py": {
+          "bytes": 4897,
+          "sha256": "9844e516be8fd8db5ebdbe1ae511c4a7d29bdafa2f24b84eab4ab57ef576edf7"
+        },
+        "src/tatc/schemas/instrument/pointed.py": {
+          "bytes": 36613,
+          "sha256": "6617bfecec86d9dce08cc3fee4e53587cd5f13aedcaeddd67abdfbda3dd31323"
+        },
+        "src/tatc/schemas/instrument/simple.py": {
+          "bytes": 13745,
+          "sha256": "76ccc68b01127f3248a3c1708272659c92604ee5bb6091c5c54f2d8cf649b4f5"
+        },
+        "src/tatc/schemas/orbit/__init__.py": {
+          "bytes": 983,
+          "sha256": "3cc1f035b48359da5394d35cb67058f039df63cd07d702cf91cac32e2a9e6dab"
+        },
+        "src/tatc/schemas/orbit/base.py": {
+          "bytes": 7756,
+          "sha256": "679bea46b900b71825959218cdc555155a18844bd9459b561379337ee80955fa"
+        },
+        "src/tatc/schemas/orbit/base_circular.py": {
+          "bytes": 1564,
+          "sha256": "cbed3031324378d22d9526666a6facf9fa08ebacb01e3aea5fa03265225f575f"
+        },
+        "src/tatc/schemas/orbit/base_molniya_tundra.py": {
+          "bytes": 14649,
+          "sha256": "5eddc754fdbc8e6becdb0bcd0934a724a5e6c84c88ae436092797489f03a7118"
+        },
+        "src/tatc/schemas/orbit/circular.py": {
+          "bytes": 2235,
+          "sha256": "5bfe4d0103bb15381c9cc8c2b735c55e93293ea1fc7380cb5bb89e22f9dd02eb"
+        },
+        "src/tatc/schemas/orbit/geosynchronous.py": {
+          "bytes": 7872,
+          "sha256": "92572359c51b1ae22a3d5707cf6f1ed973bd438be7a39f3ae4ebb957caef8c9c"
+        },
+        "src/tatc/schemas/orbit/gp.py": {
+          "bytes": 48491,
+          "sha256": "199be87dbafa971ce3d75002fe2ee961bc14b7e2b113cd1cfec7036d81970022"
+        },
+        "src/tatc/schemas/orbit/gp_elements.py": {
+          "bytes": 20608,
+          "sha256": "dfc6b2300b2469c2c8d8b1a33a1466c0e7742cdc89dbb4e9ab013f2d40fd471a"
+        },
+        "src/tatc/schemas/orbit/keplerian.py": {
+          "bytes": 4361,
+          "sha256": "72aa873e5437540a358838a22e58309229376ad4c1ce77aabc9a30efef06c679"
+        },
+        "src/tatc/schemas/orbit/molniya.py": {
+          "bytes": 1933,
+          "sha256": "9e98a2ee3f512b15e2401574ffa04efb7720c9301c99a5d17e2c5e529f3f0ed8"
+        },
+        "src/tatc/schemas/orbit/repeat_ground_track.py": {
+          "bytes": 16088,
+          "sha256": "59e6c5e6f1f26321b2584712d71605c5c1296aa8fa7965de3d837b527ff22b87"
+        },
+        "src/tatc/schemas/orbit/sun_synchronous.py": {
+          "bytes": 6206,
+          "sha256": "d20a4fed1b999df3a3d916333804b5d15f6ea0107003cf810c9a3a2828f6c279"
+        },
+        "src/tatc/schemas/orbit/tundra.py": {
+          "bytes": 1943,
+          "sha256": "6832c07a1fd2c2a83807342ddd3a9b314db45f3ba7e23113f668c0455055cbcb"
+        },
+        "src/tatc/schemas/orbit/two_line_elements.py": {
+          "bytes": 6231,
+          "sha256": "1ed94f6150470ab5eb11e7b5b8c6e49e2a7758f32ab4a046a2a3287c339fdfd7"
+        },
+        "src/tatc/schemas/resources.py": {
+          "bytes": 9666,
+          "sha256": "f7151eee7319214e0a30d8a1e95285fda8602fea488a6a526587d0ac2b7d3674"
+        },
+        "src/tatc/schemas/space/__init__.py": {
+          "bytes": 607,
+          "sha256": "e205146a59150f3985e74b873c51a676b620aa6aa27941c8f6dd92f28b48ecae"
+        },
+        "src/tatc/schemas/space/base.py": {
+          "bytes": 4242,
+          "sha256": "eb5219b0a4ebbd1ae5e77d0209890fad51701eeb7b2904ddb4f1bcc035a62a48"
+        },
+        "src/tatc/schemas/space/base_constellation.py": {
+          "bytes": 605,
+          "sha256": "50213cb065a7a2631aaf83da4ea18997f72448638d3054a360e96855e42757d2"
+        },
+        "src/tatc/schemas/space/mog.py": {
+          "bytes": 6626,
+          "sha256": "a5ff5ba1b2b4cfc559cfcef722d662a9bd5d37c10dee131084ad008ff488ec99"
+        },
+        "src/tatc/schemas/space/satellite.py": {
+          "bytes": 1374,
+          "sha256": "259dccab5c2f166a1723a141fdb6eadc67ad278f341d0b45b4c4c8b4521fbf58"
+        },
+        "src/tatc/schemas/space/soc.py": {
+          "bytes": 11405,
+          "sha256": "e1213ebb8fda0d5c8925f23d41b0071929c568056c814cab2bbe80717a64537a"
+        },
+        "src/tatc/schemas/space/train.py": {
+          "bytes": 4332,
+          "sha256": "5623ba7176b9081cace7118838f2e0ec9b6b68c5d19fe1b41be936d3366bf231"
+        },
+        "src/tatc/schemas/space/walker.py": {
+          "bytes": 7338,
+          "sha256": "380c60a4c578986414756603a4ceb9f49b7882221d9c13295350fd71499e8228"
+        },
+        "src/tatc/schemas/surface/__init__.py": {
+          "bytes": 495,
+          "sha256": "4fc26b8587719d425a3be7df81a60672bc083b468626c7af6514b161cbad43b1"
+        },
+        "src/tatc/schemas/surface/platform.py": {
+          "bytes": 7513,
+          "sha256": "c89b22af099c4d377e82c2508ab4f2b7a43bce67729e8181e844243490f878e4"
+        },
+        "src/tatc/schemas/surface/point.py": {
+          "bytes": 1125,
+          "sha256": "b398d52f7d2558c6fd53d1e2d2fd2347056bc069cac2943c196af565885eee7f"
+        },
+        "src/tatc/schemas/surface/radar.py": {
+          "bytes": 18631,
+          "sha256": "4f0795405c6500ecc37eb527445190e276a717129fc5594eb76bd5c4a7ccda04"
+        },
+        "src/tatc/schemas/surface/station.py": {
+          "bytes": 789,
+          "sha256": "0abd4e81c16a8992ddfb6b645a515c9861fcfbfddf518500b31afcb596b6b6c0"
+        },
+        "src/tatc/schemas/surface/terrain.py": {
+          "bytes": 4030,
+          "sha256": "d81546e9228e4627396abb3464f0e1f0244fa6c826e524cd68e4c80eb203d01e"
+        },
+        "src/tatc/tradespace/__init__.py": {
+          "bytes": 5120,
+          "sha256": "2ff4d71d8592292cded9c8b12d72beb08489c728eed7bd6caeb3414d978dc07d"
+        },
+        "src/tatc/tradespace/alerts.py": {
+          "bytes": 1311,
+          "sha256": "a2fec94c6f05572f216aca9310b5be225588daf59ba25cbd7aa838a3556e6692"
+        },
+        "src/tatc/tradespace/attribution.py": {
+          "bytes": 27360,
+          "sha256": "7d74435af8960542862c6c6a0eb351a6446ee0e55bfd2a0e3061d2aa7f6b92b5"
+        },
+        "src/tatc/tradespace/cache.py": {
+          "bytes": 15398,
+          "sha256": "29f5879d345bb48f16ab5d33d67ab2f80c73238109c3ee5435550bff476c2c75"
+        },
+        "src/tatc/tradespace/comparison.py": {
+          "bytes": 6765,
+          "sha256": "94fb26cbf591fb4d03217f97e14206b4676648c1d776d4bfc3e9bc7d2dc6d76f"
+        },
+        "src/tatc/tradespace/confirmation.py": {
+          "bytes": 7325,
+          "sha256": "0a88e9d5aa8d13b01b714a3f1bde75fdf8eb8fc013d87169476917b9c5cc0f96"
+        },
+        "src/tatc/tradespace/constellations.py": {
+          "bytes": 53451,
+          "sha256": "06137efb3da1f8835d3c5871870c00f57aec4460f25007b67382169bc77d4d89"
+        },
+        "src/tatc/tradespace/cost.py": {
+          "bytes": 40916,
+          "sha256": "c5b573bd52561032f5ccd0021b85f6b58da4f7a3b2c36bfc383a0b97f6373873"
+        },
+        "src/tatc/tradespace/criteria.py": {
+          "bytes": 25570,
+          "sha256": "bbddb73b39239684eee12bfcb4cf95707966572baa3c3e0382eaf590efef9baf"
+        },
+        "src/tatc/tradespace/deployment.py": {
+          "bytes": 30218,
+          "sha256": "9baf62af012803b54ea01ea9b69c4653956e271e517820a83995d234f888d75e"
+        },
+        "src/tatc/tradespace/dominance.py": {
+          "bytes": 5598,
+          "sha256": "4e372620f4faae44afdfae63ab726611d38edaae4747180ef8d70387495e8782"
+        },
+        "src/tatc/tradespace/events.py": {
+          "bytes": 14278,
+          "sha256": "1be78192effd687d1c6870ec31df2286ed35b538a53ad4861272e8814cc74b29"
+        },
+        "src/tatc/tradespace/expectations.py": {
+          "bytes": 12608,
+          "sha256": "12b7c83526f74952a3df04656a32a576dbec6a39be97107685e6ef452bc6e858"
+        },
+        "src/tatc/tradespace/failures.py": {
+          "bytes": 20831,
+          "sha256": "57ce4e4a333e4cff661680d8a0f7309fd156f69026da4b861219726f6a66ace0"
+        },
+        "src/tatc/tradespace/fingerprint.py": {
+          "bytes": 45968,
+          "sha256": "1f7263e837ff3429e59ff6005355ed6fad01efcb84a77068273246b628b9e8e7"
+        },
+        "src/tatc/tradespace/hashing.py": {
+          "bytes": 1222,
+          "sha256": "4dd6222d51d82c0626f8b060038e578583b08efc022107225caaf5b7abf20d1f"
+        },
+        "src/tatc/tradespace/histories.py": {
+          "bytes": 18243,
+          "sha256": "4d98047d28f6e66d537adb204e926a3a014f2b03d75d734c7d5789db853edba0"
+        },
+        "src/tatc/tradespace/memory.py": {
+          "bytes": 904,
+          "sha256": "c812b9de29dd42a9720cc052842fac59e6f0fb358039cca230d705728cf2b6c5"
+        },
+        "src/tatc/tradespace/mission.py": {
+          "bytes": 34773,
+          "sha256": "23ccdeaec571b6d761c67ef3c6ea2ed568ff83019680573544030a79e821baec"
+        },
+        "src/tatc/tradespace/nodes.py": {
+          "bytes": 17411,
+          "sha256": "6dbde6af16a0fd3b3be69e8253cfb71fe6dffed0288785d243465f6fa4182a37"
+        },
+        "src/tatc/tradespace/observations.py": {
+          "bytes": 44089,
+          "sha256": "ef77be91333611a560428c166195b324aab78e3fa140d5f26bee07af368581db"
+        },
+        "src/tatc/tradespace/optimization.py": {
+          "bytes": 29567,
+          "sha256": "8eb194358280c40b7686822afa917f8782ec42d93f083b60920f9d00041f358a"
+        },
+        "src/tatc/tradespace/pareto.py": {
+          "bytes": 12234,
+          "sha256": "db73ec5cec1a5d7bf30415b716064c0ded67341a5e924318e952bf03564cc9cc"
+        },
+        "src/tatc/tradespace/plans.py": {
+          "bytes": 20822,
+          "sha256": "6397f1bd09025d0a90e3d51b87a92c100461a8dbe84402429213e5f9ccb00b20"
+        },
+        "src/tatc/tradespace/plotting.py": {
+          "bytes": 24107,
+          "sha256": "3a37c96d9a0a3eec1cc4b90e37ff04181d006bce3e40ea3268ee234b68aa9bbd"
+        },
+        "src/tatc/tradespace/references.py": {
+          "bytes": 8789,
+          "sha256": "2c13dd899e1839e35335699b67763f31fb885ff311bb261699b318398054984e"
+        },
+        "src/tatc/tradespace/refinement.py": {
+          "bytes": 17603,
+          "sha256": "c4e4912d88b25b53c9dd6204860b77bfb7c69982bfb0d5e0987148d8b43c101f"
+        },
+        "src/tatc/tradespace/scenarios.py": {
+          "bytes": 8344,
+          "sha256": "0af612d88ad1e161c5a49b2573e924fc1b2200314f968e31650d0dbe1ff90c46"
+        },
+        "src/tatc/tradespace/screening.py": {
+          "bytes": 8544,
+          "sha256": "54a01f15ffc4dabc763285365cfe204a8b3366c151dcb11eaacf549726c8caf8"
+        },
+        "src/tatc/tradespace/sensitivity.py": {
+          "bytes": 5991,
+          "sha256": "2c5d37b2d56a55f4c78b3ab9bf11d16f957acbdb2100742412b4d472532c6c6c"
+        },
+        "src/tatc/tradespace/simulation.py": {
+          "bytes": 19591,
+          "sha256": "0e1ca83571b3d8c4bedd51fc68d36053566dc7617d07e6f83d51affd0ba335ab"
+        },
+        "src/tatc/tradespace/space.py": {
+          "bytes": 37752,
+          "sha256": "f18413e5df76cd9df90ebfffa836f9c8dd8608eb9f02924c61caa3af6f17132c"
+        },
+        "src/tatc/tradespace/statistics.py": {
+          "bytes": 12199,
+          "sha256": "59cec1fa7db1e298835090169202f249dd816cc1827fce0023e979420ea76427"
+        },
+        "src/tatc/tradespace/store.py": {
+          "bytes": 14809,
+          "sha256": "d0bcb5cf285ff48368070017a15dfd4acccb170f594567b55e9b9228e30af5f9"
+        },
+        "src/tatc/tradespace/study.py": {
+          "bytes": 42830,
+          "sha256": "1e4b4ff2d637622716c724e7939c30d3662141a8ee88a63af9291c09a5b913e7"
+        },
+        "src/tatc/tradespace/summary.py": {
+          "bytes": 39976,
+          "sha256": "3dcdbbcb9b10e8b60fff5d852d6c837aabe1098acee6c22d64e8f89e404060d7"
+        },
+        "src/tatc/tradespace/tables.py": {
+          "bytes": 12210,
+          "sha256": "31f2708cc18228f80327fa09aab81aae48e198380006c1defcea26af90504f60"
+        },
+        "src/tatc/tradespace/utility.py": {
+          "bytes": 11135,
+          "sha256": "1aaf60fd3482e176b66cb3ae3631c010a3c3f093a51d8b0a1bdfa1062dbc74c4"
+        },
+        "src/tatc/tradespace/values.py": {
+          "bytes": 15513,
+          "sha256": "c64376d6d8c993d43db11df7bc2a67ff96b3cedc056b18b8761c204fbded5c6c"
+        },
+        "src/tatc/tradespace/walks.py": {
+          "bytes": 25405,
+          "sha256": "3acd42ed6eefccac02e0850bb25368b675a0bbe24760f3f5bf57f904b947c68c"
+        },
+        "src/tatc/utils/__init__.py": {
+          "bytes": 4635,
+          "sha256": "993ae4b21143921ea7bf214c89a36c4dabe826312a2d1a4cb05814a2f0d2d515"
+        },
+        "src/tatc/utils/atmosphere.py": {
+          "bytes": 3838,
+          "sha256": "13011c9a0aa34f95f20468b51f7c5cbbfa3b6fc8cbc44ed0baf8b22265a2315f"
+        },
+        "src/tatc/utils/cache.py": {
+          "bytes": 2817,
+          "sha256": "fc96b5e04464ddde46bd5010ed3a4cdd9420bd6ea6f5e2f70c3a409865435871"
+        },
+        "src/tatc/utils/computation.py": {
+          "bytes": 2324,
+          "sha256": "201969a5b6a3f009d8a2d393d7448713be1e919f8b27d5fd707041a24d127c71"
+        },
+        "src/tatc/utils/earth_orientation.py": {
+          "bytes": 8074,
+          "sha256": "51d20d81a933491d622d7cac532eb1da821616b542452044438ea33adddc309b"
+        },
+        "src/tatc/utils/ellipsoid.py": {
+          "bytes": 14604,
+          "sha256": "2af5d2d7d3c52c3671b6b92e2668a97957008d3203d26327d16d6d56321b4fc1"
+        },
+        "src/tatc/utils/formatting.py": {
+          "bytes": 1272,
+          "sha256": "fead897e5820378c10b5660ace48274bb800b4039d0550dd379484a84c1b2cb7"
+        },
+        "src/tatc/utils/geoid.py": {
+          "bytes": 3576,
+          "sha256": "b37078b1132908b0ce4387978a2386b5babc6f008fb2883ffe103198fef56bd0"
+        },
+        "src/tatc/utils/geometry.py": {
+          "bytes": 39882,
+          "sha256": "6c566e0cbf0c2fa99e6e4c4606c34cd0372faded22fc884712c4c76fc8f25e46"
+        },
+        "src/tatc/utils/glint.py": {
+          "bytes": 8239,
+          "sha256": "22f750794650082f0ec6c0a535ff3f21ae24b1fca6764cb671817fea9e47f301"
+        },
+        "src/tatc/utils/observation.py": {
+          "bytes": 18514,
+          "sha256": "105c702f9efbf27ac7b7be2e7f1ca185d703dddd31af16d290c2a87b96d76258"
+        },
+        "src/tatc/utils/orbital.py": {
+          "bytes": 18767,
+          "sha256": "b1cd7d91d706a11dda20b8a4fec798a43c137805a35dc8ab4492fa2c6b85536c"
+        },
+        "src/tatc/utils/projection.py": {
+          "bytes": 88359,
+          "sha256": "4a8feb76ea6d05891ba5a2f69cb48de6910ce30bf56999d727161af3e9a8572e"
+        },
+        "src/tatc/utils/propagation.py": {
+          "bytes": 34524,
+          "sha256": "15b6e2c2141d51f95dfdde6f8f0375c8ae01c53e98395aecaff8c54ccf8e1a37"
+        },
+        "src/tatc/utils/radar.py": {
+          "bytes": 21077,
+          "sha256": "9f6a88964d91fe87d35fb54075461d386c36dfec971f0ddacb2e85d6b7279b1e"
+        },
+        "src/tatc/utils/surface.py": {
+          "bytes": 1725,
+          "sha256": "96ee16c55ed567b79fbbb14333fdc7a9e696df8499b85079a2dea7ec2cc60e1f"
+        },
+        "src/tatc/utils/time.py": {
+          "bytes": 6339,
+          "sha256": "d05fcef4994b2d78127ed759bb5c01718ff16950b4f09d651c46d892704d15a1"
+        }
+      },
+      "tree": "44632ce94f0ed78714232e66b6c4e1c20afad753",
+      "url": "https://github.com/code-lab-org/tatc/tree/4316e90b7375ad8c135d1254be1fb5816b3eda78"
+    },
+    "plan": {
+      "commit": "b459b9a02b53cb8d7a171a81fa995df0856dff53",
+      "counts": {
+        "declared_export_target_kinds": {
+          "class": 42,
+          "enum": 12,
+          "function": 112,
+          "type_alias": 4
+        },
+        "definition_rows": 401,
+        "families": {
+          "access": 6,
+          "architecture": 3,
+          "atmosphere": 4,
+          "attitude": 25,
+          "catalog": 70,
+          "constellations": 45,
+          "coverage": 20,
+          "dop": 4,
+          "earth_orbits": 73,
+          "generation": 15,
+          "infrastructure": 20,
+          "instruments": 98,
+          "latency": 8,
+          "math_geometry": 22,
+          "occultation": 6,
+          "orbit_math": 30,
+          "orbits": 76,
+          "radar": 18,
+          "raster": 2,
+          "surface": 34,
+          "terrain": 14,
+          "tracks": 12
+        },
+        "kinds": {
+          "class": 51,
+          "enum": 12,
+          "function": 120,
+          "method": 195,
+          "module_export": 8,
+          "property": 7,
+          "reexport": 193,
+          "type_alias": 8,
+          "validator": 8,
+          "value_export": 3
+        },
+        "overload_declarations_collapsed": 19,
+        "rows": 605,
+        "unique_declared_package_export_targets": 170
+      },
+      "files": {
+        "LICENSE": {
+          "bytes": 1560,
+          "sha256": "cf6886fd223c4b8cfc410049ddb5c381ca43e4caa3a6ac67c5f8ac71e9598ee5"
+        },
+        "README.md": {
+          "bytes": 5030,
+          "sha256": "513954462a5b7b60a32949d7d7668a0cf74d7fed00691fa2b7e6ad1c484da536"
+        },
+        "pyproject.toml": {
+          "bytes": 2516,
+          "sha256": "09e1de609d60fc2a4b92eb0273691c1209cdf77d114f309011831c764bfe4647"
+        },
+        "src/tatc/__init__.py": {
+          "bytes": 354,
+          "sha256": "6698018595ad2d72cdce2e53a7e22d539d555e771fcfa428e008fde257ec3d30"
+        },
+        "src/tatc/analysis/__init__.py": {
+          "bytes": 2307,
+          "sha256": "375ab578b32e034e8070faead437306225a89810f772be646c9b8d334de81b41"
+        },
+        "src/tatc/analysis/check.py": {
+          "bytes": 8962,
+          "sha256": "668dc214cddade3fdb078c25fa0c97c280cbcb25e163e7aa41887522f5ee2802"
+        },
+        "src/tatc/analysis/coincidence.py": {
+          "bytes": 14030,
+          "sha256": "cc83901794a30ac5759d18d97ac812bb2058b32948cb52c0500b495ba97933f7"
+        },
+        "src/tatc/analysis/coverage_metrics.py": {
+          "bytes": 11147,
+          "sha256": "0aa1536550f32ebf91131d7e76ec1618a5cb95c1f6b9b9c05d5e4ada2d479cc9"
+        },
+        "src/tatc/analysis/dop_sampling.py": {
+          "bytes": 7469,
+          "sha256": "6a35f0b3544c30eca960504e72d0d3f134bbe84c046e1126def9539229418c4b"
+        },
+        "src/tatc/analysis/feature_sampling.py": {
+          "bytes": 9037,
+          "sha256": "65663beb57c9c318249888e89555334a9388fbcf7a8fd8ecced166c917e8d26e"
+        },
+        "src/tatc/analysis/ground_track.py": {
+          "bytes": 31724,
+          "sha256": "7fa1af47e8b25f64bb23fa04fbfecb9c97fb731165a98d7bb8ab4a0919f89f42"
+        },
+        "src/tatc/analysis/latency_sampling.py": {
+          "bytes": 13273,
+          "sha256": "04a6b7b352a7e7c79a64bb0eba3880ade23312b855fcaa81c57dc2ad2b46bc01"
+        },
+        "src/tatc/analysis/limb_sampling.py": {
+          "bytes": 16171,
+          "sha256": "01631a77e4dc943872282199d0f9ea7aacf1fa0e4f4d0ea2cc8a97bbf5e74fb8"
+        },
+        "src/tatc/analysis/orbit_track.py": {
+          "bytes": 12451,
+          "sha256": "9e3c3bb7db5b857d0b9d8368777e31c7f3f0e627568f9182c542c0f23be18141"
+        },
+        "src/tatc/analysis/platform_track.py": {
+          "bytes": 8359,
+          "sha256": "c3ee0fbb1924cafd67f3e14fadfa650e369485fa18dad6f79d42b915e437e1b7"
+        },
+        "src/tatc/analysis/point_sampling.py": {
+          "bytes": 46465,
+          "sha256": "099143b953ec359c691c6f36f9195217ee3393070c4d743c1bba6eeb7a231b92"
+        },
+        "src/tatc/analysis/radar_track.py": {
+          "bytes": 4354,
+          "sha256": "10f5561890a4432297093bb0b2789c9bff7e9af2aaa547ffb71510e156de4cba"
+        },
+        "src/tatc/analysis/region_sampling.py": {
+          "bytes": 43331,
+          "sha256": "3aecd84168a70a1f90f4240699225c2b98b52bf92270dc149e0f8f89ad50e805"
+        },
+        "src/tatc/analysis/ro_sampling.py": {
+          "bytes": 27528,
+          "sha256": "be0cc607433b0577cdd3b5cb8fe4bbce1c17b69aed07f076360c7742a2ee4ec9"
+        },
+        "src/tatc/analysis/sample_sizes.py": {
+          "bytes": 6065,
+          "sha256": "e14c64aae0939b3fa8081f6aea46a64404b2f88ec55faaa7d7dec425d94c1cd0"
+        },
+        "src/tatc/analysis/sampling.py": {
+          "bytes": 16094,
+          "sha256": "c4c163aeb064d329985a1b598a964b7d358c7af23bf54aeb3df04787b059e66a"
+        },
+        "src/tatc/analysis/space_sampling.py": {
+          "bytes": 19262,
+          "sha256": "4e9ca062a30e1295e1e45e3aab53a042716d27cb3635d4c9c23d1e02beb1aca2"
+        },
+        "src/tatc/catalog/__init__.py": {
+          "bytes": 1564,
+          "sha256": "51c9f4bb9fa93e8620caa1afe62b40117caa1c6191461f1f6154e3cdf8c59a85"
+        },
+        "src/tatc/catalog/loader.py": {
+          "bytes": 3176,
+          "sha256": "bfbd0e4c1c1def4839a55bb7bf0914b0ee86d8dbbf2db1fec7f09dabc7202a49"
+        },
+        "src/tatc/catalog/metrics.py": {
+          "bytes": 3985,
+          "sha256": "f410238b3a30bbc6e4c9f3d6e4917525866dffe724f8b29b77da9126464074c3"
+        },
+        "src/tatc/catalog/schemas.py": {
+          "bytes": 36323,
+          "sha256": "8016d3d67713f6e5ab9077e5f33756fd410921b5ef30ba1be990d77ae5486b8c"
+        },
+        "src/tatc/catalog/standard.py": {
+          "bytes": 7158,
+          "sha256": "611dda80dfe81a19f1bab4475c6f1037987817f6deaa03ea15cbd217803d0175"
+        },
+        "src/tatc/config.py": {
+          "bytes": 5384,
+          "sha256": "d7a5100601bb6beeaa8bbac46fe1009b3eb1229c1f0f99a995e4a0ae1037f29a"
+        },
+        "src/tatc/constants.py": {
+          "bytes": 2307,
+          "sha256": "22156dce5da1a5b2943ab61ac6252d78e60279ef686e9c7454039ed89080b635"
+        },
+        "src/tatc/generation/__init__.py": {
+          "bytes": 573,
+          "sha256": "40d53c8aae1ced2b5e723c23e2321d814e2a1edb9ced5108651bcbb5f63f80ad"
+        },
+        "src/tatc/generation/_grid.py": {
+          "bytes": 3238,
+          "sha256": "6c0c1c34e4a5092016e223b44e9838aed0d7376edd77dadc10c726e56704c516"
+        },
+        "src/tatc/generation/cells.py": {
+          "bytes": 5113,
+          "sha256": "665948be77f8756e42c8cb70ae51bb8e9b05c7a1476ac3069bf88c0fd8c0aee7"
+        },
+        "src/tatc/generation/points.py": {
+          "bytes": 16073,
+          "sha256": "3fd53a48d5bc18d61e92ef94ad666986d00f8bfde83a6d7555f374c36882429c"
+        },
+        "src/tatc/preprocess/__init__.py": {
+          "bytes": 834,
+          "sha256": "7736890e980a45356bd2f7b1f56bcfaa29f7e3f78ac8b226dd25485afe6bca88"
+        },
+        "src/tatc/preprocess/raster.py": {
+          "bytes": 7508,
+          "sha256": "0c90fb3409083605be32fda0df1df26421676032a9a6af2a982116d3ad89afa2"
+        },
+        "src/tatc/preprocess/terrain.py": {
+          "bytes": 30747,
+          "sha256": "3b693badae73732d0a0e30299cfeb56cf1c24528519880aa611090602868c527"
+        },
+        "src/tatc/schemas/__init__.py": {
+          "bytes": 1569,
+          "sha256": "774e56f3ae9e63f89ba5578f38903f0f0dbbe21b9e90afb54d601e30ec618886"
+        },
+        "src/tatc/schemas/architecture.py": {
+          "bytes": 570,
+          "sha256": "8fa8a28664b7468a6a11bf083f2a526df36066ae6b5b83f5c2511d93a64e6990"
+        },
+        "src/tatc/schemas/attitude.py": {
+          "bytes": 32845,
+          "sha256": "25b6de8ef2c3e3727188f8f8c75c87671281eee9b5ea03b6a32eb4bb757fde18"
+        },
+        "src/tatc/schemas/instrument/__init__.py": {
+          "bytes": 1606,
+          "sha256": "1648b0b21159dd1fcd6ad0b3d6a6e68f469b138a39f2b27f42f40af73db5002f"
+        },
+        "src/tatc/schemas/instrument/conical.py": {
+          "bytes": 19398,
+          "sha256": "7a8a3d0e43b807982801ac0f6c86791005db8427c473ae7aef46d7cb092e1c4a"
+        },
+        "src/tatc/schemas/instrument/pointed.py": {
+          "bytes": 29462,
+          "sha256": "76d37cc5c604df9866e011992b5e9f8b77d5a771a91a8570e5a7d39dd25acfdb"
+        },
+        "src/tatc/schemas/instrument/simple.py": {
+          "bytes": 13225,
+          "sha256": "b8e76c3394436a980019d28e62182e9c9622a8156554bdbc1c261ae60fd16487"
+        },
+        "src/tatc/schemas/orbit/__init__.py": {
+          "bytes": 832,
+          "sha256": "da8d3786f597f70d1174b2c0ad32e86310e676c78888d7faae8bca32d34195fe"
+        },
+        "src/tatc/schemas/orbit/base.py": {
+          "bytes": 7756,
+          "sha256": "679bea46b900b71825959218cdc555155a18844bd9459b561379337ee80955fa"
+        },
+        "src/tatc/schemas/orbit/base_circular.py": {
+          "bytes": 1564,
+          "sha256": "cbed3031324378d22d9526666a6facf9fa08ebacb01e3aea5fa03265225f575f"
+        },
+        "src/tatc/schemas/orbit/base_molniya_tundra.py": {
+          "bytes": 14649,
+          "sha256": "5eddc754fdbc8e6becdb0bcd0934a724a5e6c84c88ae436092797489f03a7118"
+        },
+        "src/tatc/schemas/orbit/circular.py": {
+          "bytes": 2235,
+          "sha256": "5bfe4d0103bb15381c9cc8c2b735c55e93293ea1fc7380cb5bb89e22f9dd02eb"
+        },
+        "src/tatc/schemas/orbit/geosynchronous.py": {
+          "bytes": 3497,
+          "sha256": "1fd5ee4bc039ebcfd96a793b313b38ed7fc9ce59194a944d57efda444bb3b5de"
+        },
+        "src/tatc/schemas/orbit/gp.py": {
+          "bytes": 45714,
+          "sha256": "8de1db8e24e0258e9b27a3b4de10cb174b1be4f2a5b3e1edafbeae1074aee2ee"
+        },
+        "src/tatc/schemas/orbit/gp_elements.py": {
+          "bytes": 20432,
+          "sha256": "cc38c749d3fc2fc63a696d96a10c9abad403d30851a49ce3e7325c9f9641616f"
+        },
+        "src/tatc/schemas/orbit/keplerian.py": {
+          "bytes": 4361,
+          "sha256": "72aa873e5437540a358838a22e58309229376ad4c1ce77aabc9a30efef06c679"
+        },
+        "src/tatc/schemas/orbit/molniya.py": {
+          "bytes": 1933,
+          "sha256": "9e98a2ee3f512b15e2401574ffa04efb7720c9301c99a5d17e2c5e529f3f0ed8"
+        },
+        "src/tatc/schemas/orbit/sun_synchronous.py": {
+          "bytes": 6206,
+          "sha256": "d20a4fed1b999df3a3d916333804b5d15f6ea0107003cf810c9a3a2828f6c279"
+        },
+        "src/tatc/schemas/orbit/tundra.py": {
+          "bytes": 1943,
+          "sha256": "6832c07a1fd2c2a83807342ddd3a9b314db45f3ba7e23113f668c0455055cbcb"
+        },
+        "src/tatc/schemas/orbit/two_line_elements.py": {
+          "bytes": 6231,
+          "sha256": "1ed94f6150470ab5eb11e7b5b8c6e49e2a7758f32ab4a046a2a3287c339fdfd7"
+        },
+        "src/tatc/schemas/space/__init__.py": {
+          "bytes": 607,
+          "sha256": "e205146a59150f3985e74b873c51a676b620aa6aa27941c8f6dd92f28b48ecae"
+        },
+        "src/tatc/schemas/space/base.py": {
+          "bytes": 3024,
+          "sha256": "de0bbce0a81bd92b4ab16ef5be0b9c1cb01ba4e6d3579322037fbba795b68f71"
+        },
+        "src/tatc/schemas/space/base_constellation.py": {
+          "bytes": 605,
+          "sha256": "50213cb065a7a2631aaf83da4ea18997f72448638d3054a360e96855e42757d2"
+        },
+        "src/tatc/schemas/space/mog.py": {
+          "bytes": 6569,
+          "sha256": "f6decf3a0e5ca17bba38fd79c986c477c6b5b6247389f40415c99f21c689ec95"
+        },
+        "src/tatc/schemas/space/satellite.py": {
+          "bytes": 501,
+          "sha256": "123e16769c0c59535b70ff8098c79c7aa4ccf3527f3a2d9e7cab01ab6226c993"
+        },
+        "src/tatc/schemas/space/soc.py": {
+          "bytes": 11310,
+          "sha256": "1f4f8d23d0fccd908807cad85de7531f0abfe866920131178cd2aa7c0df072ac"
+        },
+        "src/tatc/schemas/space/train.py": {
+          "bytes": 4275,
+          "sha256": "ec212e22995ff504083b9e1baf076e4829e2b6a6705fcb2ad071e475328736fd"
+        },
+        "src/tatc/schemas/space/walker.py": {
+          "bytes": 7281,
+          "sha256": "3ce4e56333280057cca2762c2307ed6a7e728cffd2d4eb56803794360656d580"
+        },
+        "src/tatc/schemas/surface/__init__.py": {
+          "bytes": 495,
+          "sha256": "4fc26b8587719d425a3be7df81a60672bc083b468626c7af6514b161cbad43b1"
+        },
+        "src/tatc/schemas/surface/platform.py": {
+          "bytes": 7867,
+          "sha256": "7693418c1b11cb16c7d1e826bbe682dc8dce3b787d4b432fadb814a0427fcc36"
+        },
+        "src/tatc/schemas/surface/point.py": {
+          "bytes": 1023,
+          "sha256": "de538fc8ec1c5bc4b50fa6da804137433016a7b91aa5c3a8ee8750fa76bf65ce"
+        },
+        "src/tatc/schemas/surface/radar.py": {
+          "bytes": 16775,
+          "sha256": "8e462406ad97fe30fceab434308c85bc615b364dd1b823f73037ab24e4284bbb"
+        },
+        "src/tatc/schemas/surface/station.py": {
+          "bytes": 789,
+          "sha256": "0abd4e81c16a8992ddfb6b645a515c9861fcfbfddf518500b31afcb596b6b6c0"
+        },
+        "src/tatc/schemas/surface/terrain.py": {
+          "bytes": 4030,
+          "sha256": "d81546e9228e4627396abb3464f0e1f0244fa6c826e524cd68e4c80eb203d01e"
+        },
+        "src/tatc/utils/__init__.py": {
+          "bytes": 4340,
+          "sha256": "d82d4d7dbda571d16bade3fc6d594389cac980a666326d0eab6334ba07030896"
+        },
+        "src/tatc/utils/atmosphere.py": {
+          "bytes": 3838,
+          "sha256": "13011c9a0aa34f95f20468b51f7c5cbbfa3b6fc8cbc44ed0baf8b22265a2315f"
+        },
+        "src/tatc/utils/cache.py": {
+          "bytes": 2321,
+          "sha256": "1b0ede42a930eaacea7f7aea68a071082a04198ba897afaa2d69efe6d072a826"
+        },
+        "src/tatc/utils/computation.py": {
+          "bytes": 2324,
+          "sha256": "201969a5b6a3f009d8a2d393d7448713be1e919f8b27d5fd707041a24d127c71"
+        },
+        "src/tatc/utils/earth_orientation.py": {
+          "bytes": 8101,
+          "sha256": "5ad4cd2a9cc1fab177e2f34da4329623f688ba793f2dd8cd34733a22d3e72196"
+        },
+        "src/tatc/utils/ellipsoid.py": {
+          "bytes": 14604,
+          "sha256": "2af5d2d7d3c52c3671b6b92e2668a97957008d3203d26327d16d6d56321b4fc1"
+        },
+        "src/tatc/utils/formatting.py": {
+          "bytes": 1272,
+          "sha256": "fead897e5820378c10b5660ace48274bb800b4039d0550dd379484a84c1b2cb7"
+        },
+        "src/tatc/utils/geometry.py": {
+          "bytes": 39878,
+          "sha256": "5f8ac658cdb44a5ded7a3c5d03a9e23b8cb5cf36fb69459b9895176a5fddf1a1"
+        },
+        "src/tatc/utils/glint.py": {
+          "bytes": 7661,
+          "sha256": "eb22b39cdb72baaebbfc5ce6c45baafd6d4fa7939020d5516f8c624e4a3c155d"
+        },
+        "src/tatc/utils/observation.py": {
+          "bytes": 18501,
+          "sha256": "6bd531dbc1dec61ddb82e224cfe0aedfef674bdff376b15ef7ca268277ba47cc"
+        },
+        "src/tatc/utils/orbital.py": {
+          "bytes": 17579,
+          "sha256": "a1e028498ec8ee904d1a78e047b3d4705c74109370164349557085658a573658"
+        },
+        "src/tatc/utils/projection.py": {
+          "bytes": 80326,
+          "sha256": "86dcf2f89f9dd3fb3beeb2e71221d32edf14b2dfc8a589b7c970a2a60d64c2f3"
+        },
+        "src/tatc/utils/propagation.py": {
+          "bytes": 34335,
+          "sha256": "03dfa23c59f00182a54566032c6c65d3aa6a2ca833898ed96b03c73fc593d49a"
+        },
+        "src/tatc/utils/radar.py": {
+          "bytes": 20892,
+          "sha256": "7f0a4e1d92756f3429a474047d89a1e1409135690f69861354641fe77c1a01f0"
+        },
+        "src/tatc/utils/surface.py": {
+          "bytes": 1725,
+          "sha256": "96ee16c55ed567b79fbbb14333fdc7a9e696df8499b85079a2dea7ec2cc60e1f"
+        },
+        "src/tatc/utils/time.py": {
+          "bytes": 6222,
+          "sha256": "55ca39532bfd93085e26e497a9cc296038aed935e52ea7c8ff1d2802cf150bb8"
+        }
+      },
+      "tree": "34082766302e52a119ac80d076a913d2e8fc28f9",
+      "url": "https://github.com/code-lab-org/tatc/tree/b459b9a02b53cb8d7a171a81fa995df0856dff53"
+    },
+    "stable": {
+      "commit": "69e5a04bce26e5bd31d9c286f884e0bbbc3373db",
+      "counts": {
+        "declared_export_target_kinds": {
+          "class": 94,
+          "enum": 14,
+          "function": 175,
+          "type_alias": 5
+        },
+        "definition_rows": 887,
+        "families": {
+          "access": 6,
+          "airborne": 36,
+          "architecture": 4,
+          "atmosphere": 6,
+          "attitude": 25,
+          "catalog": 163,
+          "constellations": 94,
+          "coverage": 22,
+          "dop": 4,
+          "earth_orbits": 93,
+          "generation": 15,
+          "infrastructure": 77,
+          "instruments": 112,
+          "latency": 8,
+          "math_geometry": 22,
+          "occultation": 6,
+          "orbit_math": 32,
+          "orbits": 77,
+          "radar": 18,
+          "raster": 2,
+          "risk_cost": 130,
+          "statistics": 12,
+          "surface": 37,
+          "terrain": 14,
+          "tracks": 20,
+          "trade": 179
+        },
+        "kinds": {
+          "class": 156,
+          "enum": 14,
+          "function": 233,
+          "method": 390,
+          "module_export": 8,
+          "property": 62,
+          "reexport": 314,
+          "type_alias": 22,
+          "validator": 10,
+          "value_export": 5
+        },
+        "overload_declarations_collapsed": 19,
+        "rows": 1214,
+        "unique_declared_package_export_targets": 288
+      },
+      "files": {
+        "LICENSE": {
+          "bytes": 1560,
+          "sha256": "cf6886fd223c4b8cfc410049ddb5c381ca43e4caa3a6ac67c5f8ac71e9598ee5"
+        },
+        "README.md": {
+          "bytes": 5519,
+          "sha256": "aedac79e5e820a8203e2383b69897719faaea73ec98dadf2d47583d047180d0b"
+        },
+        "pyproject.toml": {
+          "bytes": 2822,
+          "sha256": "429e0c3d8fef3c4dd8380101bf9ff3ba0e4c4f066bb5877cf55cf48aeb05c54f"
+        },
+        "src/tatc/__init__.py": {
+          "bytes": 354,
+          "sha256": "f686db34d65b7e17d75f1d3409d1a875d2092154811ea5575f6615024f2797ac"
+        },
+        "src/tatc/_warnings.py": {
+          "bytes": 1597,
+          "sha256": "559b7f4ef16077e1a3a96f7c848aa1e908a22742ba1132312fb82a42dc6d1294"
+        },
+        "src/tatc/analysis/__init__.py": {
+          "bytes": 3225,
+          "sha256": "fd926ae21c2ad1cafd739de53ff52c733883573489d7b96e54162e614c5d6cd1"
+        },
+        "src/tatc/analysis/_tracks.py": {
+          "bytes": 37281,
+          "sha256": "aedb3dc0da48ff4a70e77bf26208a73892989223d170cf3604dfee6d77c092f2"
+        },
+        "src/tatc/analysis/airborne_track.py": {
+          "bytes": 8841,
+          "sha256": "f810a48106b7079b089a38b118ebc7e5a11fb4a8cb3ffa2271e58a0f1beda196"
+        },
+        "src/tatc/analysis/check.py": {
+          "bytes": 26838,
+          "sha256": "e64c8f60f44da20ca6eba8fe651cb431106fd5763c8df2f6af34ad5927760c53"
+        },
+        "src/tatc/analysis/coincidence.py": {
+          "bytes": 29866,
+          "sha256": "2f0c3b6986a1960c82e9d653a34c5aa1d481e67d5a24ad2b97b786bbf1070c38"
+        },
+        "src/tatc/analysis/coverage_metrics.py": {
+          "bytes": 23152,
+          "sha256": "e4280f001ad59bff305ea87420780406003328badcf978d2daa592358c94b518"
+        },
+        "src/tatc/analysis/dop_sampling.py": {
+          "bytes": 8291,
+          "sha256": "87cb15fffe87bea5355065b6cdc96c4357d9ef4a9b7cc869d61a38ebd42149e2"
+        },
+        "src/tatc/analysis/feature_sampling.py": {
+          "bytes": 18772,
+          "sha256": "9c8255acf4a05b3bf060fac35a57e9802a88ae33dd2ae5ff5e8b36f3cde0603a"
+        },
+        "src/tatc/analysis/footprints.py": {
+          "bytes": 31067,
+          "sha256": "77a28c49641b94d1b23990fc7d69b24c2bbeeba0394dd04e8885a7fdf3b80b5f"
+        },
+        "src/tatc/analysis/ground_track.py": {
+          "bytes": 18221,
+          "sha256": "8285d23793d0a1ed5bcbafd3ac2048628c9ce3f58a14a070aee02e70c954fdf7"
+        },
+        "src/tatc/analysis/latency_sampling.py": {
+          "bytes": 14647,
+          "sha256": "c16f30f07a3c1dfdbb7d77177145b56ebb23033606b19e1783c05d5c950f6641"
+        },
+        "src/tatc/analysis/limb_sampling.py": {
+          "bytes": 16209,
+          "sha256": "7120d10d63bfd5b365c2706fdb4def0cc2ea9497574747f366a61737152fe24b"
+        },
+        "src/tatc/analysis/orbit_track.py": {
+          "bytes": 12459,
+          "sha256": "e7766b0a90de45eb5a9c19c6c168bb26b05c1ca1c3bcddabd818e319f4fd1698"
+        },
+        "src/tatc/analysis/point_sampling.py": {
+          "bytes": 47084,
+          "sha256": "d3b8ad8bdc69d3648c978734cd3a96c6a2c9caaa8f5cc8ab582d7e3f90436441"
+        },
+        "src/tatc/analysis/radar_track.py": {
+          "bytes": 6512,
+          "sha256": "e4d9a3d3ac9c3fa854170687d7528c2e08a9b6d3f82ac547bf00de8fce8b2515"
+        },
+        "src/tatc/analysis/region_sampling.py": {
+          "bytes": 44074,
+          "sha256": "9c21e6e25341b9db334a38549028e53278242cb6efa0468b32cde84cd4b1addc"
+        },
+        "src/tatc/analysis/ro_sampling.py": {
+          "bytes": 27386,
+          "sha256": "5e12431ad7eba3d65838d42091b7a8e24986bd751cece3e0738b4d3af6766226"
+        },
+        "src/tatc/analysis/sample_sizes.py": {
+          "bytes": 8607,
+          "sha256": "b45b182de8cd6bda51e6e801e34c7fde4be13d811191f9500da8e5f931755b48"
+        },
+        "src/tatc/analysis/sampling.py": {
+          "bytes": 16102,
+          "sha256": "a36d45284803c4733f93dd7b0ade67ad7a355183b35fb221c04ef536d86847fd"
+        },
+        "src/tatc/analysis/space_sampling.py": {
+          "bytes": 19959,
+          "sha256": "4235ee58ffe79ebc54f684c03b33226610830866bca1c6ca942363ad48416f44"
+        },
+        "src/tatc/analysis/sufficiency.py": {
+          "bytes": 39467,
+          "sha256": "14a325080fa27ae385b3f2d2854d120f7e0375693e118ffe02e5fed2450bc835"
+        },
+        "src/tatc/analysis/surface_track.py": {
+          "bytes": 12810,
+          "sha256": "fb7b40295ae1d68bb3008640bec09cbc3ecc2aae7d0e75fb8e8dff94098473ca"
+        },
+        "src/tatc/catalog/__init__.py": {
+          "bytes": 2142,
+          "sha256": "e133a53473fd20aed23857d474ef563bd602afacabe62b2f2c57ce66cab71532"
+        },
+        "src/tatc/catalog/loader.py": {
+          "bytes": 13893,
+          "sha256": "594aa13c82e245dbeb7659935887dc9ef9da5b721b7a5b36a177edbe32777cca"
+        },
+        "src/tatc/catalog/metrics.py": {
+          "bytes": 3985,
+          "sha256": "f410238b3a30bbc6e4c9f3d6e4917525866dffe724f8b29b77da9126464074c3"
+        },
+        "src/tatc/catalog/records.py": {
+          "bytes": 6785,
+          "sha256": "6ce5136140a40facabb91fff49d8cfece6eeaa57cfecafe0e7d470295c15fee6"
+        },
+        "src/tatc/catalog/schemas.py": {
+          "bytes": 52601,
+          "sha256": "a7659532d3d92f4357e5522a10fe907386d679cf3d5a7f6f79ac200bcfd9d788"
+        },
+        "src/tatc/catalog/standard.py": {
+          "bytes": 23391,
+          "sha256": "c25a7812027035b8697999257200e408b36ce3fd65e775e88d7fef27fb079ee2"
+        },
+        "src/tatc/catalog/system_orbits.py": {
+          "bytes": 13574,
+          "sha256": "43695cd9d20b03af3b57327041d5ecefdcd1b51948acf835bf43b30c5862bc6d"
+        },
+        "src/tatc/catalog/system_schemas.py": {
+          "bytes": 51374,
+          "sha256": "e9ad589e6a3d3b7075e30ef01d2d825d1213f9aed10e8a49df545ccc9f11623e"
+        },
+        "src/tatc/catalog/system_standard.py": {
+          "bytes": 15992,
+          "sha256": "5adc32672a200efba7d1076c788d589b68175d01e4c605ac3f13b66942c3e645"
+        },
+        "src/tatc/config.py": {
+          "bytes": 5384,
+          "sha256": "d7a5100601bb6beeaa8bbac46fe1009b3eb1229c1f0f99a995e4a0ae1037f29a"
+        },
+        "src/tatc/constants.py": {
+          "bytes": 2307,
+          "sha256": "22156dce5da1a5b2943ab61ac6252d78e60279ef686e9c7454039ed89080b635"
+        },
+        "src/tatc/generation/__init__.py": {
+          "bytes": 573,
+          "sha256": "40d53c8aae1ced2b5e723c23e2321d814e2a1edb9ced5108651bcbb5f63f80ad"
+        },
+        "src/tatc/generation/_grid.py": {
+          "bytes": 3238,
+          "sha256": "6c0c1c34e4a5092016e223b44e9838aed0d7376edd77dadc10c726e56704c516"
+        },
+        "src/tatc/generation/cells.py": {
+          "bytes": 5047,
+          "sha256": "5d02179d423e1b3195118adb5f9bb7534d5084f441409fbb62f04a4b4b6fd058"
+        },
+        "src/tatc/generation/points.py": {
+          "bytes": 20755,
+          "sha256": "2b8b78739e389da61f1c4424caea067bbcc76db9916f2d3b996d24589738afd3"
+        },
+        "src/tatc/preprocess/__init__.py": {
+          "bytes": 1753,
+          "sha256": "53b8117ed3ab35881f766ddc551f630f37c0bcec77676d167c2fdd005cbaa6e7"
+        },
+        "src/tatc/preprocess/airborne.py": {
+          "bytes": 26253,
+          "sha256": "0a1c1fb1cf1a26575dd4e2195ddecf6beaed6966ed09652bf03e2f9404f2983e"
+        },
+        "src/tatc/preprocess/raster.py": {
+          "bytes": 7508,
+          "sha256": "0c90fb3409083605be32fda0df1df26421676032a9a6af2a982116d3ad89afa2"
+        },
+        "src/tatc/preprocess/terrain.py": {
+          "bytes": 36471,
+          "sha256": "6e6772b333094abedca00fc8f6a5bd003b8cb06cd1a73747942533f117a4bf90"
+        },
+        "src/tatc/schemas/__init__.py": {
+          "bytes": 1993,
+          "sha256": "005848afea76d906c8eb0971150de5e62e3bd35124d163f345563fc55cb8c51c"
+        },
+        "src/tatc/schemas/air/__init__.py": {
+          "bytes": 203,
+          "sha256": "eec9dee5aefad11767861e9bec568f35f4348f39cab9cebcb1c158f7acf9baaa"
+        },
+        "src/tatc/schemas/air/aircraft.py": {
+          "bytes": 7924,
+          "sha256": "402d755ae708b7ea4ed2259a669918d1c07e045e86a7cfcdad6a24a3e21ffb4a"
+        },
+        "src/tatc/schemas/air/trajectory.py": {
+          "bytes": 28775,
+          "sha256": "54d6a24f5f3cbc804b576dc673e894a47ea1b90013fc3fadf4c038eb19e79a3f"
+        },
+        "src/tatc/schemas/architecture.py": {
+          "bytes": 570,
+          "sha256": "8fa8a28664b7468a6a11bf083f2a526df36066ae6b5b83f5c2511d93a64e6990"
+        },
+        "src/tatc/schemas/attitude.py": {
+          "bytes": 33035,
+          "sha256": "14cbf50cea2f8428530f822c91f929cf72c4fc7d612c61da2f52cecbd74d0ff0"
+        },
+        "src/tatc/schemas/instrument/__init__.py": {
+          "bytes": 4342,
+          "sha256": "c160ecb16a95de457d1270e42c14958d9a5f337d12279360488a9ccd69a51ed4"
+        },
+        "src/tatc/schemas/instrument/conical.py": {
+          "bytes": 19398,
+          "sha256": "7a8a3d0e43b807982801ac0f6c86791005db8427c473ae7aef46d7cb092e1c4a"
+        },
+        "src/tatc/schemas/instrument/in_situ.py": {
+          "bytes": 4897,
+          "sha256": "9844e516be8fd8db5ebdbe1ae511c4a7d29bdafa2f24b84eab4ab57ef576edf7"
+        },
+        "src/tatc/schemas/instrument/pointed.py": {
+          "bytes": 30829,
+          "sha256": "63c2e4fc8ab95b6eeb38e35dc720dcc8447ac0ceda5ca5f1e9408b967670b75c"
+        },
+        "src/tatc/schemas/instrument/simple.py": {
+          "bytes": 13225,
+          "sha256": "b8e76c3394436a980019d28e62182e9c9622a8156554bdbc1c261ae60fd16487"
+        },
+        "src/tatc/schemas/orbit/__init__.py": {
+          "bytes": 983,
+          "sha256": "3cc1f035b48359da5394d35cb67058f039df63cd07d702cf91cac32e2a9e6dab"
+        },
+        "src/tatc/schemas/orbit/base.py": {
+          "bytes": 7756,
+          "sha256": "679bea46b900b71825959218cdc555155a18844bd9459b561379337ee80955fa"
+        },
+        "src/tatc/schemas/orbit/base_circular.py": {
+          "bytes": 1564,
+          "sha256": "cbed3031324378d22d9526666a6facf9fa08ebacb01e3aea5fa03265225f575f"
+        },
+        "src/tatc/schemas/orbit/base_molniya_tundra.py": {
+          "bytes": 14649,
+          "sha256": "5eddc754fdbc8e6becdb0bcd0934a724a5e6c84c88ae436092797489f03a7118"
+        },
+        "src/tatc/schemas/orbit/circular.py": {
+          "bytes": 2235,
+          "sha256": "5bfe4d0103bb15381c9cc8c2b735c55e93293ea1fc7380cb5bb89e22f9dd02eb"
+        },
+        "src/tatc/schemas/orbit/geosynchronous.py": {
+          "bytes": 4582,
+          "sha256": "3d7dcc4f9e677d3e31652c2cafeb3abd403566649a2175f4a447f3550bcd8624"
+        },
+        "src/tatc/schemas/orbit/gp.py": {
+          "bytes": 48491,
+          "sha256": "199be87dbafa971ce3d75002fe2ee961bc14b7e2b113cd1cfec7036d81970022"
+        },
+        "src/tatc/schemas/orbit/gp_elements.py": {
+          "bytes": 20608,
+          "sha256": "dfc6b2300b2469c2c8d8b1a33a1466c0e7742cdc89dbb4e9ab013f2d40fd471a"
+        },
+        "src/tatc/schemas/orbit/keplerian.py": {
+          "bytes": 4361,
+          "sha256": "72aa873e5437540a358838a22e58309229376ad4c1ce77aabc9a30efef06c679"
+        },
+        "src/tatc/schemas/orbit/molniya.py": {
+          "bytes": 1933,
+          "sha256": "9e98a2ee3f512b15e2401574ffa04efb7720c9301c99a5d17e2c5e529f3f0ed8"
+        },
+        "src/tatc/schemas/orbit/repeat_ground_track.py": {
+          "bytes": 16088,
+          "sha256": "59e6c5e6f1f26321b2584712d71605c5c1296aa8fa7965de3d837b527ff22b87"
+        },
+        "src/tatc/schemas/orbit/sun_synchronous.py": {
+          "bytes": 6206,
+          "sha256": "d20a4fed1b999df3a3d916333804b5d15f6ea0107003cf810c9a3a2828f6c279"
+        },
+        "src/tatc/schemas/orbit/tundra.py": {
+          "bytes": 1943,
+          "sha256": "6832c07a1fd2c2a83807342ddd3a9b314db45f3ba7e23113f668c0455055cbcb"
+        },
+        "src/tatc/schemas/orbit/two_line_elements.py": {
+          "bytes": 6231,
+          "sha256": "1ed94f6150470ab5eb11e7b5b8c6e49e2a7758f32ab4a046a2a3287c339fdfd7"
+        },
+        "src/tatc/schemas/space/__init__.py": {
+          "bytes": 607,
+          "sha256": "e205146a59150f3985e74b873c51a676b620aa6aa27941c8f6dd92f28b48ecae"
+        },
+        "src/tatc/schemas/space/base.py": {
+          "bytes": 3557,
+          "sha256": "a0e849610f81d5f6c7abc135eaf9bdde4218abba4b28f7dd3c202e97ce41a361"
+        },
+        "src/tatc/schemas/space/base_constellation.py": {
+          "bytes": 605,
+          "sha256": "50213cb065a7a2631aaf83da4ea18997f72448638d3054a360e96855e42757d2"
+        },
+        "src/tatc/schemas/space/mog.py": {
+          "bytes": 6569,
+          "sha256": "f6decf3a0e5ca17bba38fd79c986c477c6b5b6247389f40415c99f21c689ec95"
+        },
+        "src/tatc/schemas/space/satellite.py": {
+          "bytes": 1374,
+          "sha256": "259dccab5c2f166a1723a141fdb6eadc67ad278f341d0b45b4c4c8b4521fbf58"
+        },
+        "src/tatc/schemas/space/soc.py": {
+          "bytes": 11310,
+          "sha256": "1f4f8d23d0fccd908807cad85de7531f0abfe866920131178cd2aa7c0df072ac"
+        },
+        "src/tatc/schemas/space/train.py": {
+          "bytes": 4275,
+          "sha256": "ec212e22995ff504083b9e1baf076e4829e2b6a6705fcb2ad071e475328736fd"
+        },
+        "src/tatc/schemas/space/walker.py": {
+          "bytes": 7281,
+          "sha256": "3ce4e56333280057cca2762c2307ed6a7e728cffd2d4eb56803794360656d580"
+        },
+        "src/tatc/schemas/surface/__init__.py": {
+          "bytes": 495,
+          "sha256": "4fc26b8587719d425a3be7df81a60672bc083b468626c7af6514b161cbad43b1"
+        },
+        "src/tatc/schemas/surface/platform.py": {
+          "bytes": 7513,
+          "sha256": "c89b22af099c4d377e82c2508ab4f2b7a43bce67729e8181e844243490f878e4"
+        },
+        "src/tatc/schemas/surface/point.py": {
+          "bytes": 1125,
+          "sha256": "b398d52f7d2558c6fd53d1e2d2fd2347056bc069cac2943c196af565885eee7f"
+        },
+        "src/tatc/schemas/surface/radar.py": {
+          "bytes": 18631,
+          "sha256": "4f0795405c6500ecc37eb527445190e276a717129fc5594eb76bd5c4a7ccda04"
+        },
+        "src/tatc/schemas/surface/station.py": {
+          "bytes": 789,
+          "sha256": "0abd4e81c16a8992ddfb6b645a515c9861fcfbfddf518500b31afcb596b6b6c0"
+        },
+        "src/tatc/schemas/surface/terrain.py": {
+          "bytes": 4030,
+          "sha256": "d81546e9228e4627396abb3464f0e1f0244fa6c826e524cd68e4c80eb203d01e"
+        },
+        "src/tatc/tradespace/__init__.py": {
+          "bytes": 4667,
+          "sha256": "4adc23c62cf023d62c6b46c624da92dfad67b136738b9157012f2cbcac1fd7e7"
+        },
+        "src/tatc/tradespace/alerts.py": {
+          "bytes": 1311,
+          "sha256": "a2fec94c6f05572f216aca9310b5be225588daf59ba25cbd7aa838a3556e6692"
+        },
+        "src/tatc/tradespace/attribution.py": {
+          "bytes": 27292,
+          "sha256": "d1e20707400236ee87e2f80b061a8f45c2f24b25b73ed2c161ae055e7b862afd"
+        },
+        "src/tatc/tradespace/cache.py": {
+          "bytes": 14707,
+          "sha256": "48df68792fcdb61a40244c5dcbcfca5f0fcefe45ccad1b24f6f79cf019dcf62d"
+        },
+        "src/tatc/tradespace/comparison.py": {
+          "bytes": 6765,
+          "sha256": "94fb26cbf591fb4d03217f97e14206b4676648c1d776d4bfc3e9bc7d2dc6d76f"
+        },
+        "src/tatc/tradespace/confirmation.py": {
+          "bytes": 7336,
+          "sha256": "bd1f5d6b4fed32e6813e7be57c6eb8059b870f2447fddc935288180d74bc8bd8"
+        },
+        "src/tatc/tradespace/constellations.py": {
+          "bytes": 53451,
+          "sha256": "06137efb3da1f8835d3c5871870c00f57aec4460f25007b67382169bc77d4d89"
+        },
+        "src/tatc/tradespace/cost.py": {
+          "bytes": 40491,
+          "sha256": "40076ce520310aff3e23364fcaad9a5f50948e90109b11012224f85ca7f36132"
+        },
+        "src/tatc/tradespace/criteria.py": {
+          "bytes": 21370,
+          "sha256": "2abe45f5a76b4d8ddc3be6e71a62b6e9a826f238e6985b4504ebe716a6db5588"
+        },
+        "src/tatc/tradespace/deployment.py": {
+          "bytes": 30001,
+          "sha256": "8a82d74dc0fb7d2342d49abd10edf97465d327828fff6b62cc28f60dd297a8b2"
+        },
+        "src/tatc/tradespace/dominance.py": {
+          "bytes": 5598,
+          "sha256": "4e372620f4faae44afdfae63ab726611d38edaae4747180ef8d70387495e8782"
+        },
+        "src/tatc/tradespace/events.py": {
+          "bytes": 14278,
+          "sha256": "1be78192effd687d1c6870ec31df2286ed35b538a53ad4861272e8814cc74b29"
+        },
+        "src/tatc/tradespace/expectations.py": {
+          "bytes": 12608,
+          "sha256": "12b7c83526f74952a3df04656a32a576dbec6a39be97107685e6ef452bc6e858"
+        },
+        "src/tatc/tradespace/failures.py": {
+          "bytes": 19853,
+          "sha256": "bb6cbbafd38bb04ffbfb962c1063dda7458a31d1cbfa2dc7241e0ff589332e26"
+        },
+        "src/tatc/tradespace/fingerprint.py": {
+          "bytes": 45968,
+          "sha256": "1f7263e837ff3429e59ff6005355ed6fad01efcb84a77068273246b628b9e8e7"
+        },
+        "src/tatc/tradespace/hashing.py": {
+          "bytes": 1222,
+          "sha256": "4dd6222d51d82c0626f8b060038e578583b08efc022107225caaf5b7abf20d1f"
+        },
+        "src/tatc/tradespace/histories.py": {
+          "bytes": 18243,
+          "sha256": "4d98047d28f6e66d537adb204e926a3a014f2b03d75d734c7d5789db853edba0"
+        },
+        "src/tatc/tradespace/memory.py": {
+          "bytes": 904,
+          "sha256": "c812b9de29dd42a9720cc052842fac59e6f0fb358039cca230d705728cf2b6c5"
+        },
+        "src/tatc/tradespace/mission.py": {
+          "bytes": 33920,
+          "sha256": "28a79fd497e30232db5defceb2be44937f61ffe2dd93178be2c544d2690c56d5"
+        },
+        "src/tatc/tradespace/nodes.py": {
+          "bytes": 17411,
+          "sha256": "6dbde6af16a0fd3b3be69e8253cfb71fe6dffed0288785d243465f6fa4182a37"
+        },
+        "src/tatc/tradespace/observations.py": {
+          "bytes": 28600,
+          "sha256": "f115d40d41ca9b358696de362c51744bc49f73cd3d38813500ddc45cbd1f1e90"
+        },
+        "src/tatc/tradespace/optimization.py": {
+          "bytes": 29620,
+          "sha256": "a991acaafe1d78e1c110c33bfe1b92bdb17c9089b81af13e5e743d0a27e49bf2"
+        },
+        "src/tatc/tradespace/pareto.py": {
+          "bytes": 12286,
+          "sha256": "ece9cf2c651a88822d1b4d801df5a56ebd8cf004bd1359e8f6587a99dc42ea28"
+        },
+        "src/tatc/tradespace/plans.py": {
+          "bytes": 19413,
+          "sha256": "589317ee14dab7df3867fa9ed68c564b7a0d9a447b0085bde3dd9fe088f834ca"
+        },
+        "src/tatc/tradespace/plotting.py": {
+          "bytes": 24072,
+          "sha256": "efa44d61d6f16ce15bef653a91d4ab0d9e07050fe8740227167922b91bd1f858"
+        },
+        "src/tatc/tradespace/references.py": {
+          "bytes": 6548,
+          "sha256": "e088577a8ac25739d3bb51a5ac0c89fc2115e1fe039ba06fbbe711daea19b3a7"
+        },
+        "src/tatc/tradespace/refinement.py": {
+          "bytes": 17614,
+          "sha256": "2494a4581a08cb5ca0f6efb2b678abd9094165bf5e8d9ba690822ad88886a5f4"
+        },
+        "src/tatc/tradespace/scenarios.py": {
+          "bytes": 8346,
+          "sha256": "a0bf70c6dbb7ed012adefa424f283cb1d3ecdc546e2faf9d50630936e9f86421"
+        },
+        "src/tatc/tradespace/screening.py": {
+          "bytes": 8553,
+          "sha256": "c82a50de311cf7a8708d6c22e0eb1010ba4a2b51db83eba1e9ceb1d15dcfc4d0"
+        },
+        "src/tatc/tradespace/sensitivity.py": {
+          "bytes": 5991,
+          "sha256": "2c5d37b2d56a55f4c78b3ab9bf11d16f957acbdb2100742412b4d472532c6c6c"
+        },
+        "src/tatc/tradespace/simulation.py": {
+          "bytes": 18893,
+          "sha256": "5aaccf37e06dbc66e627066ef59a64adb86cd8c3cab78c3244f2c406f6fc07cd"
+        },
+        "src/tatc/tradespace/space.py": {
+          "bytes": 37477,
+          "sha256": "57fbc207dd85cf7e23937328d27a6784d455c5c987d675bf4b55aa01cb083f16"
+        },
+        "src/tatc/tradespace/statistics.py": {
+          "bytes": 12051,
+          "sha256": "06535ceee04249e029f99d8e9d03ce3b0a93ff493591709c6f8a28adf693106d"
+        },
+        "src/tatc/tradespace/store.py": {
+          "bytes": 14809,
+          "sha256": "d0bcb5cf285ff48368070017a15dfd4acccb170f594567b55e9b9228e30af5f9"
+        },
+        "src/tatc/tradespace/study.py": {
+          "bytes": 42784,
+          "sha256": "13bc31cdf7467c77827218d4f0238713f2a951b593076c9bf3682613f641f259"
+        },
+        "src/tatc/tradespace/summary.py": {
+          "bytes": 38233,
+          "sha256": "5228956eb25f0cd9ecc0c136bff83c7ec799a9627aa5f94013f5ee8307b1c356"
+        },
+        "src/tatc/tradespace/tables.py": {
+          "bytes": 12210,
+          "sha256": "31f2708cc18228f80327fa09aab81aae48e198380006c1defcea26af90504f60"
+        },
+        "src/tatc/tradespace/utility.py": {
+          "bytes": 11024,
+          "sha256": "7a26879bb5d110e5a5f41762c788f75bc933c83343cc831af4f1e9f59c88f08b"
+        },
+        "src/tatc/tradespace/values.py": {
+          "bytes": 13333,
+          "sha256": "925d7f20be574c5aaaadaa87651b4bc5bd0e536954a7f8cccf753d10fc818876"
+        },
+        "src/tatc/tradespace/walks.py": {
+          "bytes": 23088,
+          "sha256": "5f84860b608530adbcd0ae76c6446aba69f980a0d3e8487e1e1754291fb774b8"
+        },
+        "src/tatc/utils/__init__.py": {
+          "bytes": 4575,
+          "sha256": "e61bd52caebea933182875012137287b99c0b594f3f7c8352f0ad15999834c76"
+        },
+        "src/tatc/utils/atmosphere.py": {
+          "bytes": 3838,
+          "sha256": "13011c9a0aa34f95f20468b51f7c5cbbfa3b6fc8cbc44ed0baf8b22265a2315f"
+        },
+        "src/tatc/utils/cache.py": {
+          "bytes": 2817,
+          "sha256": "fc96b5e04464ddde46bd5010ed3a4cdd9420bd6ea6f5e2f70c3a409865435871"
+        },
+        "src/tatc/utils/computation.py": {
+          "bytes": 2324,
+          "sha256": "201969a5b6a3f009d8a2d393d7448713be1e919f8b27d5fd707041a24d127c71"
+        },
+        "src/tatc/utils/earth_orientation.py": {
+          "bytes": 8074,
+          "sha256": "51d20d81a933491d622d7cac532eb1da821616b542452044438ea33adddc309b"
+        },
+        "src/tatc/utils/ellipsoid.py": {
+          "bytes": 14604,
+          "sha256": "2af5d2d7d3c52c3671b6b92e2668a97957008d3203d26327d16d6d56321b4fc1"
+        },
+        "src/tatc/utils/formatting.py": {
+          "bytes": 1272,
+          "sha256": "fead897e5820378c10b5660ace48274bb800b4039d0550dd379484a84c1b2cb7"
+        },
+        "src/tatc/utils/geoid.py": {
+          "bytes": 3576,
+          "sha256": "b37078b1132908b0ce4387978a2386b5babc6f008fb2883ffe103198fef56bd0"
+        },
+        "src/tatc/utils/geometry.py": {
+          "bytes": 39882,
+          "sha256": "6c566e0cbf0c2fa99e6e4c4606c34cd0372faded22fc884712c4c76fc8f25e46"
+        },
+        "src/tatc/utils/glint.py": {
+          "bytes": 8239,
+          "sha256": "22f750794650082f0ec6c0a535ff3f21ae24b1fca6764cb671817fea9e47f301"
+        },
+        "src/tatc/utils/observation.py": {
+          "bytes": 18514,
+          "sha256": "105c702f9efbf27ac7b7be2e7f1ca185d703dddd31af16d290c2a87b96d76258"
+        },
+        "src/tatc/utils/orbital.py": {
+          "bytes": 18767,
+          "sha256": "b1cd7d91d706a11dda20b8a4fec798a43c137805a35dc8ab4492fa2c6b85536c"
+        },
+        "src/tatc/utils/projection.py": {
+          "bytes": 84650,
+          "sha256": "a35ed6c73fb8699d0dd2a5b46a133417e1e32d2499ec1da7be2e53773cad741e"
+        },
+        "src/tatc/utils/propagation.py": {
+          "bytes": 34524,
+          "sha256": "15b6e2c2141d51f95dfdde6f8f0375c8ae01c53e98395aecaff8c54ccf8e1a37"
+        },
+        "src/tatc/utils/radar.py": {
+          "bytes": 21077,
+          "sha256": "9f6a88964d91fe87d35fb54075461d386c36dfec971f0ddacb2e85d6b7279b1e"
+        },
+        "src/tatc/utils/surface.py": {
+          "bytes": 1725,
+          "sha256": "96ee16c55ed567b79fbbb14333fdc7a9e696df8499b85079a2dea7ec2cc60e1f"
+        },
+        "src/tatc/utils/time.py": {
+          "bytes": 6339,
+          "sha256": "d05fcef4994b2d78127ed759bb5c01718ff16950b4f09d651c46d892704d15a1"
+        }
+      },
+      "tree": "5b06a8ddba9a7dcc6e086479a22e1208cc333d25",
+      "url": "https://github.com/code-lab-org/tatc/tree/69e5a04bce26e5bd31d9c286f884e0bbbc3373db"
+    }
+  },
+  "soma_source_files": {
+    "schemas/allocation.schema.json": {
+      "bytes": 872,
+      "sha256": "e0e460b79036fe4a16b69657ac5dee9f3490a03c93e6dcf2bfe89046776cb7ee"
+    },
+    "schemas/common.schema.json": {
+      "bytes": 1800,
+      "sha256": "75c7d551406f5075e67f070a2161b0ba92faff84cc718f3aa40a171a66b405a2"
+    },
+    "schemas/contact.schema.json": {
+      "bytes": 1870,
+      "sha256": "8c772d772efd37b43845ce1b74c9ab7782cb2cc116bcff18fbf3758670c1069c"
+    },
+    "schemas/result.schema.json": {
+      "bytes": 4844,
+      "sha256": "c77d5eb3483473632bc21aaff7d0f1a0421b2fa77fa53241ae5ba5ea3e43fb17"
+    },
+    "schemas/scenario.schema.json": {
+      "bytes": 8375,
+      "sha256": "1a8734f97dd23256b76cc2f4ee2463f39ee372c03585246914cee182ffc94b96"
+    },
+    "schemas/state.schema.json": {
+      "bytes": 1229,
+      "sha256": "7426a0a6e32d58a466f3483c265e0936f1486ec017a15d17cbcbc269a3434884"
+    },
+    "schemas/study-result.schema.json": {
+      "bytes": 6727,
+      "sha256": "3eef549d9491e2f344ef71b9dd9707a4c9fa448121690e78b71b1ab124df6ec4"
+    },
+    "schemas/study.schema.json": {
+      "bytes": 1883,
+      "sha256": "5cacf5d139da9a436a1bce9d4e05c59f33536cdc9b106ec100caf34032359848"
+    },
+    "soma/__init__.py": {
+      "bytes": 307,
+      "sha256": "96d6e2a93ea819922fa6f4568fc4ee934e1c31875ca9cbbbf50b9bb7c95b4904"
+    },
+    "soma/__main__.py": {
+      "bytes": 11232,
+      "sha256": "aa357b6c380bdd4d6829605e0af44b042de9ba57522c88966d2af4a4a4505685"
+    },
+    "soma/api/__init__.py": {
+      "bytes": 63,
+      "sha256": "47138a01dcf04aefb8a9af1eb10a46e221c9be57e83c86d910f160ae17db2d6c"
+    },
+    "soma/api/app.py": {
+      "bytes": 15659,
+      "sha256": "7833b48a5c084ed4d25bbd73febb14515eb86f3bcc1182b364367b552b57268e"
+    },
+    "soma/api/delivery.py": {
+      "bytes": 34873,
+      "sha256": "b949f895ca65eba07584560dfa898939cf0f2f53b152aea1bb8049d05f4c81a3"
+    },
+    "soma/api/moon.py": {
+      "bytes": 12794,
+      "sha256": "35f16feb66415e306387136d9e83995fafd93279329c202d266ecc11702e3942"
+    },
+    "soma/api/native.py": {
+      "bytes": 937,
+      "sha256": "6ef92f4f74350cf9f524b6c7213a4c9cf7ef57eabf6681e73e93d8c7cce6d717"
+    },
+    "soma/api/processes.py": {
+      "bytes": 2914,
+      "sha256": "b3b0e7abc6d2f493b450bd753edb174ce11cc5ab047e4a211469d46b4c74d5cd"
+    },
+    "soma/api/research.py": {
+      "bytes": 6780,
+      "sha256": "2609005fc443cf970907dd4cfd2c9c1a2d957f4e11b9a88138e771ec1538a0e5"
+    },
+    "soma/api/research_jobs.py": {
+      "bytes": 19584,
+      "sha256": "22c03d9757914d90795d678b499d882c09cb68b5a6d1df97aa5af8cbd1b571d5"
+    },
+    "soma/datasets.py": {
+      "bytes": 25140,
+      "sha256": "7a86418874a5919a2d92cb7540caa6ccd43ea31bdbc1731b81f6aad6c3401739"
+    },
+    "soma/diagnostics.py": {
+      "bytes": 12451,
+      "sha256": "ad0370f0664233e86cdbb7d321f053fb653b04d7d8dd72241359069a9f38f731"
+    },
+    "soma/engine.py": {
+      "bytes": 11198,
+      "sha256": "d2d0e62a77fb83b2135152944e6a7781d7c5a3a71af6c8499f90b5fe32fa9d00"
+    },
+    "soma/environment.py": {
+      "bytes": 15494,
+      "sha256": "7c925e6568e73553bf572e6e802956ac40cb81dd09cce0c9b52a51285e46e1f8"
+    },
+    "soma/exports/__init__.py": {
+      "bytes": 13413,
+      "sha256": "c8144ae3d09e016d34075febf376a94de19f23ee880edc4f598fffc0ba43e5b6"
+    },
+    "soma/exports/display.py": {
+      "bytes": 5117,
+      "sha256": "fcfe00f15c1195faf85169a18ea4e4ba1911e3e9d260569370f2119ab6d73677"
+    },
+    "soma/geometry/__init__.py": {
+      "bytes": 456,
+      "sha256": "55d86096dfe120711dd9cad27cebf235d1d0f8c8e2817712f3c94180a432ae9c"
+    },
+    "soma/geometry/registration.py": {
+      "bytes": 14472,
+      "sha256": "adb16b519ca1818f1f4f66ab15c2e770291a74ee8ad9abfaba9a871b1888b132"
+    },
+    "soma/geometry/registration_calibration.py": {
+      "bytes": 4259,
+      "sha256": "07e9db63f3fd614260d08253aca916481b691a1303d5c77de00e5e72e758a602"
+    },
+    "soma/geometry/registration_landmarks.py": {
+      "bytes": 6764,
+      "sha256": "8916b3517adb3cdcc0ae46da25840cd92d128ce670253ab5575d519e8692cfc2"
+    },
+    "soma/geometry/registration_measurements.py": {
+      "bytes": 3680,
+      "sha256": "e86d773b324068b21c61d17e162af7b1850e4242181d1547b5c78bc87d31aa9b"
+    },
+    "soma/geometry/renderer_mesh.py": {
+      "bytes": 10144,
+      "sha256": "e65c4256ea16ce95d2dd54f09203c05061e99175b03bc082fbcc9fad813ebd31"
+    },
+    "soma/geometry/spice.py": {
+      "bytes": 11333,
+      "sha256": "5de1c0e8e1310e7847d2b3c7f9ed7aaa414ec5083d2d901ba4e24f64e8414f37"
+    },
+    "soma/geometry/surface.py": {
+      "bytes": 5795,
+      "sha256": "d9bd0800e289474852934325e1a2aec48cb99676492ff2d13526690cbac19037"
+    },
+    "soma/geometry/trajectories.py": {
+      "bytes": 7935,
+      "sha256": "76a051182c8ab45f329362923b13a059a19430e7589f08c15528b6a5e5331510"
+    },
+    "soma/geometry_verification.py": {
+      "bytes": 5454,
+      "sha256": "c79445b5e360ce85a053dfcfd693ecd5026f8d5d550c23cd2e5bbd0d95b19989"
+    },
+    "soma/illumination/__init__.py": {
+      "bytes": 7208,
+      "sha256": "02569a13cf81c48e5db583655ef8eca7b6a3c9170b6f6abd459ff9fe18685077"
+    },
+    "soma/links/__init__.py": {
+      "bytes": 235,
+      "sha256": "d3704bdd5242ce44ae3241d3b2aa9dc85b85f4b438a1c963252d61a2c9811c00"
+    },
+    "soma/links/budget.py": {
+      "bytes": 4232,
+      "sha256": "3d76d1e91028b393d4ce0ec82f3ba76df93693435061db965762c20d57bda772"
+    },
+    "soma/links/contacts.py": {
+      "bytes": 14670,
+      "sha256": "acc8c377ac353ff9e0aaf3bf2c7469c9619f94b16345cccf4ccb5129bdf85b20"
+    },
+    "soma/physical.py": {
+      "bytes": 29714,
+      "sha256": "9efd3dbe6acb3d4a99a5e46a2af87f3022d9db72a00b8ac2a80a1e22683d806f"
+    },
+    "soma/power/__init__.py": {
+      "bytes": 7607,
+      "sha256": "8da40dcd73116fe95fe0f8982a839b55fdafb7446c79d61fb016931eea0dadfd"
+    },
+    "soma/preparation.py": {
+      "bytes": 5816,
+      "sha256": "8bb4f362e95f4da67e00d217e05570babb745c731babccbc60860c8d74fff8d4"
+    },
+    "soma/research/__init__.py": {
+      "bytes": 360,
+      "sha256": "3da335fe7f2467231877feb755786bf7d6aca520bcb0507d39eb76a8a338c624"
+    },
+    "soma/research/catalog.py": {
+      "bytes": 1989,
+      "sha256": "5e5659ae998947de688d45ceb19f0485a0a328ee761d092cb98f5a1fb53974ff"
+    },
+    "soma/research/geometry.py": {
+      "bytes": 12666,
+      "sha256": "f50897a0b1c608d30ff3254f26eadd078740f0ea7977e356ab500c5569868bea"
+    },
+    "soma/research/spacecraft.py": {
+      "bytes": 3266,
+      "sha256": "9e1ab4d9602511179dc108c6e7dbd46c2968f562b985ac7624d8135036b7d3e0"
+    },
+    "soma/research/validation.py": {
+      "bytes": 3114,
+      "sha256": "05b4d4b3cc4efc901da545733130f19bce860ae06f9b989fbb7e02032a94b0f5"
+    },
+    "soma/schedule/__init__.py": {
+      "bytes": 194,
+      "sha256": "11670e0971df3feb33c6b2122b1a29c9c520ae295ba22066247bc8466c5df1c4"
+    },
+    "soma/schedule/optimizer.py": {
+      "bytes": 17392,
+      "sha256": "0a90c73a9f480d9258515cda574eb236618d1a947731adf1e2de6330cdcd1eae"
+    },
+    "soma/schedule/replay.py": {
+      "bytes": 17396,
+      "sha256": "80ac535fde189ab9e7543f825ed0c448feebef30b8e3c5b7c4fe16f399148851"
+    },
+    "soma/terrain/__init__.py": {
+      "bytes": 636,
+      "sha256": "0aabc1c1ffc7a8a1b6ceb8357947a948b77018b869ce60d6fcb3ccc0cb89e4b6"
+    },
+    "soma/terrain/dem.py": {
+      "bytes": 15277,
+      "sha256": "63fb2f7fac0550df16a5ad9473e8ea613be23832786d30d1e294f3b6428fe52c"
+    },
+    "soma/terrain/horizons.py": {
+      "bytes": 11353,
+      "sha256": "e0e6da75cc603ab3f6c298285212c5600d927c666079777e2fcb20d15b5e5b69"
+    },
+    "soma/terrain/physical.py": {
+      "bytes": 23262,
+      "sha256": "bd41dde4313934df30298c224cf40917dbffbfc79c2e71dc2cc094b462aeeb61"
+    },
+    "soma/time/__init__.py": {
+      "bytes": 2291,
+      "sha256": "a2813dcca3bc8cd233264b9464f355c0943fd915f4131f9dbd4b6527ff6c0c4e"
+    },
+    "soma/time/spice.py": {
+      "bytes": 296,
+      "sha256": "683fa6ccf1087f3a3606f946065737c419faa228058c9ebec4d4a6f24ce078f2"
+    },
+    "soma/validation.py": {
+      "bytes": 13146,
+      "sha256": "e8a0053114b60e4d0799df00b5955d45e53fc776ba21f6593ad09f1495649e9e"
+    },
+    "soma/verification/__init__.py": {
+      "bytes": 80,
+      "sha256": "e589bd42be2e5f6ee0da906c1eb3b3ce0a9e2c59a315c594c80b07052127769f"
+    },
+    "soma/verification/completion.py": {
+      "bytes": 10227,
+      "sha256": "2addfc827a7e52e52b5eb04f729904cb994bd6ac877a76e0fcf26a8640a54dd1"
+    },
+    "soma/verification/exports.py": {
+      "bytes": 11931,
+      "sha256": "f1a6b1ed0a775ae93051a158f4457b5d7991de3208f4b5afc4a5b7658dabdee5"
+    },
+    "soma/verification/physical_completion.py": {
+      "bytes": 9358,
+      "sha256": "d589f103342010ce6c94009ce5e391b886462c7379aa0ee6f370a097414767a7"
+    },
+    "soma/verification/sensitivity.py": {
+      "bytes": 7332,
+      "sha256": "6d4e1e849e7ef2e5d7e8302bd186f2a81f06083356ec6da2d3f04e3efef3d4c3"
+    }
+  },
+  "stable_tag": "v3.7.0",
+  "stable_tag_dereferenced_commit": "69e5a04bce26e5bd31d9c286f884e0bbbc3373db",
+  "union_rows": 1439
+}

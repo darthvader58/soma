@@ -1,0 +1,412 @@
+{
+  "artifact_type": "lunar_api_design_real_data_reference",
+  "artifact_version": "1.0.0",
+  "status": "passed",
+  "released_soma_baseline": "0.1.0",
+  "target": "-85",
+  "origin": "MOON",
+  "frame": "MOON_ME_DE421",
+  "aberration": "NONE",
+  "derivative_time_scale": "TDB",
+  "reference_radius_m": 1737400.0,
+  "data_class": "published_NASA_reconstructed_LRO_ephemeris",
+  "effective_kernel_manifest": {
+    "manifest_version": "0.2.0",
+    "id": "de421-phase2-matched-kernel-set",
+    "frame": "MOON_ME_DE421",
+    "ephemeris": "DE421",
+    "coverage": {
+      "start_utc": "2026-03-31T23:59:58Z",
+      "end_utc": "2026-04-02T00:00:02Z"
+    },
+    "coverage_scope": "bounded_demonstration_interval; actual binary coverage also recorded per object",
+    "kernels": [
+      {
+        "role": "planetary_ephemeris",
+        "path": "de421.bsp",
+        "sha256": "08b20db2ae22488650641c5a9033e5bfda4b1c4b440cfeaf20f621cfa18ecdb3",
+        "size_bytes": 16790528,
+        "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/a_old_versions/de421.bsp",
+        "actual_coverage": {
+          "3": [
+            {
+              "start_tdb_s": -3169195200.0,
+              "end_tdb_s": 1696852800.0,
+              "start_utc": "1899-07-28T23:59:18.816695Z",
+              "end_utc": "2053-10-08T23:58:50.817654Z"
+            }
+          ],
+          "10": [
+            {
+              "start_tdb_s": -3169195200.0,
+              "end_tdb_s": 1696852800.0,
+              "start_utc": "1899-07-28T23:59:18.816695Z",
+              "end_utc": "2053-10-08T23:58:50.817654Z"
+            }
+          ],
+          "301": [
+            {
+              "start_tdb_s": -3169195200.0,
+              "end_tdb_s": 1696852800.0,
+              "start_utc": "1899-07-28T23:59:18.816695Z",
+              "end_utc": "2053-10-08T23:58:50.817654Z"
+            }
+          ],
+          "399": [
+            {
+              "start_tdb_s": -3169195200.0,
+              "end_tdb_s": 1696852800.0,
+              "start_utc": "1899-07-28T23:59:18.816695Z",
+              "end_utc": "2053-10-08T23:58:50.817654Z"
+            }
+          ]
+        }
+      },
+      {
+        "role": "leap_seconds",
+        "path": "naif0012.tls",
+        "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+        "size_bytes": 5257,
+        "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls"
+      },
+      {
+        "role": "lunar_frame",
+        "path": "moon_080317.tf",
+        "sha256": "78732477b96f9863e7b0d65bcee3c22b8707ca5ed0db56d1173319cb2e8c7993",
+        "size_bytes": 21437,
+        "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/moon_080317.tf"
+      },
+      {
+        "role": "lunar_orientation",
+        "path": "moon_pa_de421_1900-2050.bpc",
+        "sha256": "656f90616403d75a75f0cd6c8830fc5b44f8cb4facb5ccb8915e752b397520cf",
+        "size_bytes": 1770496,
+        "source_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/moon_pa_de421_1900-2050.bpc",
+        "actual_coverage": {
+          "31006": [
+            {
+              "start_tdb_s": -3155716800.0,
+              "end_tdb_s": 1609416000.0,
+              "start_utc": "1899-12-31T23:59:18.816031Z",
+              "end_utc": "2050-12-31T23:58:50.816094Z"
+            }
+          ]
+        }
+      }
+    ],
+    "aberration": "NONE",
+    "geometry_model": "same_epoch_geometric",
+    "bundled_in_repository": false,
+    "redistribution": "kernel files not bundled; source URLs and hashes provided",
+    "sources": [
+      "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/fk/satellites/aareadme.txt",
+      "https://naif.jpl.nasa.gov/naif/spiceconcept.html"
+    ]
+  },
+  "spacecraft_source": {
+    "manifest_version": "1.0.0",
+    "id": "lro-reconstructed-2026-spring",
+    "name": "Lunar Reconnaissance Orbiter - reconstructed 2026 trajectory",
+    "input_class": "reconstructed_ephemeris",
+    "naif_id": -85,
+    "path": "lrorg_2026074_2026166_v01.bsp",
+    "sha256": "5e17414e03c794e9dc29e4f4fde64d1d2d9fd106d87f26404188888495de28b1",
+    "size_bytes": 7557120,
+    "source_url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/lrorg_2026074_2026166_v01.bsp",
+    "label_url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/lrorg_2026074_2026166_v01.lbl",
+    "documentation_url": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/spkinfo.txt",
+    "frame": "J2000",
+    "origin": "MOON",
+    "coverage": {
+      "start_utc": "2026-03-15T00:00:00.000000Z",
+      "end_utc": "2026-06-15T00:00:00.000000Z"
+    },
+    "actual_coverage": [
+      {
+        "start_tdb_s": 826804869.1855583,
+        "end_tdb_s": 834753669.1845604,
+        "start_utc": "2026-03-15T00:00:00.000000Z",
+        "end_utc": "2026-06-15T00:00:00.000000Z"
+      }
+    ],
+    "product_creation_time": "2026-09-03T13:42:31",
+    "producer": "NASA GSFC Flight Dynamics Facility",
+    "source_product_description": "Merged Regular Definitive LRO spacecraft trajectory; reconstructed during mission operations.",
+    "limitations": [
+      "Archived trajectory, not a real-time position feed.",
+      "This source establishes spacecraft geometry, not public relay service or an allocated Earth communication contact.",
+      "No instrument footprint is supplied without matching attitude and instrument kernels."
+    ],
+    "redistribution": "Binary acquired separately from the public NASA PDS/NAIF archive; repository records source URL and checksum."
+  },
+  "actual_spacecraft_coverage": [
+    {
+      "start_tdb_s": 826804869.1855583,
+      "end_tdb_s": 834753669.1845604,
+      "start_utc": "2026-03-15T00:00:00.000000Z",
+      "end_utc": "2026-06-15T00:00:00.000000Z"
+    }
+  ],
+  "input_manifest_sha256": {
+    "data/de421-phase2.manifest.json": "f39c7e8951834cad1cc9104127bf9c31ffe6b41eac71db9df53af243d6255c01",
+    "data/research-lro.manifest.json": "0b79caf08d7124a354048568ed259c8b2e70c7a70a9bf6747fd8f7ddba6c3a95"
+  },
+  "reader_versions": {
+    "spiceypy": "8.4.0",
+    "numpy": "2.5.4",
+    "jplephem": "2.24"
+  },
+  "records": [
+    {
+      "epoch_utc": "2026-04-01T00:00:00.000000Z",
+      "epoch_tdb_s": 828273669.1856546,
+      "native_record_index": 0,
+      "position_m": [
+        -1173236.4384878082,
+        -1385637.3717833252,
+        334705.58845054905
+      ],
+      "velocity_m_s": [
+        -60.77787339671582,
+        -355.6167453089467,
+        -1580.2637753075544
+      ],
+      "subpoint_latitude_deg": 10.44508536794114,
+      "subpoint_longitude_deg_east": -130.2550053295068,
+      "height_above_reference_sphere_m": 108813.0152336664,
+      "surface_solar_incidence_deg": 145.85102917386726,
+      "surface_emission_deg": 6.286512797112584e-14,
+      "surface_phase_deg": 145.85102917386732,
+      "spacecraft_to_earth_center_range_m": 391134541.22579545,
+      "native_record_position_residual_m": 0.0,
+      "native_record_velocity_residual_m_s": 2.2737367544323206e-13,
+      "state_transform_position_residual_m": 4.656612873077393e-10,
+      "state_transform_velocity_residual_m_s": 5.859285502108464e-14,
+      "omitted_rotation_derivative_error_m_s": 4.83260509186674,
+      "origin_translation_position_residual_m": 1.985896624302489e-08,
+      "origin_translation_velocity_residual_m_s": 2.842170943040401e-14,
+      "subpoint_roundtrip_residual_m": 0.0,
+      "finite_difference": [
+        {
+          "step_tdb_s": 1.0,
+          "velocity_residual_m_s": 0.00022868719486396753
+        },
+        {
+          "step_tdb_s": 0.5,
+          "velocity_residual_m_s": 7.172720571265298e-05
+        },
+        {
+          "step_tdb_s": 0.25,
+          "velocity_residual_m_s": 4.1867352983622235e-05
+        }
+      ],
+      "passed": true
+    },
+    {
+      "epoch_utc": "2026-04-01T06:00:00.000000Z",
+      "epoch_tdb_s": 828295269.185655,
+      "native_record_index": 360,
+      "position_m": [
+        -1145003.3038070793,
+        -1348175.5559195608,
+        -559639.2087057706
+      ],
+      "velocity_m_s": [
+        450.0162851563263,
+        240.65549177638474,
+        -1530.0844391248352
+      ],
+      "subpoint_latitude_deg": -17.557217728330766,
+      "subpoint_longitude_deg_east": -130.3411901073971,
+      "height_above_reference_sphere_m": 117810.48380742082,
+      "surface_solar_incidence_deg": 141.48373992584894,
+      "surface_emission_deg": 1.8043281606714873e-14,
+      "surface_phase_deg": 141.4837399258489,
+      "spacecraft_to_earth_center_range_m": 391997722.77521163,
+      "native_record_position_residual_m": 1.1641532182693481e-10,
+      "native_record_velocity_residual_m_s": 5.712692894303979e-13,
+      "state_transform_position_residual_m": 2.3283064365386963e-10,
+      "state_transform_velocity_residual_m_s": 0.0,
+      "omitted_rotation_derivative_error_m_s": 4.708435621060592,
+      "origin_translation_position_residual_m": 3.485875983652151e-08,
+      "origin_translation_velocity_residual_m_s": 5.684341886080802e-14,
+      "subpoint_roundtrip_residual_m": 1.1641532182693481e-09,
+      "finite_difference": [
+        {
+          "step_tdb_s": 1.0,
+          "velocity_residual_m_s": 0.00020619536830949163
+        },
+        {
+          "step_tdb_s": 0.5,
+          "velocity_residual_m_s": 5.1516991498376694e-05
+        },
+        {
+          "step_tdb_s": 0.25,
+          "velocity_residual_m_s": 1.28664386641631e-05
+        }
+      ],
+      "passed": true
+    },
+    {
+      "epoch_utc": "2026-04-01T12:00:00.000000Z",
+      "epoch_tdb_s": 828316869.1856554,
+      "native_record_index": 720,
+      "position_m": [
+        -826724.9789982832,
+        -1011987.3338432998,
+        -1319518.50675016
+      ],
+      "velocity_m_s": [
+        913.1358497754715,
+        717.449169441821,
+        -1116.562209532188
+      ],
+      "subpoint_latitude_deg": -45.27858615340168,
+      "subpoint_longitude_deg_east": -129.246490730922,
+      "height_above_reference_sphere_m": 119673.4084615917,
+      "surface_solar_incidence_deg": 123.66967027835281,
+      "surface_emission_deg": 1.2680111471714428e-14,
+      "surface_phase_deg": 123.6696702783528,
+      "spacecraft_to_earth_center_range_m": 392553502.372598,
+      "native_record_position_residual_m": 2.6031257322754127e-10,
+      "native_record_velocity_residual_m_s": 1.0725194820289065e-12,
+      "state_transform_position_residual_m": 1.1641532182693481e-10,
+      "state_transform_velocity_residual_m_s": 1.6077746776921858e-13,
+      "omitted_rotation_derivative_error_m_s": 3.478975452098714,
+      "origin_translation_position_residual_m": 2.167983381623628e-08,
+      "origin_translation_velocity_residual_m_s": 3.2155493553843715e-13,
+      "subpoint_roundtrip_residual_m": 2.6031257322754127e-10,
+      "finite_difference": [
+        {
+          "step_tdb_s": 1.0,
+          "velocity_residual_m_s": 0.00020484778471980988
+        },
+        {
+          "step_tdb_s": 0.5,
+          "velocity_residual_m_s": 5.1177341346140604e-05
+        },
+        {
+          "step_tdb_s": 0.25,
+          "velocity_residual_m_s": 1.279076096811748e-05
+        }
+      ],
+      "passed": true
+    },
+    {
+      "epoch_utc": "2026-04-01T18:00:00.000000Z",
+      "epoch_tdb_s": 828338469.1856557,
+      "native_record_index": 1080,
+      "position_m": [
+        -264021.1547318959,
+        -487567.9971417892,
+        -1766012.988298473
+      ],
+      "velocity_m_s": [
+        1208.0886165850297,
+        981.7592100569381,
+        -434.52903636638064
+      ],
+      "subpoint_latitude_deg": -72.56961989129695,
+      "subpoint_longitude_deg_east": -118.43582529243561,
+      "height_above_reference_sphere_m": 113608.2649252871,
+      "surface_solar_incidence_deg": 101.1963562205409,
+      "surface_emission_deg": 3.954530642345926e-14,
+      "surface_phase_deg": 101.19635622054093,
+      "spacecraft_to_earth_center_range_m": 392841556.60545236,
+      "native_record_position_residual_m": 2.503606161056851e-10,
+      "native_record_velocity_residual_m_s": 1.1785803008120086e-12,
+      "state_transform_position_residual_m": 2.3283064365386963e-10,
+      "state_transform_velocity_residual_m_s": 2.3437142008433856e-13,
+      "omitted_rotation_derivative_error_m_s": 1.4762681642341895,
+      "origin_translation_position_residual_m": 1.0233463024154271e-08,
+      "origin_translation_velocity_residual_m_s": 3.552713678800501e-14,
+      "subpoint_roundtrip_residual_m": 8.231806349783991e-11,
+      "finite_difference": [
+        {
+          "step_tdb_s": 1.0,
+          "velocity_residual_m_s": 0.00020808331866395673
+        },
+        {
+          "step_tdb_s": 0.5,
+          "velocity_residual_m_s": 5.1943055366434074e-05
+        },
+        {
+          "step_tdb_s": 0.25,
+          "velocity_residual_m_s": 1.3113878485691578e-05
+        }
+      ],
+      "passed": true
+    },
+    {
+      "epoch_utc": "2026-04-02T00:00:00.000000Z",
+      "epoch_tdb_s": 828360069.185656,
+      "native_record_index": 1440,
+      "position_m": [
+        427033.4555982934,
+        80561.93608778145,
+        -1786580.622154562
+      ],
+      "velocity_m_s": [
+        1234.8223709561873,
+        994.9140726457134,
+        365.28390489847243
+      ],
+      "subpoint_latitude_deg": -76.32891835079272,
+      "subpoint_longitude_deg_east": 10.683563159718716,
+      "height_above_reference_sphere_m": 101272.92284533661,
+      "surface_solar_incidence_deg": 77.3163360514419,
+      "surface_emission_deg": 8.377291090581674e-15,
+      "surface_phase_deg": 77.31633605144188,
+      "spacecraft_to_earth_center_range_m": 392973320.0687177,
+      "native_record_position_residual_m": 8.713022022989636e-06,
+      "native_record_velocity_residual_m_s": 5.739802067013692e-09,
+      "state_transform_position_residual_m": 1.1641532182693481e-10,
+      "state_transform_velocity_residual_m_s": 2.7847474288855413e-13,
+      "omitted_rotation_derivative_error_m_s": 1.1542202249136062,
+      "origin_translation_position_residual_m": 1.3863813626097142e-08,
+      "origin_translation_velocity_residual_m_s": 1.1368683772161603e-13,
+      "subpoint_roundtrip_residual_m": 2.5078316596939237e-10,
+      "finite_difference": [
+        {
+          "step_tdb_s": 1.0,
+          "velocity_residual_m_s": 0.00021804116325170538
+        },
+        {
+          "step_tdb_s": 0.5,
+          "velocity_residual_m_s": 6.099677139476559e-05
+        },
+        {
+          "step_tdb_s": 0.25,
+          "velocity_residual_m_s": 2.823415254816368e-05
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "independent_hermite_interpolation": {
+    "epoch_utc": "2026-04-01T12:00:30.000000Z",
+    "window_size": 6,
+    "polynomial_degree": 11,
+    "normalized_linear_system_condition": 23717.87202825665,
+    "position_residual_m": 1.1368683772161603e-10,
+    "velocity_residual_m_s": 5.051209746510443e-12,
+    "position_tolerance_m": 0.01,
+    "velocity_tolerance_m_s": 1e-05,
+    "passed": true
+  },
+  "limitations": [
+    "The independent reference reads the same NASA ephemeris; it does not independently validate orbit determination or physical trajectory uncertainty.",
+    "Raw type-13 records use an independent DAF reader; the interior Hermite reference uses a normalized polynomial solve rather than CSPICE interpolation.",
+    "State-transform and origin checks use CSPICE on both sides and are consistency checks; finite differences independently check the rotating velocity derivative numerically.",
+    "Subpoints and incidence/emission/phase angles use a declared sphere, not LOLA elevations, a surface-facet normal, instrument attitude or a measured footprint.",
+    "Same-epoch NONE geometry is not an apparent optical observation or a transmission-light-time event solution.",
+    "Numerical comparison tolerances are software checks, not ephemeris accuracy bounds or a mission prediction."
+  ],
+  "references": [
+    "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/lrorg_2026074_2026166_v01.bsp",
+    "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/lrorg_2026074_2026166_v01.lbl",
+    "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html#Type%2013:%20Hermite%20Interpolation%20---%20Unequal%20Time%20Steps",
+    "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/sxform_c.html",
+    "https://pgda.gsfc.nasa.gov/products/81"
+  ]
+}

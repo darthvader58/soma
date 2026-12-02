@@ -1,0 +1,48 @@
+---
+title: Lunar API roadmap
+description: Proposed SOMA 0.1.1 capabilities, audited TATC gaps and the evidence needed before release.
+---
+
+SOMA **0.1.1 is under design**. The published version remains 0.1.0. This roadmap documents candidates and completed research calculations; it does not add installed functions or deployed endpoints.
+
+The comparison is pinned to TATC 3.7.0, the original plan revision and identified main-branch snapshots. The final comparison snapshot is `0ddf1bf7dc6709a43bc0da153055c0d2a8fa6bba`. The [complete audit and per-symbol inventory](https://github.com/darthvader58/soma/tree/main/soma/docs/research/v0.1.1) distinguish exported Python interfaces, definitions, methods, aliases and infrastructure. A large symbol count is not a count of independent scientific algorithms. TATC's Python functions are also distinct from SOMA's HTTP operations.
+
+## Useful lunar additions
+
+| TATC family and examples | Current SOMA overlap | Proposed addition and physical requirement |
+| --- | --- | --- |
+| Orbit and ground tracks: `collect_orbit_track`, `collect_ground_track` | Configured LRO and body state samples; surface conversions | A uniform six-dimensional state/track API, explicit inertial versus rotating derivatives, reference-sphere subpoints, pole and dateline handling. |
+| Target generation: `generate_points_fibonacci_lattice`, cell/point generators | Individual sites and a sourced location catalog | Bounded Moon-fixed grids, spherical area weights, region clipping and unknown support. Earth geodesic defaults must be replaced. |
+| Access collection: `compute_access_periods`, `collect_observations` | Finite-range/body/terrain primitives and a bounded contact provider | General target access with declared geometric/FOV/terrain conditions, event discovery/refinement and explicit unknown intervals. Access is separate from a usable radio contact. |
+| Coverage and revisit: `aggregate_observations`, `compute_revisit_statistics` | Delivery and resource histories; no general observation-coverage API | Validated observation intervals, overlap union, area-weighted coverage, named revisit definitions and censored study boundaries. |
+| Coincidence: `find_coincident_observations` | No general coincidence product | Same-target event intersections with explicit timing tolerance, contributor identity and unknown support. |
+| Footprints and instrument models: `collect_footprints`, instrument/attitude schemas | Trajectory geometry; no actual instrument footprint | Ray/surface intersections, limb clipping, boresight/FOV and matched attitude. Real mission footprints need instrument and attitude data, not only an orbit. |
+| Downlink/data flow and RF: `compute_latencies`; newer-main `compute_data_flow`, `compute_link_rates` and RF-budget functions | Finite-byte delivery, store-and-forward, energy-constrained scheduling, RF helpers and replay | Bridge validated observation data-ready records into lunar delivery. Review information rate versus net payload, source storage, bent-pipe versus stored relay behavior, receiver-arrival timing and electrical energy. Newer TATC already models finite source storage, FIFO flow, antenna sharing and RF rates. |
+| Architecture, catalogs and tradespace | Strict delivery profiles, a site catalog and controlled sensitivities | Later lunar mission records and controlled batch/Pareto comparisons over validated metrics. No invented operational service, cost or reliability priors. |
+| Newer field/quality sampling and scientific export interfaces | Audited native JSON/CSV/CZML/ZIP exports; no general observation-system simulation | Later lunar field/noise/measurement models and planetary metadata conventions. Atmospheric vertical coordinates and Earth-specific observation operators are separate science, not automatic lunar products. |
+
+Detailed source, status, lunar adaptation and data requirements are in the [audit report](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/tatc-api-audit.md) and [downloadable CSV](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/tatc-api-audit.csv).
+
+## Candidate 0.1.1 order
+
+Start with a consistent public six-dimensional state and full-state transformation interface. The existing research study already obtains correct six-component SPICE states; the reusable position-only methods and frozen state schema need an explicit compatible extension.
+
+Next, add orbit/ground-track products and bounded surface grids. Build interval union, revisit and coincidence against hand-checkable records while validating general access-event discovery separately. Each proposed interface, input/output requirement and acceptance gate appears in the [release design](https://github.com/darthvader58/soma/blob/main/soma/docs/research/v0.1.1/README.md).
+
+Simple reference-sphere sensor footprints have worked equations and numerical checks. An operational instrument footprint remains conditional on matched attitude/instrument data and validation. Higher-fidelity designed dynamics, lunar PNT, thermal survival and surface radio propagation belong to [later research milestones](/project/lunar-research-milestones).
+
+## What has actually been computed
+
+The [physics design](/science/lunar-physics-design) includes offline ray/triangle comparisons, equal-area checks, numerical orbit closure, frame derivatives and interval/unknown handling. A separate calculation uses NASA's real reconstructed LRO SPK, an independent native-record/interpolation path, matched DE421 kernels and finite-difference velocity checks.
+
+Those calculations support the proposed algorithms. They do not establish coverage, instrument pointing or mission service for a future implementation. The current [capability matrix](/science/capability-matrix) remains the authority for what is implemented.
+
+## HTTP exposure and compatibility
+
+Implement and validate library functions before exposing task-oriented track, access/revisit or footprint HTTP operations. Their final URLs, schemas and workload budgets are not frozen by this proposal. Keep existing geometry and delivery endpoints compatible; preserve unknowns, original epochs, source hashes and numerical settings in every export.
+
+The hosted application remains on Vercel. Large studies can run through local Python workflows; a new roadmap does not create durable background jobs on the hosted service.
+
+## Approaches that need a different lunar model
+
+Earth TLE/SGP4 propagation, terrestrial refraction, Earth solar-synchronous/repeat-orbit formulas, standard-atmosphere calculations and Earth-calibrated mission-cost defaults cannot be relabeled as lunar calculations. Limb, radar, PNT and statistical-sufficiency products need their own lunar observables, instrument models and validation. Useful underlying mathematics can be reused with explicit body assumptions and attribution.

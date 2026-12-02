@@ -71,6 +71,7 @@
           "science/research-sources",
           "science/frames-data",
           "science/terrain-revision",
+          "science/lunar-physics-design",
           "science/assumptions-limits"
         ]
       },
@@ -78,6 +79,8 @@
         "group": "Project",
         "pages": [
           "project/releases",
+          "project/lunar-api-roadmap",
+          "project/lunar-research-milestones",
           "project/contributing"
         ]
       }
