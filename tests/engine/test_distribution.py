@@ -82,3 +82,20 @@ def test_installed_wheel_plans_exports_and_replays_100_mib(tmp_path):
     )
     assert verified.returncode == 0, verified.stdout + verified.stderr
     assert json.loads(verified.stdout)["passed"] is True
+
+
+def test_installed_observation_workflow():
+    from soma.analysis import compute_access_periods, compute_revisit_statistics
+    from soma.generation import generate_surface_grid
+
+    site = generate_surface_grid(2, 3)[0]
+    start, end = "2026-04-01T00:00:00Z", "2026-04-01T00:01:00Z"
+    target = str(site["cell_id"])
+    events = compute_access_periods(
+        lambda epoch: 1.0, start, end, target_id=target,
+        constraint_definition="Synthetic constant positive margin",
+        discovery_step_seconds=2, minimum_event_duration_seconds=2,
+    )
+    stats = compute_revisit_statistics(events["access_periods"], start, end, target_id=target)
+    assert stats["observation_duration_seconds"] == 60
+    assert stats["coverage_fraction_bounds"] == [1.0, 1.0]
