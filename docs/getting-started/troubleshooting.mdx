@@ -5,7 +5,7 @@ description: Diagnose installation, solver, resource, coverage and replay failur
 
 ## Installation and optional dependencies
 
-`ModuleNotFoundError` for `numpy`, `pyproj`, `rasterio`, `spiceypy` or `pulp` usually means the numerical workflow dependencies are absent from the active interpreter. Install `"soma-lunar[planning]==0.1.0"` using that interpreter's `python -m pip`. For a service, add the `service` extra. Check that `python -c "import soma; print(soma.__file__)"` resolves to the intended environment.
+`ModuleNotFoundError` for `numpy`, `pyproj`, `rasterio`, `spiceypy` or `pulp` usually means the numerical workflow dependencies are absent from the active interpreter. Install `"soma-lunar[planning]==0.1.1"` using that interpreter's `python -m pip`. For a service, add the `service` extra. Check that `python -c "import soma; print(soma.__file__)"` resolves to the intended environment.
 
 The core install supports validation and hashing. The current planner imports the analysis stack even when a fixture's contacts are synthetic. Binary-wheel availability varies by Python/platform combination; use Python 3.12 or newer and consult the dependency's installation output if it needs a native build.
 

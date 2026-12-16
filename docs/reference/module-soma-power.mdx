@@ -1,0 +1,73 @@
+---
+title: soma.power
+description: Public functions, classes and methods in soma.power.
+---
+
+Import these symbols from `soma.power`. See [worked examples](/reference/illumination-power) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`fixed_panel_power`](#fixed-panel-power) | Function |
+| [`integrate_battery`](#integrate-battery) | Function |
+
+<a id="fixed-panel-power"></a>
+
+## `fixed_panel_power`
+
+Center-direction projected area times direct uniform-disk visibility.
+
+```python
+fixed_panel_power(panel_profile, sun_vector_enu_m, visible_fraction)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/power/__init__.py#L19) · [Model, examples and dictionary fields](/reference/illumination-power)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `panel_profile` | `dict` | Fixed panel kind, unit ENU normal, area_m2, efficiency, lumped_derating and irradiance_at_1au_w_m2. | Required |
+| `sun_vector_enu_m` | `Sequence[float]` | Observer-to-Sun-center vector in local east/north/up meters. | Required |
+| `visible_fraction` | `float &#124; None` | Known direct solar-disk fraction in [0, 1], or None for unknown illumination. | Required |
+
+**Returns**
+
+`dict` – generated_power_w (or None), projected_area_m2, irradiance_w_m2, inverse-square range and declared efficiency/derating assumptions.
+
+**Raises**
+
+- `ValueError`: Only fixed panels supported; tracker limits and overhead are unimplemented
+- `ValueError`: Panel normal must be an explicit unit ENU vector
+
+<a id="integrate-battery"></a>
+
+## `integrate_battery`
+
+Replay strictly piecewise constant electrical bus power, in chronological bins.
+
+```python
+integrate_battery(profile, bins, *, base_load_w)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/power/__init__.py#L47) · [Model, examples and dictionary fields](/reference/illumination-power)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `profile` | `dict &#124; HorizonProfile` | Explicit RF, battery or horizon record for this operation; fields and units are listed in the module guide. | Required |
+| `bins` | `Iterable[dict]` | Contiguous constant-power UTC bins with generation_w and incremental_load_w; split every power change. | Required |
+| `base_load_w` | `float` | Positive continuous electrical base demand, watts, including waiting periods. | Required |
+
+**Returns**
+
+`dict` – status, energy samples/intervals in Wh, bus-side charge/discharge watts, curtailed energy and violations; unknown generation propagates unknown stored energy.
+
+**Raises**
+
+- `ValueError`: Require one to 100000 explicit constant-power bins
+- `ValueError`: Unsupported bin fields; split every internal power change
+- `ValueError`: Only exact piecewise_constant bins supported; split changes at event times
+- `ValueError`: Battery bins must be positive, chronological and contiguous

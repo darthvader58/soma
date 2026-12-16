@@ -1,0 +1,58 @@
+---
+title: soma.research.catalog
+description: Public functions, classes and methods in soma.research.catalog.
+---
+
+Import these symbols from `soma.research.catalog`. See [worked examples](/reference/research-api) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`site_catalog`](#site-catalog) | Function |
+| [`resolve_site`](#resolve-site) | Function |
+
+<a id="site-catalog"></a>
+
+## `site_catalog`
+
+Return detached source coordinates and Python-derived context markers.
+
+```python
+site_catalog()
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/catalog.py#L10) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters:** none.
+
+**Returns**
+
+`dict` – Published/curated site catalog with source provenance and input-class labels.
+
+**Raises**
+
+- `ValueError`: unsupported research catalog frame or reference radius
+- `ValueError`: catalog sites require unique identifiers and source URLs
+
+<a id="resolve-site"></a>
+
+## `resolve_site`
+
+Resolve a published catalog ID without relocating or inventing a site.
+
+```python
+resolve_site(identifier)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/catalog.py#L42) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `identifier` | `str` | Explicit source/site identifier; synthetic DEM identifiers identify software-test surfaces. | Required |
+
+**Returns**
+
+`dict` – Detached catalog site record matching the explicit identifier; unknown identifiers fail.

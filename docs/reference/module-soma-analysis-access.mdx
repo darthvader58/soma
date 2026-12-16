@@ -1,0 +1,138 @@
+---
+title: soma.analysis.access
+description: Public functions, classes and methods in soma.analysis.access.
+---
+
+Import these symbols from `soma.analysis.access`. See [worked examples](/reference/access) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`compute_access_periods`](#compute-access-periods) | Function |
+| [`compute_revisit_statistics`](#compute-revisit-statistics) | Function |
+| [`find_coincident_observations`](#find-coincident-observations) | Function |
+
+<a id="compute-access-periods"></a>
+
+## `compute_access_periods`
+
+Discover and refine positive-margin geometric access on a UTC window.
+
+```python
+compute_access_periods(margin: Callable[[str], float | None], start: str, end: str, *, target_id: str, constraint_definition: str, discovery_step_seconds: float, minimum_event_duration_seconds: float, tolerance_seconds: float=0.001, max_evaluations: int=100000) -> dict
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L103) · [Model, examples and dictionary fields](/reference/access)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `margin` | `Callable[[str], float &#124; None]` | Maps UTC epoch strings to a signed constraint margin, positive for access, or None for unknown geometry. For multiple constraints return their minimum after compatible normalization. The caller supplies trajectories, finite-segment body/terrain tests and FOV as appropriate. Continuous known segments are assumed; split discontinuous inputs. | Required |
+| `start` | `str` | Timezone-qualified UTC bounds of the half-open search window. | Required |
+| `end` | `str` | Timezone-qualified UTC bounds of the half-open search window. | Required |
+| `target_id` | `str` | Stable identity of the observed surface target or object. | Required |
+| `constraint_definition` | `str` | Explicit model, frame, trajectory provenance and constraint description. | Required |
+| `discovery_step_seconds` | `float` | Maximum grid spacing. An additional half-step grid is searched. | Required |
+| `minimum_event_duration_seconds` | `float` | Declared minimum positive event duration sought; must exceed the fine grid spacing. Shorter events may be missed, even with converged grids. | Required |
+| `tolerance_seconds` | `float` | Boundary bracket width; minimum one microsecond (UTC resolution). | `0.001` |
+| `max_evaluations` | `int` | Hard callback evaluation budget, including root refinement. | `100000` |
+
+**Returns**
+
+`dict` – Target identity, same-epoch geometric timeline, access periods, unknown intervals, numerical settings and discovery limitations. Unknown sample cells remain unknown; known boundaries are bracket-refined. Every interval includes target_id, timeline and status for direct composition. Durations use UTC civil days of 86400 seconds, omitting leap seconds.
+
+**Examples**
+
+```pycon
+>>> r = compute_access_periods(lambda t: 1.0, "2026-01-01T00:00:00Z",
+...     "2026-01-01T00:00:10Z", target_id="site", constraint_definition=
+...     "synthetic constant margin", discovery_step_seconds=2,
+...     minimum_event_duration_seconds=2)
+>>> len(r["access_periods"])
+1
+```
+
+**Raises**
+
+- `ValueError`: Invalid bounds, limits, callback values or exhausted evaluation budget. Callback exceptions propagate rather than becoming clear geometry.
+
+<a id="compute-revisit-statistics"></a>
+
+## `compute_revisit_statistics`
+
+Union observations and measure end-to-start gaps within a bounded window.
+
+```python
+compute_revisit_statistics(observations: Iterable[dict], start: str, end: str, *, target_id: str, unknown_intervals: Iterable[dict]=(), timeline: str='same_epoch_geometric') -> dict
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L238) · [Model, examples and dictionary fields](/reference/access)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `observations` | `Iterable[dict]` | Each record requires start, end, target_id and timeline. Records for other targets are excluded. Mixed timelines for this target fail. | Required |
+| `start` | `str` | Timezone-qualified UTC half-open study bounds. | Required |
+| `end` | `str` | Timezone-qualified UTC half-open study bounds. | Required |
+| `target_id` | `str` | Target whose observation intervals are unioned. | Required |
+| `unknown_intervals` | `Iterable[dict]` | Unresolved coverage intervals with start/end, for this target/timeline. | `()` |
+| `timeline` | `str` | Named epoch convention; transmit and arrival epochs cannot be mixed. | `'same_epoch_geometric'` |
+
+**Returns**
+
+`dict` – Union duration, coverage fraction bounds, longest within-window gap bounds, censored boundary gaps and internal end-to-start gaps. Mean revisit is None for fewer than two events or any unresolved coverage. Durations use UTC civil days of 86400 seconds, omitting leap seconds.
+
+**Examples**
+
+```pycon
+>>> compute_revisit_statistics([], "2026-01-01T00:00:00Z",
+...     "2026-01-01T00:01:00Z", target_id="site")["mean_revisit_seconds"] is None
+True
+```
+
+**Raises**
+
+- `ValueError`: Invalid intervals, missing identity or inconsistent timeline.
+
+<a id="find-coincident-observations"></a>
+
+## `find_coincident_observations`
+
+Intersect unioned observations of one target on one epoch timeline.
+
+```python
+find_coincident_observations(first: Iterable[dict], second: Iterable[dict], *, target_id: str, start: str, end: str, timeline: str='same_epoch_geometric', minimum_overlap_seconds: float=0.0) -> dict
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L329) · [Model, examples and dictionary fields](/reference/access)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `first` | `Iterable[dict]` | Observation records requiring target_id, timeline, start and end. An optional status='unknown' marks unresolved observation coverage. | Required |
+| `second` | `Iterable[dict]` | Observation records requiring target_id, timeline, start and end. An optional status='unknown' marks unresolved observation coverage. | Required |
+| `target_id` | `str` | Shared observed target; different target identities never coincide. | Required |
+| `start` | `str` | Timezone-qualified UTC study window. | Required |
+| `end` | `str` | Timezone-qualified UTC study window. | Required |
+| `timeline` | `str` | Required common epoch convention (no propagation-delay conversion). | `'same_epoch_geometric'` |
+| `minimum_overlap_seconds` | `float` | Minimum accepted positive overlap duration. This is a duration filter, not padding: near misses never become simultaneous observations. | `0.0` |
+
+**Returns**
+
+`dict` – Deduplicated exact overlap intervals and possible unknown coincidences. Duration filtering applies to whole possible events; known fragments of a potentially qualifying event remain unknown until duration is known. Durations use UTC civil days of 86400 seconds, omitting leap seconds.
+
+**Examples**
+
+```pycon
+>>> find_coincident_observations([], [], target_id="site",
+...     start="2026-01-01T00:00:00Z", end="2026-01-01T00:01:00Z")["overlaps"]
+[]
+```
+
+**Raises**
+
+- `ValueError`: Invalid overlap tolerance, bounds, identity or timeline.

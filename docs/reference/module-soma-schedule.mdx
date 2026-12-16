@@ -1,0 +1,86 @@
+---
+title: soma.schedule
+description: Public functions, classes and methods in soma.schedule.
+---
+
+Import these symbols from `soma.schedule`. See [worked examples](/reference/scheduling) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`solve_schedule`](#solve-schedule) | Function |
+| [`replay_schedule`](#replay-schedule) | Function |
+
+<a id="solve-schedule"></a>
+
+## `solve_schedule`
+
+Solve a conservative discretized model; the caller must independently replay it.
+
+```python
+solve_schedule(scenario, contacts, generation_bins, *, chunk_bytes=16777216, bin_s=5, time_limit_s=15, cancel_event=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/schedule/optimizer.py#L11) · [Model, examples and dictionary fields](/reference/scheduling)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `scenario` | `dict` | Complete native scenario with explicit units, finite resources, network, timing and assumptions. | Required |
+| `contacts` | `Sequence[dict]` | Validated usable contacts with source-transmit windows, net bit rates and delay models. | Required |
+| `generation_bins` | `Sequence[dict]` | Explicit contiguous generation-power bins, UTC boundaries and watts. | Required |
+| `chunk_bytes` | `int` | Positive whole-chunk size, bytes; at most 32 chunks are modeled. | `16777216` |
+| `bin_s` | `float` | Positive scheduling grid step, seconds; event alignment adds boundaries. | `5` |
+| `time_limit_s` | `float` | Nonnegative solver wall-time budget, seconds; no incumbent means unresolved. | `15` |
+| `cancel_event` | `Event &#124; None` | Optional cancellation signal supporting is_set(). | `None` |
+
+**Returns**
+
+`dict` – Candidate scheduling record with scientific/solver status, selected allocations and resource histories; unresolved budgets are distinct from proven discretized infeasibility.
+
+**Raises**
+
+- `ValueError`: chunk_bytes must be a positive integer
+- `ValueError`: bin_s must be positive
+- `ValueError`: generation_w must be finite and nonnegative
+
+<a id="replay-schedule"></a>
+
+## `replay_schedule`
+
+Return errors and independently derived histories, including invalid inputs.
+
+```python
+replay_schedule(scenario, contacts, allocations, generation_bins, *, require_complete=True)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/schedule/replay.py#L30) · [Model, examples and dictionary fields](/reference/scheduling)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `scenario` | `dict` | Complete native scenario with explicit units, finite resources, network, timing and assumptions. | Required |
+| `contacts` | `Sequence[dict]` | Validated usable contacts with source-transmit windows, net bit rates and delay models. | Required |
+| `allocations` | `Sequence[dict]` | Chunk/contact allocations with source transmit, receiver occupancy and byte-availability epochs. | Required |
+| `generation_bins` | `Sequence[dict]` | Explicit contiguous generation-power bins, UTC boundaries and watts. | Required |
+| `require_complete` | `bool` | Require unique delivery of the complete requested file; False validates only a partial trace. | `True` |
+
+**Returns**
+
+`dict` – passed, structured errors, independently recomputed resource histories, delivered_bytes and final arrival; does not repair allocations.
+
+**Raises**
+
+- `ValueError`: contacts and allocations must be arrays
+- `ValueError`: invalid data-ready/deadline/horizon order
+- `ValueError`: unresolved profile reference
+- `ValueError`: battery initial energy outside reserve/capacity
+- `ValueError`: generation must cover the entire analysis horizon
+- `ValueError`: duplicate contact identifier
+- `ValueError`: unknown or unsupported generation input
+- `ValueError`: generation must be contiguous and cover the entire analysis horizon
+- `ValueError`: unconfigured endpoint
+- `ValueError`: duplicate node identifier

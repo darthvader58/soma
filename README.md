@@ -54,6 +54,21 @@ on Python version and platform; see the
 Terrain rasters and large ephemerides are acquired separately. The synthetic
 quickstart needs no scientific-data download or browser token.
 
+## Sample the lunar surface
+
+```python
+from soma.generation import generate_surface_grid
+
+cells = generate_surface_grid(4, 8, south_deg=-90, north_deg=-80)
+area_km2 = sum(cell["area_m2"] for cell in cells) / 1e6
+print(f"{len(cells)} cells covering {area_km2:,.0f} km²")
+```
+
+For a spacecraft pass, sample a checked ephemeris with
+`soma.analysis.collect_ground_track`, then find horizon crossings and calculate
+the coverage fraction. The [worked LRO example](https://soma-ce3178ca.mintlify.site/tutorials/lunar-coverage)
+includes the source manifests, Python calls and expected timestamps.
+
 ## Plan a delivery in Python
 
 This example uses an installed, explicitly synthetic 100 MiB fixture. It works

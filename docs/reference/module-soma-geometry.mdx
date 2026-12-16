@@ -1,0 +1,627 @@
+---
+title: soma.geometry
+description: Public functions, classes and methods in soma.geometry.
+---
+
+Import these symbols from `soma.geometry`. See [worked examples](/reference/geometry-time) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`SurfacePoint`](#surfacepoint) | Class |
+| [`local_basis`](#local-basis) | Function |
+| [`surface_position`](#surface-position) | Function |
+| [`vector_direction`](#vector-direction) | Function |
+| [`segment_intersects_sphere`](#segment-intersects-sphere) | Function |
+| [`SpiceGeometry`](#spicegeometry) | Class |
+| [`StateHistory`](#statehistory) | Class |
+| [`SyntheticTwoBodyLunarPreset`](#synthetictwobodylunarpreset) | Class |
+
+<a id="surfacepoint"></a>
+
+## `SurfacePoint`
+
+Validated planetocentric surface coordinates, reference sphere and separate antenna/panel heights in MOON_ME_DE421.
+
+```python
+SurfacePoint(latitude_deg: float, longitude_deg_east: float, frame: str, reference_radius_m: float, elevation_m: float, antenna_height_m: float, panel_height_m: float, pole_reference_meridian_deg_east: float, elevation_datum: str = 'height_above_reference_sphere')
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L41) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `latitude_deg` | `float` | Planetocentric latitude, degrees in [-90, 90]. | Required |
+| `longitude_deg_east` | `float` | East-positive longitude, degrees in [-180, 180). | Required |
+| `frame` | `str` | Explicit coordinate axes; lunar terrain uses MOON_ME_DE421. | Required |
+| `reference_radius_m` | `float` | Reference sphere radius, meters; terrain requires 1737400. | Required |
+| `elevation_m` | `float` | Radial height above the declared reference sphere, meters. | Required |
+| `antenna_height_m` | `float` | Antenna height above terrain, meters; independent of panel height. | Required |
+| `panel_height_m` | `float` | Panel height above terrain, meters; independent of antenna height. | Required |
+| `pole_reference_meridian_deg_east` | `float` | East-positive reference meridian in degrees defining the basis at a geographic pole. | Required |
+| `elevation_datum` | `str` | Supported datum is height_above_reference_sphere. | `'height_above_reference_sphere'` |
+
+**Returns**
+
+`SurfacePoint` – Validated planetocentric surface coordinates, reference sphere and separate antenna/panel heights in MOON_ME_DE421.
+
+<a id="surfacepoint-from-lander"></a>
+
+### `SurfacePoint.from_lander`
+
+Validated surface point constructed from the complete scenario lander record.
+
+```python
+SurfacePoint.from_lander(lander)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L62) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `lander` | `dict` | Complete lander record from the validated native scenario. | Required |
+
+**Returns**
+
+`SurfacePoint` – Validated surface point constructed from the complete scenario lander record.
+
+<a id="surfacepoint-from-cartesian"></a>
+
+### `SurfacePoint.from_cartesian`
+
+Inverse spherical coordinates; longitude at an exact pole uses the declared reference meridian.
+
+```python
+SurfacePoint.from_cartesian(position_m, *, reference_radius_m, frame='MOON_ME_DE421', antenna_height_m=0, panel_height_m=0, pole_reference_meridian_deg_east=0)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L66) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `position_m` | `Sequence[float]` | Finite Cartesian three-vector, meters, in the stated frame/origin. | Required |
+| `reference_radius_m` | `float` | Reference sphere radius, meters; terrain requires 1737400. | Required |
+| `frame` | `str` | Explicit coordinate axes; lunar terrain uses MOON_ME_DE421. | `'MOON_ME_DE421'` |
+| `antenna_height_m` | `float` | Antenna height above terrain, meters; independent of panel height. | `0` |
+| `panel_height_m` | `float` | Panel height above terrain, meters; independent of antenna height. | `0` |
+| `pole_reference_meridian_deg_east` | `float` | East-positive reference meridian in degrees defining the basis at a geographic pole. | `0` |
+
+**Returns**
+
+`SurfacePoint` – Inverse spherical coordinates; longitude at an exact pole uses the declared reference meridian.
+
+**Raises**
+
+- `ValueError`: Cartesian position requires three finite coordinates and positive radius
+
+<a id="surfacepoint-position-m"></a>
+
+### `SurfacePoint.position_m`
+
+Moon-fixed Cartesian three-vector, meters, at elevation_m plus the explicitly requested observer height.
+
+```python
+SurfacePoint.position_m(height_m=0)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L77) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `height_m` | `float` | Nonnegative observer height above the local surface, meters. | `0` |
+
+**Returns**
+
+`numpy.ndarray` – Moon-fixed Cartesian three-vector, meters, at elevation_m plus the explicitly requested observer height.
+
+**Raises**
+
+- `ValueError`: observer height must be nonnegative
+
+<a id="surfacepoint-local-basis"></a>
+
+### `SurfacePoint.local_basis`
+
+East/north/up basis of this site's declared lunar frame.
+
+```python
+SurfacePoint.local_basis()
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L83) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters:** none.
+
+**Returns**
+
+`numpy.ndarray` – East/north/up basis of this site's declared lunar frame.
+
+<a id="local-basis"></a>
+
+## `local_basis`
+
+Return rows east, north, up; at a pole use the declared meridian.
+
+```python
+local_basis(latitude_deg, longitude_deg_east, pole_reference_meridian_deg_east=0)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L28) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `latitude_deg` | `float` | Planetocentric latitude, degrees in [-90, 90]. | Required |
+| `longitude_deg_east` | `float` | East-positive longitude, degrees in [-180, 180). | Required |
+| `pole_reference_meridian_deg_east` | `float` | East-positive reference meridian in degrees defining the basis at a geographic pole. | `0` |
+
+**Returns**
+
+`numpy.ndarray` – 3 by 3 matrix with east, north and up rows; the declared reference meridian defines pole orientation.
+
+<a id="surface-position"></a>
+
+## `surface_position`
+
+Cartesian three-vector in meters, in the supplied spherical body's fixed axes.
+
+```python
+surface_position(latitude_deg, longitude_deg_east, radius_m, elevation_m=0)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L18) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `latitude_deg` | `float` | Planetocentric latitude, degrees in [-90, 90]. | Required |
+| `longitude_deg_east` | `float` | East-positive longitude, degrees in [-180, 180). | Required |
+| `radius_m` | `float` | Positive reference/body radius, meters. | Required |
+| `elevation_m` | `float` | Radial height above the declared reference sphere, meters. | `0` |
+
+**Returns**
+
+`numpy.ndarray` – Cartesian three-vector in meters, in the supplied spherical body's fixed axes.
+
+**Raises**
+
+- `ValueError`: reference and surface radii must be positive
+
+<a id="vector-direction"></a>
+
+## `vector_direction`
+
+azimuth_deg (north through east), elevation_deg, range_m and unit_vector_fixed.
+
+```python
+vector_direction(vector_fixed_m, basis)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L87) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `vector_fixed_m` | `Sequence[float]` | Nonzero finite target-minus-observer three-vector, fixed-frame meters. | Required |
+| `basis` | `numpy.ndarray` | 3 by 3 orthonormal basis with east, north, up rows. | Required |
+
+**Returns**
+
+`dict` – azimuth_deg (north through east), elevation_deg, range_m and unit_vector_fixed.
+
+**Raises**
+
+- `ValueError`: direction requires a nonzero finite three-vector
+
+<a id="segment-intersects-sphere"></a>
+
+## `segment_intersects_sphere`
+
+Finite segment: interior tangency blocks, surface endpoints may leave.
+
+```python
+segment_intersects_sphere(source_m, target_m, radius_m, *, center_m=(0, 0, 0), clearance_m=0, endpoint_tolerance_m=1e-06)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/surface.py#L98) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `source_m` | `Sequence[float]` | Source Cartesian three-vector, meters. | Required |
+| `target_m` | `Sequence[float]` | Finite target Cartesian three-vector, meters; no ray beyond this endpoint. | Required |
+| `radius_m` | `float` | Positive reference/body radius, meters. | Required |
+| `center_m` | `Sequence[float]` | Occulting sphere center in the common Cartesian frame, meters. | `(0, 0, 0)` |
+| `clearance_m` | `float` | Nonnegative clearance margin, meters. | `0` |
+| `endpoint_tolerance_m` | `float` | Nonnegative endpoint exclusion tolerance, meters. | `1e-06` |
+
+**Returns**
+
+`bool` – Whether the interior finite segment intersects the declared sphere; interior tangency blocks.
+
+**Raises**
+
+- `ValueError`: invalid sphere radius, clearance, or tolerance
+- `ValueError`: sphere test requires finite three-vectors
+- `ValueError`: occultation segment has zero length
+
+<a id="spicegeometry"></a>
+
+## `SpiceGeometry`
+
+Context-scoped DE421 provider; no SPICE calls outside its owning thread.
+
+```python
+SpiceGeometry(manifest, data_root)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L45) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `manifest` | `dict` | Pinned matched kernel manifest with roles, hashes, frame realization and UTC coverage. | Required |
+| `data_root` | `str &#124; Path &#124; None` | Directory of already prepared local scientific files; no implicit download. | Required |
+
+**Returns**
+
+`SpiceGeometry` – Context-managed matched-kernel geometry provider; entering verifies files, hashes and binary coverage and serializes SPICE pool ownership.
+
+<a id="spicegeometry-state"></a>
+
+### `SpiceGeometry.state`
+
+Position-only state record in meters with origin, frame, normalized UTC epoch/time scale and provenance; no velocity.
+
+```python
+SpiceGeometry.state(target, utc, frame='MOON_ME_DE421', origin='MOON', aberration='NONE')
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L188) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `target` | `str` | Explicit target name/identifier; synthetic presets retain synthetic provenance. | Required |
+| `utc` | `str` | Timezone-qualified civil UTC epoch, normalized through soma.time. | Required |
+| `frame` | `str` | Explicit coordinate axes; lunar terrain uses MOON_ME_DE421. | `'MOON_ME_DE421'` |
+| `origin` | `str` | Position origin; the geometry interfaces require MOON. | `'MOON'` |
+| `aberration` | `str` | Supported same-epoch geometric correction is NONE. | `'NONE'` |
+
+**Returns**
+
+`dict` – Position-only state record in meters with origin, frame, normalized UTC epoch/time scale and provenance; no velocity.
+
+**Raises**
+
+- `ValueError`: baseline state requires Moon origin, explicit DE421/J2000 axes and NONE aberration
+
+<a id="spicegeometry-state6"></a>
+
+### `SpiceGeometry.state6`
+
+Return a same-epoch position and its TDB-time derivative.
+
+```python
+SpiceGeometry.state6(target, utc, frame='MOON_ME_DE421', origin='MOON', aberration='NONE')
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L198) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `target` | `str` | SPICE target name or NAIF identifier already loaded in this context. | Required |
+| `utc` | `str` | Timezone-qualified UTC epoch within verified coverage. | Required |
+| `frame` | `str` | ``J2000`` or ``MOON_ME_DE421`` orientation axes. | `'MOON_ME_DE421'` |
+| `origin` | `str` | ``MOON`` or ``EARTH`` center; never inferred from the frame. | `'MOON'` |
+| `aberration` | `str` | Only same-epoch geometric ``NONE`` is supported. | `'NONE'` |
+
+**Returns**
+
+`dict` – Versioned six-dimensional record in meters and meters per TDB second, with kernel identities and verified source coverage.
+
+**Examples**
+
+```pycon
+Given an active ``geometry`` with verified coverage for the epoch:
+
+>>> record = geometry.state6("SUN", "2026-04-01T00:00:00Z")  # doctest: +SKIP
+>>> record["velocity_unit"]  # doctest: +SKIP
+'m/s'
+```
+
+**Raises**
+
+- `ValueError`: Unsupported convention or epoch outside declared coverage.
+- `RuntimeError`: The provider context is inactive or owned by another thread.
+
+<a id="spicegeometry-transform-state"></a>
+
+### `SpiceGeometry.transform_state`
+
+Rotate a complete state and explicitly translate its origin.
+
+```python
+SpiceGeometry.transform_state(record, to_frame, *, to_origin=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L264) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `record` | `dict` | State6 record in meters and meters per TDB second, declaring either aware UTC or numeric seconds past J2000 TDB. | Required |
+| `to_frame` | `str` | ``J2000`` or ``MOON_ME_DE421`` output orientation. | Required |
+| `to_origin` | `str, optional` | ``MOON`` or ``EARTH`` output center; defaults to the input center. | `None` |
+
+**Returns**
+
+`dict` – Copied state with ``sxform`` rotation including dR/dt times r, followed by the old-origin relative to new-origin state addition.
+
+**Examples**
+
+```pycon
+Given an active ``geometry`` and an inertial state6 record:
+
+>>> fixed = geometry.transform_state(inertial, "MOON_ME_DE421")  # doctest: +SKIP
+>>> earth_relative = geometry.transform_state(  # doctest: +SKIP
+...     inertial, "J2000", to_origin="EARTH")
+```
+
+**Raises**
+
+- `ValueError`: Inconsistent units, time, frame, origin or nonfinite vectors.
+
+<a id="spicegeometry-direction"></a>
+
+### `SpiceGeometry.direction`
+
+Local target azimuth/elevation in degrees, range in meters, observer height and frame.
+
+```python
+SpiceGeometry.direction(surface, target, utc, height_m=0)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L327) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `surface` | `SurfacePoint` | Validated lunar observer with explicit frame, datum and equipment heights. | Required |
+| `target` | `str` | Explicit target name/identifier; synthetic presets retain synthetic provenance. | Required |
+| `utc` | `str` | Timezone-qualified civil UTC epoch, normalized through soma.time. | Required |
+| `height_m` | `float` | Nonnegative observer height above the local surface, meters. | `0` |
+
+**Returns**
+
+`dict` – Local target azimuth/elevation in degrees, range in meters, observer height and frame.
+
+<a id="spicegeometry-station-state"></a>
+
+### `SpiceGeometry.station_state`
+
+Moon-centered station position in meters: transformed WGS84/ITRF93 offset plus Earth's position.
+
+```python
+SpiceGeometry.station_state(station, utc, frame='MOON_ME_DE421')
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L334) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `station` | `dict` | Station id, WGS84 geodetic latitude/longitude in degrees, height in meters, ITRF93 frame and input_class. | Required |
+| `utc` | `str` | Timezone-qualified civil UTC epoch, normalized through soma.time. | Required |
+| `frame` | `str` | Explicit coordinate axes; lunar terrain uses MOON_ME_DE421. | `'MOON_ME_DE421'` |
+
+**Returns**
+
+`dict` – Moon-centered station position in meters: transformed WGS84/ITRF93 offset plus Earth's position.
+
+**Raises**
+
+- `ValueError`: ITRF93 station geometry requires high precision Earth binary PCK
+- `ValueError`: station requires ITRF93 / WGS84 and explicit supported output frame
+
+<a id="spicegeometry-transform-position"></a>
+
+### `SpiceGeometry.transform_position`
+
+Rotated position vector, meters. No origin translation or velocity transformation is performed.
+
+```python
+SpiceGeometry.transform_position(position_m, utc, from_frame='J2000', to_frame='MOON_ME_DE421')
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L349) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `position_m` | `Sequence[float]` | Finite Cartesian three-vector, meters, in the stated frame/origin. | Required |
+| `utc` | `str` | Timezone-qualified civil UTC epoch, normalized through soma.time. | Required |
+| `from_frame` | `str` | Source axes, J2000 or MOON_ME_DE421; does not change origin. | `'J2000'` |
+| `to_frame` | `str` | Destination axes, J2000 or MOON_ME_DE421; does not change origin. | `'MOON_ME_DE421'` |
+
+**Returns**
+
+`numpy.ndarray` – Rotated position vector, meters. No origin translation or velocity transformation is performed.
+
+**Raises**
+
+- `ValueError`: unsupported lunar frame transform
+- `ValueError`: transform requires finite meter three-vector
+
+<a id="statehistory"></a>
+
+## `StateHistory`
+
+Documented JSON state history, not an OEM parser.
+
+```python
+StateHistory(metadata, samples, *, utc_to_et=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L18) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `metadata` | `dict` | Explicit source frame, datum, units, coverage/interpolation and hashes; see the module guide. | Required |
+| `samples` | `Sequence[dict] &#124; int` | Trajectory state records, or the explicitly named quadrature sample count in solar_disk_visibility. | Required |
+| `utc_to_et` | `Callable[[str], float] &#124; None` | Active kernel-backed conversion from qualified UTC to TDB seconds past J2000. | `None` |
+
+**Returns**
+
+`StateHistory` – Bounded documented history with explicit origin, frame, time scale and linear state interpolation; no extrapolation.
+
+<a id="statehistory-state"></a>
+
+### `StateHistory.state`
+
+Interpolated position record in meters, with explicit epoch/frame/origin and interpolation provenance; no extrapolation or output velocity.
+
+```python
+StateHistory.state(epoch)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L78) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `epoch` | `str &#124; float` | Qualified UTC string or TDB seconds past J2000 according to history metadata. | Required |
+
+**Returns**
+
+`dict` – Interpolated position record in meters, with explicit epoch/frame/origin and interpolation provenance; no extrapolation or output velocity.
+
+**Raises**
+
+- `ValueError`: epoch outside state-history coverage
+- `ValueError`: state-history interpolation crosses a declared gap
+
+<a id="statehistory-state6"></a>
+
+### `StateHistory.state6`
+
+Interpolate position and its derivative with cubic Hermite pieces.
+
+```python
+StateHistory.state6(epoch)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L96) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `epoch` | `str or float` | Aware UTC or seconds past J2000 TDB, matching history metadata. | Required |
+
+**Returns**
+
+`dict` – State6 record in m and m/s per TDB second. Supplied position and velocity are reproduced at knots. Cubic interpolation can overshoot; it is not a trajectory error bound or the legacy linear policy.
+
+**Examples**
+
+```pycon
+>>> metadata = dict(origin="MOON", frame="J2000", time_scale="TDB",
+...     position_unit="m", velocity_unit="m/s", interpolation="linear",
+...     max_gap_s=10, coverage=dict(start_tdb_s=0, end_tdb_s=2),
+...     target="synthetic", provenance_label="synthetic_polynomial")
+>>> samples = [dict(epoch=t, position=[t**3, 0, 0], velocity=[3*t*t, 0, 0])
+...            for t in (0, 2)]
+>>> history = StateHistory(metadata, samples)
+>>> history.state6(1)["position"]
+[1.0, 0.0, 0.0]
+>>> history.state6(1)["velocity"]
+[3.0, 0.0, 0.0]
+```
+
+**Raises**
+
+- `ValueError`: Epoch is outside coverage or interpolation crosses max_gap_s.
+
+<a id="synthetictwobodylunarpreset"></a>
+
+## `SyntheticTwoBodyLunarPreset`
+
+Short-arc elliptical conic, never an operational or libration orbit.
+
+```python
+SyntheticTwoBodyLunarPreset(*, target, epoch_utc, coverage, gm_m3_s2, reference_radius_m, semimajor_axis_m, eccentricity, inclination_deg, ascending_node_deg, argument_periapsis_deg, mean_anomaly_deg, utc_to_et)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L155) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `target` | `str` | Explicit target name/identifier; synthetic presets retain synthetic provenance. | Required |
+| `epoch_utc` | `str` | Qualified UTC epoch of the initial synthetic orbital elements. | Required |
+| `coverage` | `dict` | Explicit start/end UTC or TDB epochs matching the declared time scale. | Required |
+| `gm_m3_s2` | `float` | Positive caller-declared lunar gravitational parameter, cubic meters per square second. | Required |
+| `reference_radius_m` | `float` | Reference sphere radius, meters; terrain requires 1737400. | Required |
+| `semimajor_axis_m` | `float` | Positive synthetic conic semimajor axis, meters; periapsis must exceed the reference radius. | Required |
+| `eccentricity` | `float` | Elliptical eccentricity, 0 &lt;= e &lt; 1. | Required |
+| `inclination_deg` | `float` | Inclination to Moon-centered J2000 axes, degrees in [0, 180]. | Required |
+| `ascending_node_deg` | `float` | Longitude of ascending node in J2000 axes, degrees. | Required |
+| `argument_periapsis_deg` | `float` | Argument of periapsis, degrees. | Required |
+| `mean_anomaly_deg` | `float` | Mean anomaly at epoch_utc, degrees. | Required |
+| `utc_to_et` | `Callable[[str], float] &#124; None` | Active kernel-backed conversion from qualified UTC to TDB seconds past J2000. | Required |
+
+**Returns**
+
+`SyntheticTwoBodyLunarPreset` – Explicitly synthetic J2000 lunar ellipse with bounded coverage, caller-declared GM and an active UTC-to-TDB converter.
+
+<a id="synthetictwobodylunarpreset-state"></a>
+
+### `SyntheticTwoBodyLunarPreset.state`
+
+J2000/Moon position in meters labeled synthetic_two_body_lunar_preset, without relay-service claims.
+
+```python
+SyntheticTwoBodyLunarPreset.state(utc)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L189) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `utc` | `str` | Timezone-qualified civil UTC epoch, normalized through soma.time. | Required |
+
+**Returns**
+
+`dict` – J2000/Moon position in meters labeled synthetic_two_body_lunar_preset, without relay-service claims.
+
+**Raises**
+
+- `ValueError`: epoch outside synthetic short-arc coverage

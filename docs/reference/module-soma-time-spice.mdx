@@ -1,0 +1,34 @@
+---
+title: soma.time.spice
+description: Public functions, classes and methods in soma.time.spice.
+---
+
+Import these symbols from `soma.time.spice`. See [worked examples](/reference/geometry-time) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`utc_to_et`](#utc-to-et) | Function |
+
+<a id="utc-to-et"></a>
+
+## `utc_to_et`
+
+TDB seconds past J2000 using the active leap-second kernel.
+
+```python
+utc_to_et(value)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/time/spice.py#L5) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `value` | `Any` | Value serialized to JSON, or the explicitly annotated UTC string/datetime in soma.time. | Required |
+
+**Returns**
+
+`float` – TDB seconds past J2000 using the active leap-second kernel.

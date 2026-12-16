@@ -1,0 +1,53 @@
+---
+title: soma.illumination
+description: Public functions, classes and methods in soma.illumination.
+---
+
+Import these symbols from `soma.illumination`. See [worked examples](/reference/illumination-power) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`solar_disk_visibility`](#solar-disk-visibility) | Function |
+
+<a id="solar-disk-visibility"></a>
+
+## `solar_disk_visibility`
+
+Uniform projected disk quadrature, refined by doubling the sample count.
+
+```python
+solar_disk_visibility(sun_vector_enu_m, earth_vector_enu_m, *, horizon, sun_radius_m=695700000.0, earth_radius_m=6378137.0, horizon_margin_deg=0.1, samples=512, max_samples=8192, tolerance=0.005)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/illumination/__init__.py#L16) · [Model, examples and dictionary fields](/reference/illumination-power)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `sun_vector_enu_m` | `Sequence[float]` | Observer-to-Sun-center vector in local east/north/up meters. | Required |
+| `earth_vector_enu_m` | `Sequence[float]` | Same-observer-to-Earth-center vector in local east/north/up meters. | Required |
+| `horizon` | `dict` | Panel-height horizon dictionary with bands and explicit extent convergence; unknown bands remain unknown. | Required |
+| `sun_radius_m` | `float` | Positive spherical solar radius, meters. | `695700000.0` |
+| `earth_radius_m` | `float` | Positive spherical Earth occulting radius, meters. | `6378137.0` |
+| `horizon_margin_deg` | `float` | Nonnegative skyline margin, degrees. | `0.1` |
+| `samples` | `Sequence[dict] &#124; int` | Trajectory state records, or the explicitly named quadrature sample count in solar_disk_visibility. | `512` |
+| `max_samples` | `int` | Upper bound on terrain or solar-disk samples; budget exhaustion remains explicit. | `8192` |
+| `tolerance` | `float` | Disk-fraction refinement stopping tolerance, dimensionless in (0, 1). | `0.005` |
+
+**Returns**
+
+`dict` – visible_fraction (0..1 or None), unknown-terrain bounds, status, same-ray mask counts and disk refinement history; bounds are not DEM/quadrature error certificates.
+
+**Raises**
+
+- `ValueError`: Body radii must be positive finite meters
+- `ValueError`: Observer must be outside both bodies
+- `ValueError`: Horizon margin must be finite and nonnegative
+- `ValueError`: Require 64 &lt;= samples, 2*samples &lt;= max_samples &lt;= 131072
+- `ValueError`: Convergence tolerance must be between zero and one
+- `ValueError`: Horizon requires unique ascending azimuths spanning [0,360)
+- `ValueError`: Horizon elevations must be finite degrees or None
+- `ValueError`: Horizon must declare extent convergence

@@ -1,9 +1,9 @@
 ---
 title: Physics for the lunar API expansion
-description: Equations, independent numerical checks and real NASA data supporting proposed future capabilities.
+description: Equations, independent numerical checks and real NASA data for states, tracks, grids and visibility intervals.
 ---
 
-This is research for the [proposed 0.1.1 API](/project/lunar-api-roadmap). The production library remains 0.1.0. Analytic examples are explicitly synthetic; the separate LRO state experiment uses archived NASA data. Numerical agreement checks implementation, not the physical accuracy of the original ephemeris or terrain.
+The state comparisons below use an archived Lunar Reconnaissance Orbiter trajectory. The grid, footprint and interval examples use analytic inputs. See the [Python reference](/reference/python-api) for callable interfaces.
 
 ## Complete state transformations
 
@@ -16,7 +16,7 @@ v_out = R(t) v_relative + dR(t)/dt r_relative
 
 A three-dimensional position matrix applied to velocity omits the rotating-frame derivative. [NAIF's six-dimensional transformation](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/sxform_c.html) includes that derivative; it does not translate the state origin.
 
-The real-data experiment checks LRO at five native epochs from April 1, 2026, through April 2 at 00:00 UTC. Omitting the derivative would introduce 1.154 to 4.833 m/s of velocity error at those epochs. SOMA's current research endpoint already obtains the correct complete SPICE states. The proposed change concerns a consistent public state/history API and its versioned contract.
+The real-data experiment checks LRO at five native epochs from April 1, 2026, through April 2 at 00:00 UTC. Omitting the derivative would introduce 1.154 to 4.833 m/s of velocity error at those epochs. SOMA's current research endpoint already obtains the correct complete SPICE states. Use `SpiceGeometry.state6` to retrieve the complete state in metres and metres per TDB second.
 
 An independent reference reads the original [NASA LRO SPK](https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/data/spk/lrorg_2026074_2026166_v01.lbl) through a different DAF reader and solves an interior Hermite interpolation window separately from CSPICE. Native position residuals are below 0.01 m; the independently interpolated position and velocity also pass their recorded thresholds. These are comparisons against the same archived trajectory, not independent orbit determination or claims of centimeter spacecraft accuracy.
 

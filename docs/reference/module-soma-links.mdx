@@ -1,0 +1,116 @@
+---
+title: soma.links
+description: Public functions, classes and methods in soma.links.
+---
+
+Import these symbols from `soma.links`. See [worked examples](/reference/communications) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`assess_contact`](#assess-contact) | Function |
+| [`evaluate_geometry`](#evaluate-geometry) | Function |
+| [`link_budget`](#link-budget) | Function |
+
+<a id="assess-contact"></a>
+
+## `assess_contact`
+
+Assess one interval-wide opportunity with an explicit event guard.
+
+```python
+assess_contact(candidate, sender_profile, receiver_profile, *, guard_s, link_budget=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/links/contacts.py#L62) · [Model, examples and dictionary fields](/reference/communications)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `candidate` | `dict` | Source-transmit opportunity plus interval-wide geometry evidence, service/pointing provenance and declared rate method. | Required |
+| `sender_profile` | `dict` | Explicit sending node terminals, bands/modes, duplex, electrical draw, acquisition/teardown and service windows. | Required |
+| `receiver_profile` | `dict` | Explicit receiving node terminals and service; checked at arrival epochs after propagation delay. | Required |
+| `guard_s` | `float` | Nonnegative geometric edge guard, seconds; applied once. | Required |
+| `link_budget` | `dict &#124; None` | Optional profile/mode pair with justified range bound and interval coverage for calculated-rate contacts. | `None` |
+
+**Returns**
+
+`dict` – Detached opportunity, zero or more contacts, occupancy, decision/reasons and model_fidelity; always inspect decision even on normal return.
+
+**Raises**
+
+- `ValueError`: input class must be declared
+- `ValueError`: disabled light time is only a zero-delay synthetic test
+- `ValueError`: service assumption label is required
+- `ValueError`: service provenance is required
+
+<a id="evaluate-geometry"></a>
+
+## `evaluate_geometry`
+
+Finite same-epoch lunar segment plus declared spherical body masks.
+
+```python
+evaluate_geometry(dem, sender_state, receiver_state, *, step_m, clearance_m, body_radius_m, occulting_spheres, station_normal=None, minimum_elevation_deg=None, occulting_ellipsoids=())
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/links/contacts.py#L184) · [Model, examples and dictionary fields](/reference/communications)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `dem` | `DEM` | Numerical terrain accessor with declared lunar frame/radius/datum and complete source hashes. | Required |
+| `sender_state` | `dict` | Source position record with explicit Moon origin, frame, epoch, time scale and meter units. | Required |
+| `receiver_state` | `dict` | Target position record sharing sender origin, axes, epoch, time scale and meter units. | Required |
+| `step_m` | `float` | Positive finite segment terrain sampling step, meters. | Required |
+| `clearance_m` | `float` | Nonnegative clearance margin, meters. | Required |
+| `body_radius_m` | `float` | Conservative solid-body radius, meters; not automatically the reference sphere where elevations are negative. | Required |
+| `occulting_spheres` | `Sequence[dict]` | Common-frame body centers and radii in meters. | Required |
+| `station_normal` | `Sequence[float] &#124; None` | Earth ellipsoid unit surface normal transformed into the common frame. | `None` |
+| `minimum_elevation_deg` | `float &#124; None` | Station horizon cutoff in degrees; requires station_normal. | `None` |
+| `occulting_ellipsoids` | `Sequence[dict]` | Common-frame ellipsoidal body centers, radii and rotation definitions. | `()` |
+
+**Returns**
+
+`dict` – Single-same-epoch clear/blocked/unknown geometry, reasons and quality flags; no interval or RF-service claim.
+
+**Raises**
+
+- `ValueError`: geometry requires Moon-centered meters
+- `ValueError`: station elevation requires both normal and limit
+- `ValueError`: body center requires three finite meters
+- `ValueError`: Body ellipsoid requires positive radii and an orthonormal frame rotation
+- `ValueError`: station normal must be a unit vector in the common frame
+- `ValueError`: invalid station elevation limit
+
+<a id="link-budget"></a>
+
+## `link_budget`
+
+Evaluate a range bound; this function neither establishes LOS nor service.
+
+```python
+link_budget(profile, mode)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/links/budget.py#L22) · [Model, examples and dictionary fields](/reference/communications)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `profile` | `dict &#124; HorizonProfile` | Explicit RF, battery or horizon record for this operation; fields and units are listed in the module guide. | Required |
+| `mode` | `dict` | Binary RF mode: gross_channel_bps, code_rate, payload_fraction, threshold definition and required/margin dB. | Required |
+
+**Returns**
+
+`dict` – Free-space loss dB, received power dBW, C/N0 dB-Hz, Eb/N0/margin dB and gross/pre-FEC/payload bit rates.
+
+**Raises**
+
+- `ValueError`: Range is outside the declared far-field regime
+- `ValueError`: Hardware provenance and mode identity are required
+- `ValueError`: Eb/N0 threshold must use pre-FEC bits including protocol

@@ -1,0 +1,132 @@
+---
+title: soma.exports
+description: Public functions, classes and methods in soma.exports.
+---
+
+Import these symbols from `soma.exports`. See [worked examples](/reference/validation-exports) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`json_bytes`](#json-bytes) | Function |
+| [`summary`](#summary) | Function |
+| [`display_payload`](#display-payload) | Function |
+| [`explanation`](#explanation) | Function |
+| [`create_run_package`](#create-run-package) | Function |
+
+<a id="json-bytes"></a>
+
+## `json_bytes`
+
+Sorted, indented UTF-8 JSON plus final newline; this encoding differs from canonical hashing.
+
+```python
+json_bytes(value)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/__init__.py#L20) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `value` | `Any` | Value serialized to JSON, or the explicitly annotated UTC string/datetime in soma.time. | Required |
+
+**Returns**
+
+`bytes` – Sorted, indented UTF-8 JSON plus final newline; this encoding differs from canonical hashing.
+
+<a id="summary"></a>
+
+## `summary`
+
+Statuses, fidelity, assumptions/warnings and replay-backed delivery/resource metrics; absent metrics remain None.
+
+```python
+summary(run)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/__init__.py#L24) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `run` | `dict` | Full detached plan_run record containing scenario, result, analysis_inputs, validation and details. | Required |
+
+**Returns**
+
+`dict` – Statuses, fidelity, assumptions/warnings and replay-backed delivery/resource metrics; absent metrics remain None.
+
+<a id="display-payload"></a>
+
+## `display_payload`
+
+Preserve exact epochs and the registration status of this run.
+
+```python
+display_payload(run, display=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/__init__.py#L96) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `run` | `dict` | Full detached plan_run record containing scenario, result, analysis_inputs, validation and details. | Required |
+| `display` | `dict &#124; None` | Optional previously generated display_data record preserving exact scientific epochs and registration. | `None` |
+
+**Returns**
+
+`list[dict]` – CZML packets preserving stored epochs and registration status; no new scientific interpolation.
+
+<a id="explanation"></a>
+
+## `explanation`
+
+UTF-8 Markdown explanation generated from structured outcomes, allocations, waits, assumptions and warnings.
+
+```python
+explanation(run, display=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/__init__.py#L131) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `run` | `dict` | Full detached plan_run record containing scenario, result, analysis_inputs, validation and details. | Required |
+| `display` | `dict &#124; None` | Optional previously generated display_data record preserving exact scientific epochs and registration. | `None` |
+
+**Returns**
+
+`bytes` – UTF-8 Markdown explanation generated from structured outcomes, allocations, waits, assumptions and warnings.
+
+<a id="create-run-package"></a>
+
+## `create_run_package`
+
+Return byte-stable ZIP, with checksums for every member except manifest.
+
+```python
+create_run_package(run)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/__init__.py#L166) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `run` | `dict` | Full detached plan_run record containing scenario, result, analysis_inputs, validation and details. | Required |
+
+**Returns**
+
+`bytes` – ZIP containing scenario/result, contacts/schedule/energy/buffer CSVs, display artifacts, explanation and checksummed manifest; validates identity but does not replay.
+
+**Raises**
+
+- `ValueError`: Result scenario hash does not match the exported scenario

@@ -1,0 +1,48 @@
+---
+title: Orbit and ground tracks
+description: Collect six-dimensional states and reference-sphere radial subpoints at explicit epochs.
+---
+
+Import `collect_orbit_track` and `collect_ground_track` from `soma.analysis`. See the [function reference](/reference/module-soma-analysis) for exact signatures and the [lunar coverage tutorial](/tutorials/lunar-coverage) for prepared LRO sources.
+
+## Collect a state track
+
+`collect_orbit_track` accepts an active `SpiceGeometry` context or a `StateHistory`, plus strictly increasing explicit epochs. It collects `state6` records without inserting or resampling epochs. Output identifies origin, frame, source and sampling convention. Position is meters; velocity is meters per TDB second in the named axes, including rotating-frame terms when those axes rotate.
+
+SPICE requests require an explicit target. Planetary centers use the provider's verified matched ephemeris. Spacecraft requests require a pinned reconstructed source manifest and local data root; source identity, hashes and complete interval coverage are checked. A state history must use its own target and native axes. Requests crossing a declared history gap fail even when neither requested endpoint lies inside that gap. The sample limit is 1 to 10,000.
+
+## Collect radial subpoints
+
+`collect_ground_track` collects states in `MOON_ME_DE421` and projects each position radially onto the caller's positive reference sphere. It returns planetocentric latitude, east longitude in `[-180, 180)`, radial height above that sphere, Cartesian subpoint and epoch. At a numerically zero horizontal radius, `pole_meridian_deg` supplies longitude.
+
+A zero-radius state has no subpoint and fails. Segment arrays contain sample indices split where successive longitude values jump by more than 180 degrees; the function does not invent a dateline-crossing epoch. Radial subpoints and sphere heights do not represent instrument footprints or measured terrain elevations.
+
+## Synthetic example without kernels
+
+The documented history below is a fixed mathematical position, not an operational orbit. Both requested epochs are supplied knots. The orbit track preserves these epochs; the ground track projects onto the stated sphere.
+
+```python
+from soma.geometry import StateHistory
+from soma.analysis import collect_orbit_track, collect_ground_track
+
+metadata = {
+    "target": "synthetic-fixed-point", "origin": "MOON", "frame": "MOON_ME_DE421",
+    "time_scale": "TDB", "position_unit": "m", "velocity_unit": "m/s",
+    "interpolation": "linear", "max_gap_s": 20,
+    "coverage": {"start_tdb_s": 0, "end_tdb_s": 10},
+    "provenance_label": "SYNTHETIC fixed point; not a mission trajectory",
+}
+samples = [
+    {"epoch": epoch, "position": [2000000, 0, 0], "velocity": [0, 0, 0]}
+    for epoch in (0, 10)
+]
+history = StateHistory(metadata, samples)
+orbit = collect_orbit_track(history, [0, 10])
+ground = collect_ground_track(history, [0, 10], reference_radius_m=1737400)
+assert len(orbit["states"]) == 2
+assert ground["samples"][0]["latitude_deg"] == 0
+assert ground["samples"][0]["height_above_reference_sphere_m"] == 262600
+assert ground["segments"] == [[0, 1]]
+```
+
+`StateHistory.state6` uses cubic Hermite interpolation between knots. Its legacy `state` method remains linear and position-only. See [trajectories](/reference/trajectories) before mixing these two policies. SPICE frame/origin changes for complete states use [state transforms](/reference/module-soma-geometry#spicegeometry-transform-state); rotating velocity cannot be obtained by applying a position-only rotation to velocity.

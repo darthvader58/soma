@@ -8,8 +8,8 @@ authors:
     given-names: Shashwat
   - family-names: Kakde
     given-names: Saanvi
-version: 0.1.0
-date-released: "2026-11-25"
+version: 0.1.1
+date-released: "2026-12-16"
 repository-code: "https://github.com/darthvader58/soma"
 url: "https://soma-ce3178ca.mintlify.site"
 license: GPL-3.0-only

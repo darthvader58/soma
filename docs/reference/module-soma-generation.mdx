@@ -1,0 +1,87 @@
+---
+title: soma.generation
+description: Public functions, classes and methods in soma.generation.
+---
+
+Import these symbols from `soma.generation`. See [worked examples](/reference/generation) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`generate_surface_grid`](#generate-surface-grid) | Function |
+| [`generate_points_fibonacci_lattice`](#generate-points-fibonacci-lattice) | Function |
+
+<a id="generate-surface-grid"></a>
+
+## `generate_surface_grid`
+
+Divide a selenographic rectangle into equal-area cells.
+
+```python
+generate_surface_grid(latitude_bands: int, longitude_bands: int, *, south_deg: float=-90.0, north_deg: float=90.0, west_deg: float=-180.0, east_deg: float=180.0, reference_radius_m: float=1737400.0) -> list[dict]
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/generation.py#L18) · [Model, examples and dictionary fields](/reference/generation)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `latitude_bands` | `int` | Counts in sine latitude and east longitude. Maximum 100,000 cells. | Required |
+| `longitude_bands` | `int` | Counts in sine latitude and east longitude. Maximum 100,000 cells. | Required |
+| `south_deg` | `float` | Ordered planetocentric latitude limits in degrees, including the poles. | `-90.0` |
+| `north_deg` | `float` | Ordered planetocentric latitude limits in degrees, including the poles. | `90.0` |
+| `west_deg` | `float` | Longitudes in [-180, 180]. Follow the eastward arc from west to east. Use (-180, 180) for the full longitude range or (170, -170) for 20 degrees. | `-180.0` |
+| `east_deg` | `float` | Longitudes in [-180, 180]. Follow the eastward arc from west to east. Use (-180, 180) for the full longitude range or (170, -170) for 20 degrees. | `180.0` |
+| `reference_radius_m` | `float` | Lunar reference sphere radius in metres. | `1737400.0` |
+
+**Returns**
+
+`list of dict` – South-to-north rows, west-to-east within each row. Each record has a zero-based cell_id, four degree bounds, a representative point at the midpoints of sine latitude and longitude, area_m2, frame and radius. Edges follow parallels and meridians. Areas exclude terrain relief.
+
+**Examples**
+
+```pycon
+>>> cells = generate_surface_grid(4, 8)
+>>> round(sum(cell["area_m2"] for cell in cells) / 1e6)
+37932328
+```
+
+**Raises**
+
+- `ValueError`: The region is empty, the resolution exceeds the limit, or floating-point coordinates cannot distinguish adjacent edges.
+
+<a id="generate-points-fibonacci-lattice"></a>
+
+## `generate_points_fibonacci_lattice`
+
+Sample the lunar sphere at midpoint latitudes and golden-angle longitudes.
+
+```python
+generate_points_fibonacci_lattice(count: int, *, reference_radius_m: float=1737400.0) -> list[dict]
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/generation.py#L98) · [Model, examples and dictionary fields](/reference/generation)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `count` | `int` | Number of global sample points, from 1 to 100,000. | Required |
+| `reference_radius_m` | `float` | Lunar reference sphere radius in metres. | `1737400.0` |
+
+**Returns**
+
+`list of dict` – North-to-south records with point_id, latitude_deg, longitude_deg_east, frame, reference_radius_m and area_weight_m2. Each point carries 4πR²/count for numerical quadrature. Actual Voronoi cell areas vary.
+
+**Examples**
+
+```pycon
+>>> generate_points_fibonacci_lattice(1)[0]["latitude_deg"]
+0.0
+```
+
+**Raises**
+
+- `ValueError`: Invalid count or radius.

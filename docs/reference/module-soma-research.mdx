@@ -1,0 +1,157 @@
+---
+title: soma.research
+description: Public functions, classes and methods in soma.research.
+---
+
+Import these symbols from `soma.research`. See [worked examples](/reference/research-api) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`StudyValidationError`](#studyvalidationerror) | Class |
+| [`StudyCancelled`](#studycancelled) | Class |
+| [`validate_study`](#validate-study) | Function |
+| [`study_sha256`](#study-sha256) | Function |
+| [`analyze_study`](#analyze-study) | Function |
+| [`runtime_capabilities`](#runtime-capabilities) | Function |
+
+<a id="studyvalidationerror"></a>
+
+## `StudyValidationError`
+
+The request violates the study contract or provider domain.
+
+```python
+class StudyValidationError(ValueError)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/validation.py#L10) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters:** none.
+
+**Returns**
+
+`StudyValidationError` – ValueError subclass identifying an invalid geometry-study request or unsupported provider domain.
+
+<a id="studycancelled"></a>
+
+## `StudyCancelled`
+
+Cancellation interrupted a study before a completed result existed.
+
+```python
+class StudyCancelled(RuntimeError)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/geometry.py#L19) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters:** none.
+
+**Returns**
+
+`StudyCancelled` – RuntimeError subclass signaling interrupted geometry-study preparation/evaluation.
+
+<a id="validate-study"></a>
+
+## `validate_study`
+
+Return a normalized snapshot, rejecting unsupported or ambiguous units.
+
+```python
+validate_study(document)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/validation.py#L33) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `document` | `Any` | JSON-compatible input checked against the chosen bundled contract. | Required |
+
+**Returns**
+
+`dict` – Detached schema/semantically validated study with normalized UTC epochs; checks request budgets but never downloads sources.
+
+**Raises**
+
+- `StudyValidationError`: time.start_utc must precede time.end_utc
+- `StudyValidationError`: study duration exceeds the 31-day request budget
+- `StudyValidationError`: study exceeds the 2000-epoch request budget
+- `StudyValidationError`: study exceeds the 5000 site/epoch request budget
+- `StudyValidationError`: site IDs must be unique
+- `StudyValidationError`: site elevation must produce a positive surface radius
+
+<a id="study-sha256"></a>
+
+## `study_sha256`
+
+RFC 8785 SHA256 of the validated, UTC-normalized study.
+
+```python
+study_sha256(request)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/validation.py#L70) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `request` | `dict` | Complete versioned geometry-study request with sites, explicit lunar frame/radius, UTC interval/step and source refs. | Required |
+
+**Returns**
+
+`str` – SHA256 of validated, UTC-normalized study JSON.
+
+<a id="analyze-study"></a>
+
+## `analyze_study`
+
+Evaluate bounded native SPICE states and site-relative Sun/Earth samples.
+
+```python
+analyze_study(request, *, data_root=None, progress=None, cancel_event=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/geometry.py#L131) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `request` | `dict` | Complete versioned geometry-study request with sites, explicit lunar frame/radius, UTC interval/step and source refs. | Required |
+| `data_root` | `str &#124; Path &#124; None` | Directory of already prepared local scientific files; no implicit download. | `None` |
+| `progress` | `Callable &#124; None` | Optional callback receiving preparation/study progress; see the relevant high-level guide. | `None` |
+| `cancel_event` | `Event &#124; None` | Optional cancellation signal supporting is_set(). | `None` |
+
+**Returns**
+
+`dict` – Native geometry-study result with source provenance, site Sun/Earth center samples and requested configured spacecraft states; no terrain, power or schedule claim.
+
+**Raises**
+
+- `StudyValidationError`: spacecraft reference is not a configured public reconstructed source
+
+<a id="runtime-capabilities"></a>
+
+## `runtime_capabilities`
+
+Inspect local hash-pinned sources and actual binary coverage, without fetching.
+
+```python
+runtime_capabilities(*, data_root=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/research/geometry.py#L72) · [Model, examples and dictionary fields](/reference/research-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `data_root` | `str &#124; Path &#124; None` | Directory of already prepared local scientific files; no implicit download. | `None` |
+
+**Returns**
+
+`dict` – Configured source identifiers, local availability, actual supported coverage and bounded study capabilities.
