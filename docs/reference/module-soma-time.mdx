@@ -1,0 +1,72 @@
+---
+title: soma.time
+description: Public functions, classes and methods in soma.time.
+---
+
+Import these symbols from `soma.time`. See [worked examples](/reference/geometry-time) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`parse_utc`](#parse-utc) | Function |
+| [`format_utc`](#format-utc) | Function |
+
+<a id="parse-utc"></a>
+
+## `parse_utc`
+
+Parse seconds-resolution RFC 3339 input and normalize it to aware UTC.
+
+```python
+parse_utc(value: str) -> datetime
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/time/__init__.py#L15) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `value` | `str` | Value serialized to JSON, or the explicitly annotated UTC string/datetime in soma.time. | Required |
+
+**Returns**
+
+`datetime` – Timezone-aware datetime normalized to UTC; leap-second labels and unknown offsets are rejected.
+
+**Raises**
+
+- `ValueError`: timestamp must be a timezone-qualified RFC 3339 string
+- `ValueError`: timestamp requires YYYY-MM-DDTHH:MM:SS[.ffffff] and Z or ±HH:MM
+- `ValueError`: unknown UTC offset -00:00 is not supported
+- `ValueError`: timestamp timezone offset is out of range
+- `ValueError`: leap seconds are not supported by the civil-time boundary
+- `ValueError`: timestamp clock time is out of range
+- `ValueError`: timestamp has an invalid calendar date, time, or UTC range
+
+<a id="format-utc"></a>
+
+## `format_utc`
+
+Format an aware datetime in UTC with its microsecond value preserved.
+
+```python
+format_utc(value: datetime) -> str
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/time/__init__.py#L42) · [Model, examples and dictionary fields](/reference/geometry-time)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `value` | `datetime` | Value serialized to JSON, or the explicitly annotated UTC string/datetime in soma.time. | Required |
+
+**Returns**
+
+`str` – Qualified UTC ISO string ending in Z, preserving nonzero microseconds.
+
+**Raises**
+
+- `ValueError`: format_utc requires a timezone-aware datetime
+- `ValueError`: datetime cannot be represented within the supported UTC range

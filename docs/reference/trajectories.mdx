@@ -16,7 +16,7 @@ Metadata requires `target`, `origin`, `frame`, `time_scale`, `position_unit`, `v
 
 At least two finite position/velocity three-vectors are required with strictly increasing epochs. TDB epochs are seconds past J2000; coverage uses `start_tdb_s`/`end_tdb_s`. UTC histories require a callable kernel-backed `utc_to_et`, and coverage uses qualified `start_utc`/`end_utc`. No extrapolation or interpolation over a gap greater than `max_gap_s` is allowed.
 
-`state(epoch)` currently exports a position record with explicit units, frame, origin, epoch and interpolation provenance. Although input velocities are required and retained in the history, the returned record does **not** expose velocity and the position interpolation does not use velocity as its derivative. Do not treat this interface as an OEM/Hermite interpolator.
+`state(epoch)` linearly interpolates the position. For position and velocity, use `state6(epoch)`. It fits a cubic Hermite segment to the positions and velocities at adjacent knots and evaluates both the position and its derivative. Both methods enforce the declared time range and maximum interpolation gap. See the [track examples](/reference/tracks).
 
 ### Executable synthetic history
 

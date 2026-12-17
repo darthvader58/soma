@@ -30,7 +30,8 @@
         "group": "Library tutorials",
         "pages": [
           "tutorials/environment-analysis",
-          "tutorials/delivery-experiments"
+          "tutorials/delivery-experiments",
+          "tutorials/lunar-coverage"
         ]
       },
       {
@@ -43,6 +44,9 @@
         "group": "Library reference",
         "pages": [
           "reference/python-api",
+          "reference/tracks",
+          "reference/generation",
+          "reference/access",
           "reference/cli",
           "reference/geometry-time",
           "reference/trajectories",
@@ -52,6 +56,30 @@
           "reference/scheduling",
           "reference/validation-exports",
           "reference/api-catalog"
+        ]
+      },
+      {
+        "group": "Python modules",
+        "pages": [
+          "reference/module-soma-analysis-access",
+          "reference/module-soma-analysis-tracks",
+          "reference/module-soma-analysis",
+          "reference/module-soma-engine",
+          "reference/module-soma-exports-display",
+          "reference/module-soma-exports",
+          "reference/module-soma-generation",
+          "reference/module-soma-geometry",
+          "reference/module-soma-illumination",
+          "reference/module-soma-links",
+          "reference/module-soma-power",
+          "reference/module-soma-research-catalog",
+          "reference/module-soma-research",
+          "reference/module-soma-schedule",
+          "reference/module-soma-terrain",
+          "reference/module-soma-time-spice",
+          "reference/module-soma-time",
+          "reference/module-soma-validation",
+          "reference/module-soma"
         ]
       },
       {

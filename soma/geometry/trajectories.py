@@ -69,7 +69,9 @@ class StateHistory:
 
     def _epoch(self, value):
         if self.metadata["time_scale"] == "UTC":
-            return float(self.converter(format_utc(parse_utc(value))))
+            converted = self.converter(format_utc(parse_utc(value)))
+            finite(converted)
+            return float(converted)
         finite(value)
         return float(value)
 
@@ -89,6 +91,65 @@ class StateHistory:
         exported = format_utc(parse_utc(epoch)) if self.metadata["time_scale"] == "UTC" else float(epoch)
         return _record(self.metadata["target"], exported, self.metadata["frame"], p,
                        self.metadata["provenance_label"]+"; documented_state_history_linear_position_interpolation")
+
+
+    def state6(self, epoch):
+        """Interpolate position and its derivative with cubic Hermite pieces.
+
+        Parameters
+        ----------
+        epoch : str or float
+            Aware UTC or seconds past J2000 TDB, matching history metadata.
+
+        Returns
+        -------
+        dict
+            State6 record in m and m/s per TDB second. Supplied position and
+            velocity are reproduced at knots. Cubic interpolation can overshoot;
+            it is not a trajectory error bound or the legacy linear policy.
+
+        Raises
+        ------
+        ValueError
+            Epoch is outside coverage or interpolation crosses max_gap_s.
+
+        Examples
+        --------
+        >>> metadata = dict(origin="MOON", frame="J2000", time_scale="TDB",
+        ...     position_unit="m", velocity_unit="m/s", interpolation="linear",
+        ...     max_gap_s=10, coverage=dict(start_tdb_s=0, end_tdb_s=2),
+        ...     target="synthetic", provenance_label="synthetic_polynomial")
+        >>> samples = [dict(epoch=t, position=[t**3, 0, 0], velocity=[3*t*t, 0, 0])
+        ...            for t in (0, 2)]
+        >>> history = StateHistory(metadata, samples)
+        >>> history.state6(1)["position"]
+        [1.0, 0.0, 0.0]
+        >>> history.state6(1)["velocity"]
+        [3.0, 0.0, 0.0]
+        """
+        t = self._epoch(epoch)
+        if not self.start <= t <= self.end:
+            raise ValueError("epoch outside state-history coverage")
+        i = bisect.bisect_left(self.epochs, t)
+        if i < len(self.epochs) and self.epochs[i] == t:
+            p, v = self.positions[i], self.velocities[i]
+        else:
+            a, b = self.epochs[i-1:i+1]
+            h = b-a
+            if h > self.metadata["max_gap_s"]:
+                raise ValueError("state-history interpolation crosses a declared gap")
+            u = (t-a)/h
+            p0, p1 = self.positions[i-1:i+1]
+            v0, v1 = self.velocities[i-1:i+1]
+            p = (2*u**3-3*u**2+1)*p0 + (u**3-2*u**2+u)*h*v0 + (-2*u**3+3*u**2)*p1 + (u**3-u**2)*h*v1
+            v = (6*u*u-6*u)/h*p0 + (3*u*u-4*u+1)*v0 + (-6*u*u+6*u)/h*p1 + (3*u*u-2*u)*v1
+        exported = format_utc(parse_utc(epoch)) if self.metadata["time_scale"] == "UTC" else float(epoch)
+        result = _record(self.metadata["target"], exported, self.metadata["frame"], p, self.metadata["provenance_label"])
+        result.update(record_type="soma_state6", record_version="0.1.1", velocity=v.tolist(),
+                      velocity_unit="m/s", derivative_time_scale="TDB", aberration="NONE",
+                      interpolation="piecewise_cubic_Hermite_position_and_derivative",
+                      coverage=dict(self.metadata["coverage"]), max_gap_s=self.metadata["max_gap_s"])
+        return result
 
 
 class SyntheticTwoBodyLunarPreset:

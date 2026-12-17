@@ -1,0 +1,70 @@
+---
+title: Access, revisit and coincidence
+description: Find geometric access intervals and compare observations on an explicit target and timeline.
+---
+
+Import `compute_access_periods`, `compute_revisit_statistics` and `find_coincident_observations` from `soma.analysis`. Their [function reference](/reference/module-soma-analysis) gives typed arguments, return fields, defaults and exceptions. For a kernel-backed workflow, use the [lunar coverage tutorial](/tutorials/lunar-coverage).
+
+## Discover geometric access
+
+`compute_access_periods` evaluates a caller-supplied signed margin over a half-open qualified-UTC window. A positive margin means access; zero and negative margins mean no access; `None` means unknown. The callback defines the actual physical test. For example, a terrain-aware spacecraft test must use finite-range terrain/body geometry. This helper supplies event discovery and boundary refinement, and does not assume an instrument FOV or convert geometry into a usable radio contact.
+
+The discovery grid is also evaluated at half steps. The caller declares the minimum positive event duration sought; that duration must exceed the fine grid spacing. Known sign transitions are bracket-refined to `tolerance_seconds`, which cannot be smaller than one microsecond. Convergence between grids can still miss shorter events. Unknown sample cells remain unknown. Callback errors and evaluation-budget exhaustion raise errors.
+
+This executable example uses a synthetic signed time margin. It requires no ephemeris or terrain files.
+
+```python
+from soma.analysis import compute_access_periods
+from soma.time import parse_utc
+
+start = "2026-01-01T00:00:00Z"
+end = "2026-01-01T00:01:00Z"
+origin = parse_utc(start)
+
+def synthetic_margin(epoch):
+    elapsed = (parse_utc(epoch) - origin).total_seconds()
+    return min(elapsed - 10, 40 - elapsed)
+
+access = compute_access_periods(
+    synthetic_margin, start, end, target_id="synthetic-site",
+    constraint_definition="SYNTHETIC positive margin from 10 to 40 seconds; no lunar prediction",
+    discovery_step_seconds=4, minimum_event_duration_seconds=3,
+    tolerance_seconds=0.001,
+)
+assert len(access["access_periods"]) == 1
+assert len(access["unknown_intervals"]) == 2  # One bracket per crossing.
+```
+
+## Measure revisit
+
+`compute_revisit_statistics` selects one `target_id` and unions overlapping known observation intervals. Every observation must identify `start`, `end`, `target_id` and `timeline`; status is `known` or `unknown`. Mixing epoch conventions for the selected target fails. Intervals are clipped to the study window.
+
+Revisit means the internal end-to-start gap between consecutive unioned observations. The beginning and end of a finite study window censor the boundary gaps: they do not measure when an observation occurred outside the window. Mean revisit is `None` with fewer than two known events or unresolved coverage. Coverage fraction and longest-gap bounds retain unresolved intervals. Durations use UTC civil days of 86,400 seconds and omit leap seconds.
+
+```python
+from soma.analysis import compute_revisit_statistics
+
+statistics = compute_revisit_statistics(
+    access["access_periods"], start, end, target_id="synthetic-site",
+    unknown_intervals=access["unknown_intervals"],
+)
+assert statistics["mean_revisit_seconds"] is None  # Only one observed event.
+assert 29.99 < statistics["observation_duration_seconds"] < 30.01
+```
+
+## Intersect observations
+
+`find_coincident_observations` intersects unioned intervals for one target on one epoch timeline. Different target identities are excluded. `minimum_overlap_seconds` filters the duration of an actual positive overlap; it never pads a near miss into a coincidence. Unknown intervals produce possible unknown coincidences, including events whose total duration cannot yet be determined.
+
+```python
+from soma.analysis import find_coincident_observations
+
+coincidence = find_coincident_observations(
+    access["access_periods"], access["access_periods"],
+    target_id="synthetic-site", start=start, end=end,
+    minimum_overlap_seconds=5,
+)
+assert len(coincidence["overlaps"]) == 1
+```
+
+These functions do not convert source-transmit epochs into receiver-arrival epochs. Apply an explicit delay model before comparing different endpoint timelines. Geometric access and observation overlap do not establish link compatibility, service, storage, energy or complete-file delivery; those gates belong to [communications](/reference/communications) and [scheduling](/reference/scheduling).

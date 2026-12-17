@@ -1,0 +1,44 @@
+---
+title: soma.engine
+description: Public functions, classes and methods in soma.engine.
+---
+
+Import these symbols from `soma.engine`. See [worked examples](/reference/python-api) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`plan_run`](#plan-run) | Function |
+
+<a id="plan-run"></a>
+
+## `plan_run`
+
+Return detached inputs, native result and independent replay/export evidence.
+
+```python
+plan_run(scenario, *, analysis_inputs=None, options=None, progress=None, cancel_event=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/engine.py#L69) · [Model, examples and dictionary fields](/reference/python-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `scenario` | `dict` | Complete native scenario with explicit units, finite resources, network, timing and assumptions. | Required |
+| `analysis_inputs` | `dict &#124; None` | Versioned contacts/generation inputs tied to the exact scenario hash; omission uses the declared provider. | `None` |
+| `options` | `dict &#124; None` | Scheduler chunk_bytes, bin_s and time_limit_s; other keys fail. | `None` |
+| `progress` | `Callable &#124; None` | Optional callback receiving preparation/study progress; see the relevant high-level guide. | `None` |
+| `cancel_event` | `Event &#124; None` | Optional cancellation signal supporting is_set(). | `None` |
+
+**Returns**
+
+`dict` – Detached scenario, result, analysis_inputs, validation and details; feasibility is released only after independent replay.
+
+**Raises**
+
+- `ValueError`: Unsupported scheduler option
+- `ValueError`: chunk_bytes must be a positive integer
+- `InterruptedError`: Planning canceled before scheduling

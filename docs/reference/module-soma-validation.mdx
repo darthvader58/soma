@@ -1,0 +1,239 @@
+---
+title: soma.validation
+description: Public functions, classes and methods in soma.validation.
+---
+
+Import these symbols from `soma.validation`. See [worked examples](/reference/validation-exports) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`ScenarioValidationError`](#scenariovalidationerror) | Class |
+| [`load_json`](#load-json) | Function |
+| [`validate_document`](#validate-document) | Function |
+| [`validate_documents`](#validate-documents) | Function |
+| [`validate_scenario`](#validate-scenario) | Function |
+| [`load_scenario`](#load-scenario) | Function |
+| [`scenario_sha256`](#scenario-sha256) | Function |
+| [`data_volume_bytes`](#data-volume-bytes) | Function |
+| [`schema_registry`](#schema-registry) | Function |
+| [`resource_directory`](#resource-directory) | Function |
+
+<a id="scenariovalidationerror"></a>
+
+## `ScenarioValidationError`
+
+An input violates the versioned contract or supported validation domain.
+
+```python
+class ScenarioValidationError(ValueError)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L15) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters:** none.
+
+**Returns**
+
+`ScenarioValidationError` – ValueError subclass identifying a native contract or supported validation-domain violation.
+
+<a id="load-json"></a>
+
+## `load_json`
+
+Read strict JSON, rejecting ambiguous duplicate keys and non-finite values.
+
+```python
+load_json(path: str | Path)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L43) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `path` | `str &#124; Path` | Local UTF-8 JSON source path; file errors propagate. | Required |
+
+**Returns**
+
+`Any` – Strict parsed JSON; duplicate keys, nonfinite numbers and values outside the interoperable JSON numeric domain fail.
+
+<a id="validate-document"></a>
+
+## `validate_document`
+
+Check structural contract validity; this does not replay a schedule.
+
+```python
+validate_document(document, schema_name: str) -> None
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L119) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `document` | `Any` | JSON-compatible input checked against the chosen bundled contract. | Required |
+| `schema_name` | `str` | Bundled schema name, optionally with .schema.json suffix; unknown names fail. | Required |
+
+**Returns**
+
+`None` – Successful structural validation; does not evaluate physical feasibility.
+
+<a id="validate-documents"></a>
+
+## `validate_documents`
+
+Validate a batch against one fresh bundled-schema snapshot.
+
+```python
+validate_documents(documents, schema_name: str) -> None
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L124) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `documents` | `Iterable[Any]` | Documents checked against one fresh bundled schema snapshot. | Required |
+| `schema_name` | `str` | Bundled schema name, optionally with .schema.json suffix; unknown names fail. | Required |
+
+**Returns**
+
+`None` – Successful batch structural validation using one schema snapshot.
+
+<a id="validate-scenario"></a>
+
+## `validate_scenario`
+
+Validate structure and supported inputs, returning a detached snapshot.
+
+```python
+validate_scenario(scenario: dict) -> dict
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L271) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `scenario` | `dict` | Complete native scenario with explicit units, finite resources, network, timing and assumptions. | Required |
+
+**Returns**
+
+`dict` – Detached validated native scenario after schema and cross-field checks.
+
+<a id="load-scenario"></a>
+
+## `load_scenario`
+
+Strictly loaded and validated detached native scenario.
+
+```python
+load_scenario(path: str | Path) -> dict
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L284) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `path` | `str &#124; Path` | Local UTF-8 JSON source path; file errors propagate. | Required |
+
+**Returns**
+
+`dict` – Strictly loaded and validated detached native scenario.
+
+<a id="scenario-sha256"></a>
+
+## `scenario_sha256`
+
+Hash RFC 8785 canonical JSON bytes identically in Python and JavaScript.
+
+```python
+scenario_sha256(scenario: dict) -> str
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L288) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `scenario` | `dict` | Complete native scenario with explicit units, finite resources, network, timing and assumptions. | Required |
+
+**Returns**
+
+`str` – 64-character SHA256 of RFC 8785 canonical input JSON; does not validate or normalize a scenario.
+
+<a id="data-volume-bytes"></a>
+
+## `data_volume_bytes`
+
+Convert only supported explicit integer file-volume units.
+
+```python
+data_volume_bytes(volume: dict) -> int
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L161) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `volume` | `dict` | Positive integer value and explicit unit byte or MiB; 1 MiB = 1048576 bytes. | Required |
+
+**Returns**
+
+`int` – Exact positive byte count after explicit byte/MiB conversion.
+
+**Raises**
+
+- `ScenarioValidationError`: data_volume requires a positive integer value and explicit unit
+
+<a id="schema-registry"></a>
+
+## `schema_registry`
+
+Load only bundled schemas; unresolved URIs cannot trigger network retrieval.
+
+```python
+schema_registry()
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L79) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters:** none.
+
+**Returns**
+
+`tuple[dict, referencing.Registry]` – Bundled schema mapping and local-only reference registry; unresolved URIs cannot fetch from the network.
+
+<a id="resource-directory"></a>
+
+## `resource_directory`
+
+Locate source-checkout resources or wheel-installed shared resources.
+
+```python
+resource_directory(name: str) -> Path
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/validation.py#L19) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `name` | `str` | Bundled shared-resource directory name, such as fixtures or schemas. | Required |
+
+**Returns**
+
+`Path` – Existing checkout or wheel-installed shared-resource directory.

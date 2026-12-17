@@ -1,0 +1,35 @@
+---
+title: soma
+description: Public functions, classes and methods in soma.
+---
+
+Import these symbols from `soma`. See [worked examples](/reference/python-api) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`plan_delivery`](#plan-delivery) | Function |
+
+<a id="plan-delivery"></a>
+
+## `plan_delivery`
+
+Validate a standalone scenario and return the current engine result.
+
+```python
+plan_delivery(scenario, **kwargs)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/__init__.py#L6) · [Model, examples and dictionary fields](/reference/python-api)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `scenario` | `dict` | Complete native scenario with explicit units, finite resources, network, timing and assumptions. | Required |
+| `kwargs` | `Any` | Keyword arguments forwarded to plan_run: analysis_inputs, options, progress and cancel_event. | `{}` |
+
+**Returns**
+
+`dict` – Native scientific result: status, solver_status, model_fidelity, contacts, allocations, energy/buffer/storage histories and provenance.

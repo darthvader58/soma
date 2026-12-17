@@ -1,0 +1,77 @@
+---
+title: Measure an LRO pass over a lunar site
+description: Look up the LRO subpoint and calculate how long the spacecraft stayed above a site's reference-sphere horizon on April 1, 2026.
+---
+
+At noon UTC on April 1, 2026, the Lunar Reconnaissance Orbiter passed over the far side of the Moon. This example uses its reconstructed orbit to find when an observer near the noon subpoint could see the spacecraft above a smooth lunar horizon.
+
+From a SOMA source checkout, install the analysis dependencies and acquire the five checksum-pinned NASA kernel files. The tutorial reads them from `api/_data`.
+
+```bash
+python -m pip install -e ".[analysis]"
+python scripts/prepare-research-data.py --output api/_data
+```
+
+Select a 30-minute window. The calculation needs the Moon orientation and spacecraft kernels. Earth station orientation is optional for this site-to-spacecraft geometry.
+
+```python
+from pathlib import Path
+
+from soma.analysis import collect_ground_track, compute_access_periods, compute_revisit_statistics
+from soma.geometry import SpiceGeometry, SurfacePoint, vector_direction
+from soma.validation import load_json, resource_directory
+
+start = "2026-04-01T11:45:00Z"
+noon = "2026-04-01T12:00:00Z"
+end = "2026-04-01T12:15:00Z"
+radius = 1_737_400.0
+data = resource_directory("data")
+kernels = Path("api/_data")
+manifest = load_json(data / "de421-phase2.manifest.json")
+manifest["coverage"] = {"start_utc": start, "end_utc": end}
+manifest["kernels"] = [k for k in manifest["kernels"] if k["role"] != "earth_orientation"]
+manifest.pop("earth_orientation_quality", None)
+source = load_json(data / "research-lro.manifest.json")
+site = SurfacePoint(-45.28, -129.25, "MOON_ME_DE421", radius, 0, 0, 0, 0)
+observer = site.position_m()
+basis = site.local_basis()
+```
+
+Read three subpoints and solve for the times when the elevation crosses zero. The event search queries the ephemeris between the three track samples. A positive elevation places LRO above the local tangent plane.
+
+```python
+with SpiceGeometry(manifest, kernels) as geometry:
+    track = collect_ground_track(geometry, [start, noon, end],
+                                 target="-85", reference_radius_m=radius,
+                                 source_manifest=source, data_root=kernels)
+    subpoint = track["samples"][1]
+
+    def elevation(epoch):
+        state = geometry.state6("-85", epoch, frame="MOON_ME_DE421")
+        return vector_direction(state["position"] - observer, basis)["elevation_deg"]
+
+    access = compute_access_periods(
+        elevation, start, end, target_id="lro-noon-site",
+        constraint_definition="LRO -85, MOON_ME_DE421, elevation above sphere tangent plane",
+        discovery_step_seconds=10, minimum_event_duration_seconds=10,
+        tolerance_seconds=0.01,
+    )
+
+print(round(subpoint["latitude_deg"], 4), round(subpoint["longitude_deg_east"], 4))
+print(round(subpoint["height_above_reference_sphere_m"] / 1000, 3))
+print(access["access_periods"])
+```
+
+Compute coverage for the same window. Pass the unresolved boundary brackets through to the statistics so their duration contributes to the upper bound.
+
+```python
+stats = compute_revisit_statistics(access["access_periods"], start, end,
+                                  target_id=access["target_id"],
+                                  unknown_intervals=access["unknown_intervals"])
+print(round(stats["observation_duration_seconds"], 2))
+print(stats["coverage_fraction_bounds"])
+```
+
+On the pinned trajectory, the noon subpoint is 45.2786° S, 129.2465° W at a height of 119.673 km. The resolved part of the pass runs from 11:53:04.307 to 12:06:49.639 UTC. That gives 825.33 seconds above the reference horizon, or about 45.85% of this window. Each crossing has a numerical bracket of at most 0.01 s.
+
+The observer sits at zero elevation above a 1,737.4 km sphere. Terrain relief, camera pointing and radio availability require additional inputs. The [physics notes](/science/lunar-physics-design) describe the independent check of the archived LRO states.

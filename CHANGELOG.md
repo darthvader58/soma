@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- Sample Moon-centered orbit tracks and radial ground tracks from a checked SPICE kernel set or a bounded state history.
+- Transform positions and velocities together. Evaluate imported state histories with cubic Hermite interpolation.
+- Generate equal-area lunar cells and Fibonacci target points.
+- Find access intervals, quantify revisit and coverage gaps, and intersect same-target observations.
+- Look up Python calls by module, parameters and returned fields in the function reference.
+
 ## 0.1.0 - 2026-11-25
 
 First packaged release of `soma-lunar` (Python import `soma`).

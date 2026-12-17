@@ -1,0 +1,38 @@
+---
+title: Surface target generation
+description: Generate equal-area cells and weighted points on an explicit lunar reference sphere.
+---
+
+Import `generate_surface_grid` and `generate_points_fibonacci_lattice` from `soma.generation`. The [function reference](/reference/module-soma-generation) lists exact parameters, defaults, return fields and validation failures. These functions generate geometric targets in `MOON_ME_DE421`; they do not query a DEM, predict illumination or certify landing locations.
+
+## Equal-area rectangular grid
+
+`generate_surface_grid(latitude_bands, longitude_bands, ...)` divides a selenographic rectangle uniformly in sine latitude and east longitude. Its cells have equal spherical area. Each output record carries degree-valued bounds and representative coordinates, `area_m2`, frame and radius. Row order is south to north and column order west to east. The representative latitude is the midpoint in sine latitude.
+
+Latitude limits must satisfy `-90 <= south < north <= 90`. Longitude bounds are in `[-180, 180]`; the interval follows the eastward arc. Use `(-180, 180)` for global longitudes, or `(170, -170)` for an antimeridian-spanning 20-degree region. Empty intervals fail. Counts must be positive integers and their product cannot exceed 100,000. The function rejects resolutions whose adjacent floating-point edges are indistinguishable.
+
+```python
+import math
+from soma.generation import generate_surface_grid
+
+radius_m = 1737400
+cells = generate_surface_grid(4, 8, reference_radius_m=radius_m)
+assert len(cells) == 32
+assert math.isclose(sum(cell["area_m2"] for cell in cells), 4 * math.pi * radius_m**2)
+polar_cells = generate_surface_grid(2, 4, south_deg=-90, north_deg=-85)
+assert all(cell["latitude_deg"] < -85 for cell in polar_cells)
+```
+
+## Fibonacci point lattice
+
+`generate_points_fibonacci_lattice(count, ...)` places midpoint latitudes north to south and spaces longitudes by the golden angle. It returns `point_id`, latitude/east longitude in degrees, frame, radius and `area_weight_m2`. Every point has quadrature weight `4πR²/count`; actual spherical Voronoi areas need not be equal. Count is an integer from 1 through 100,000.
+
+```python
+from soma.generation import generate_points_fibonacci_lattice
+
+points = generate_points_fibonacci_lattice(100, reference_radius_m=radius_m)
+assert len(points) == 100
+assert math.isclose(sum(point["area_weight_m2"] for point in points), 4 * math.pi * radius_m**2)
+```
+
+Both generators require a positive finite radius producing a finite sphere area. Areas exclude terrain relief. To evaluate generated targets, use the [coverage tutorial](/tutorials/lunar-coverage), explicit [geometry](/reference/geometry-time) and, where required, numerical [terrain](/reference/terrain).

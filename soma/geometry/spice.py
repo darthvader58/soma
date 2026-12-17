@@ -94,6 +94,7 @@ class SpiceGeometry:
                 if hashlib.sha256(Path(path).read_bytes()).hexdigest() != item["sha256"]:
                     raise ValueError("kernel SHA256 changed after manifest validation")
                 spice.furnsh(path)
+            self.spacecraft_sources = {}
             self.active = True
             self._preflight()
             return self
@@ -114,6 +115,7 @@ class SpiceGeometry:
             _restore(self.spice, self.snapshot)
         finally:
             self.active = False
+            self.spacecraft_sources = {}
             _ACTIVE = False
             _LOCK.release()
 
@@ -192,6 +194,135 @@ class SpiceGeometry:
                 "epoch": format_utc(parse_utc(utc)), "epoch_format": "rfc3339", "time_scale": "UTC",
                 "position": (np.asarray(state[:3])*1000).tolist(), "position_unit": "m",
                 "provenance_label": "published_DE421_SPICE_same_epoch_geometric_NONE"}
+
+    def state6(self, target, utc, frame="MOON_ME_DE421", origin="MOON", aberration="NONE"):
+        """Return a same-epoch position and its TDB-time derivative.
+
+        Parameters
+        ----------
+        target : str
+            SPICE target name or NAIF identifier already loaded in this context.
+        utc : str
+            Timezone-qualified UTC epoch within verified coverage.
+        frame : str
+            ``J2000`` or ``MOON_ME_DE421`` orientation axes.
+        origin : str
+            ``MOON`` or ``EARTH`` center; never inferred from the frame.
+        aberration : str
+            Only same-epoch geometric ``NONE`` is supported.
+
+        Returns
+        -------
+        dict
+            Versioned six-dimensional record in meters and meters per TDB
+            second, with kernel identities and verified source coverage.
+
+        Raises
+        ------
+        ValueError
+            Unsupported convention or epoch outside declared coverage.
+        RuntimeError
+            The provider context is inactive or owned by another thread.
+
+        Examples
+        --------
+        Given an active ``geometry`` with verified coverage for the epoch:
+
+        >>> record = geometry.state6("SUN", "2026-04-01T00:00:00Z")  # doctest: +SKIP
+        >>> record["velocity_unit"]  # doctest: +SKIP
+        'm/s'
+        """
+        if frame not in ("J2000", "MOON_ME_DE421") or origin not in ("MOON", "EARTH") or aberration != "NONE":
+            raise ValueError("state6 requires explicit supported axes/origin and NONE aberration")
+        et = self._epoch(utc)
+        allowed_paths = set(self.paths.values()) | {
+            str((self.data_root / item["manifest"]["path"]).resolve())
+            for item in self.spacecraft_sources.values()}
+        loaded_paths = {str(Path(self.spice.kdata(i, "ALL")[0]).resolve())
+                        for i in range(self.spice.ktotal("ALL"))}
+        if loaded_paths != allowed_paths:
+            raise ValueError("kernel pool contains unverified or missing kernels")
+        source = None
+        if str(target).upper() not in ("SUN", "EARTH", "MOON", "10", "399", "301"):
+            source = self.spacecraft_sources.get(str(target))
+            if source is None:
+                raise ValueError("spacecraft state6 requires a checksum-verified source loaded by load_spacecraft")
+            if not any(c["start_tdb_s"] <= et <= c["end_tdb_s"] for c in source["actual_coverage"]):
+                raise ValueError("epoch outside verified spacecraft coverage")
+            declared = source["manifest"]["coverage"]
+            if not parse_utc(declared["start_utc"]) <= parse_utc(utc) <= parse_utc(declared["end_utc"]):
+                raise ValueError("epoch outside declared spacecraft coverage")
+        values = np.asarray(self.spice.spkezr(str(target), et, frame, "NONE", origin)[0]) * 1000
+        return {"record_type": "soma_state6", "record_version": "0.1.1",
+                "target": str(target), "origin": origin, "frame": frame,
+                "epoch": format_utc(parse_utc(utc)), "epoch_format": "rfc3339", "time_scale": "UTC",
+                "position": values[:3].tolist(), "velocity": values[3:].tolist(),
+                "position_unit": "m", "velocity_unit": "m/s", "derivative_time_scale": "TDB",
+                "aberration": "NONE", "provenance_label": "published_SPICE_same_epoch_geometric_NONE",
+                "provenance": {**deepcopy(self.provenance), "spacecraft_source": deepcopy(source)}}
+
+    def transform_state(self, record, to_frame, *, to_origin=None):
+        """Rotate a complete state and explicitly translate its origin.
+
+        Parameters
+        ----------
+        record : dict
+            State6 record in meters and meters per TDB second, declaring either
+            aware UTC or numeric seconds past J2000 TDB.
+        to_frame : str
+            ``J2000`` or ``MOON_ME_DE421`` output orientation.
+        to_origin : str, optional
+            ``MOON`` or ``EARTH`` output center; defaults to the input center.
+
+        Returns
+        -------
+        dict
+            Copied state with ``sxform`` rotation including dR/dt times r,
+            followed by the old-origin relative to new-origin state addition.
+
+        Raises
+        ------
+        ValueError
+            Inconsistent units, time, frame, origin or nonfinite vectors.
+
+        Examples
+        --------
+        Given an active ``geometry`` and an inertial state6 record:
+
+        >>> fixed = geometry.transform_state(inertial, "MOON_ME_DE421")  # doctest: +SKIP
+        >>> earth_relative = geometry.transform_state(  # doctest: +SKIP
+        ...     inertial, "J2000", to_origin="EARTH")
+        """
+        origin = record["origin"]
+        to_origin = origin if to_origin is None else to_origin
+        if (record.get("position_unit"), record.get("velocity_unit"), record.get("derivative_time_scale")) != ("m", "m/s", "TDB"):
+            raise ValueError("transform_state requires meters and meters per TDB second")
+        if record.get("aberration") != "NONE":
+            raise ValueError("transform_state requires explicit same-epoch geometric NONE")
+        if (record.get("time_scale"), record.get("epoch_format")) == ("UTC", "rfc3339"):
+            et = self._epoch(record["epoch"])
+        elif (record.get("time_scale"), record.get("epoch_format")) == ("TDB", "seconds_past_j2000_tdb"):
+            self._check_active()
+            finite(record["epoch"])
+            et = float(record["epoch"])
+            if not utc_to_et(self.coverage["start_utc"]) <= et <= utc_to_et(self.coverage["end_utc"]):
+                raise ValueError("epoch outside declared and verified kernel coverage")
+        else:
+            raise ValueError("transform_state requires consistent UTC or numeric TDB epoch metadata")
+        if any(x not in ("J2000", "MOON_ME_DE421") for x in (record["frame"], to_frame)) or any(x not in ("MOON", "EARTH") for x in (origin, to_origin)):
+            raise ValueError("unsupported state orientation or origin")
+        if np.asarray(record["position"]).shape != (3,) or np.asarray(record["velocity"]).shape != (3,):
+            raise ValueError("state requires separate position and velocity three-vectors")
+        values = np.asarray([*record["position"], *record["velocity"]], dtype=float)
+        if values.shape != (6,) or not np.isfinite(values).all():
+            raise ValueError("state requires finite position and velocity three-vectors")
+        transformed = self.spice.sxform(record["frame"], to_frame, et) @ values
+        if origin != to_origin:
+            transformed += np.asarray(self.spice.spkezr(origin, et, to_frame, "NONE", to_origin)[0]) * 1000
+        result = deepcopy(record)
+        result.update(frame=to_frame, origin=to_origin, position=transformed[:3].tolist(), velocity=transformed[3:].tolist())
+        result["transform_provenance"] = {"method": "SPICE_sxform_then_explicit_origin_translation", "from_frame": record["frame"], "from_origin": origin, "kernels": deepcopy(self.manifest["kernels"])}
+        return result
 
     def direction(self, surface, target, utc, height_m=0):
         record = self.state(target, utc, frame=surface.frame)

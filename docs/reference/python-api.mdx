@@ -3,14 +3,14 @@ title: Python API
 description: Entry points and module references for the implemented lunar analysis and delivery library.
 ---
 
-New multi-site ephemeris sampling is documented in the [research geometry API](/reference/research-api). The delivery interfaces below retain their original scenario/result contract.
-
-For a complete first run with installed fixtures, use the [quickstart](/getting-started/quickstart). The [source-derived signature catalog](/reference/api-catalog) lists exact public constructors, functions and methods. The guides below explain dictionary fields, units, returned values, errors and scientific scope. Undocumented implementation helpers are not a compatibility promise.
+Look up a function or class in the [Python module index](/reference/api-catalog). Each entry gives its import path, signature, inputs, output and source. To work through a complete calculation, start with the [LRO pass tutorial](/tutorials/lunar-coverage) or [delivery quickstart](/getting-started/quickstart).
 
 ## Analysis modules
 
 | Module family | Reference |
 | --- | --- |
+| Lunar orbit tracks, access periods and revisit | [soma.analysis](/reference/module-soma-analysis) |
+| Equal-area surface grids and target points | [soma.generation](/reference/module-soma-generation) |
 | Surface coordinates, local bases, UTC and SPICE | [Geometry and time](/reference/geometry-time) |
 | Kernel states, bounded histories and labeled two-body orbits | [Trajectories](/reference/trajectories) |
 | Numerical rasters, horizons and finite-range terrain tests | [Terrain](/reference/terrain) |

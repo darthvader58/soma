@@ -1,0 +1,60 @@
+---
+title: soma.exports.display
+description: Public functions, classes and methods in soma.exports.display.
+---
+
+Import these symbols from `soma.exports.display`. See [worked examples](/reference/validation-exports) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`display_data`](#display-data) | Function |
+| [`renderer_registration`](#renderer-registration) | Function |
+
+<a id="display-data"></a>
+
+## `display_data`
+
+Stored states/environment, exact run intervals and versioned renderer-registration records.
+
+```python
+display_data(run)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/display.py#L13) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `run` | `dict` | Full detached plan_run record containing scenario, result, analysis_inputs, validation and details. | Required |
+
+**Returns**
+
+`dict` – Stored states/environment, exact run intervals and versioned renderer-registration records.
+
+**Raises**
+
+- `ValueError`: Display result scenario hash mismatch
+- `ValueError`: Display relay states require enabled targets and Moon-fixed UTC meter samples
+- `ValueError`: Display environment scenario hash mismatch
+- `ValueError`: Resolved display point differs from the requested site or equipment heights
+
+<a id="renderer-registration"></a>
+
+## `renderer_registration`
+
+Current versioned renderer frame-registration data.
+
+```python
+renderer_registration()
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/exports/display.py#L8) · [Model, examples and dictionary fields](/reference/validation-exports)
+
+**Parameters:** none.
+
+**Returns**
+
+`dict` – Current versioned renderer frame-registration data.

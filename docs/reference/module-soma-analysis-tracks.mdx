@@ -1,0 +1,108 @@
+---
+title: soma.analysis.tracks
+description: Public functions, classes and methods in soma.analysis.tracks.
+---
+
+Import these symbols from `soma.analysis.tracks`. See [worked examples](/reference/tracks) for nested dictionary fields, units and scientific limits.
+
+## Symbols
+
+| Symbol | Kind |
+| --- | --- |
+| [`collect_orbit_track`](#collect-orbit-track) | Function |
+| [`collect_ground_track`](#collect-ground-track) | Function |
+
+<a id="collect-orbit-track"></a>
+
+## `collect_orbit_track`
+
+Collect six-dimensional states at explicitly selected epochs.
+
+```python
+collect_orbit_track(provider, epochs, *, target=None, frame=None, max_samples=10000, source_manifest=None, data_root=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/tracks.py#L11) · [Model, examples and dictionary fields](/reference/tracks)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `provider` | `SpiceGeometry or StateHistory` | Active matched-kernel context or a bounded documented state history. | Required |
+| `epochs` | `iterable of str or float` | Strictly increasing epochs in the provider's declared time system. No epochs are synthesized, rounded or extrapolated. | Required |
+| `target` | `str, optional` | Required for SPICE; histories use their declared target. | `None` |
+| `frame` | `str, optional` | J2000 or MOON_ME_DE421. Histories require their native axes; SPICE defaults to Moon-fixed axes. Velocities differentiate these axes. | `None` |
+| `max_samples` | `int, optional` | Positive request bound, at most 10000. | `10000` |
+| `source_manifest` | `dict, optional` | Pinned reconstructed LRO source for hash and complete coverage preflight. Required for a spacecraft SPICE track; planetary bodies use the matched provider's already verified ephemeris. | `None` |
+| `data_root` | `path-like, optional` | Local kernel root required with source_manifest; never downloads data. | `None` |
+
+**Returns**
+
+`dict` – Versioned orbit track with exact exported epochs, states, sampling and source provenance. A missing source interval fails the entire request.
+
+**Examples**
+
+```pycon
+>>> metadata = dict(origin="MOON", frame="MOON_ME_DE421", time_scale="TDB",
+...     position_unit="m", velocity_unit="m/s", interpolation="linear",
+...     max_gap_s=10, coverage=dict(start_tdb_s=0, end_tdb_s=10),
+...     target="synthetic", provenance_label="synthetic_fixed_point")
+>>> samples = [dict(epoch=t, position=[1800000, 0, 0], velocity=[0, 0, 0])
+...            for t in (0, 10)]
+>>> history = StateHistory(metadata, samples)
+>>> track = collect_orbit_track(history, [0.0, 10.0])
+>>> [s["epoch"] for s in track["states"]]
+[0.0, 10.0]
+```
+
+**Raises**
+
+- `ValueError`: Unsupported provider, target, axes, unsorted epochs, gaps or sample bound.
+- `RuntimeError`: SPICE context is inactive or accessed from another thread.
+
+<a id="collect-ground-track"></a>
+
+## `collect_ground_track`
+
+Project lunar states radially onto an explicitly declared sphere.
+
+```python
+collect_ground_track(provider, epochs, *, reference_radius_m, pole_meridian_deg=0.0, target=None, max_samples=10000, source_manifest=None, data_root=None)
+```
+
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/tracks.py#L106) · [Model, examples and dictionary fields](/reference/tracks)
+
+**Parameters**
+
+| Name | Accepted type | Meaning / unit | Default |
+| --- | --- | --- | --- |
+| `provider` | `SpiceGeometry or StateHistory` | Source accepted by collect_orbit_track. Histories must be Moon-fixed. | Required |
+| `epochs` | `iterable of str or float` | Strictly increasing source epochs, bounded and preserved in output. | Required |
+| `reference_radius_m` | `float` | Positive sphere radius in meters. Heights are not terrain elevations. | Required |
+| `pole_meridian_deg` | `float, optional` | Longitude assigned when horizontal radius is numerically zero. | `0.0` |
+| `target` | `str, optional` | Explicit SPICE target or the history's own target. | `None` |
+| `max_samples` | `int, optional` | Request limit of 1 through 10000 samples. | `10000` |
+| `source_manifest` | `dict, optional` | Pinned spacecraft manifest required for spacecraft SPICE requests. | `None` |
+| `data_root` | `path-like, optional` | Local root for source-manifest verification. | `None` |
+
+**Returns**
+
+`dict` – Radial planetocentric latitude, east longitude in [-180,180), height above the sphere and Cartesian subpoint. Segments contain sample indices split at longitude jumps over 180 degrees; no crossing epoch is invented.
+
+**Examples**
+
+```pycon
+>>> metadata = dict(origin="MOON", frame="MOON_ME_DE421", time_scale="TDB",
+...     position_unit="m", velocity_unit="m/s", interpolation="linear",
+...     max_gap_s=10, coverage=dict(start_tdb_s=0, end_tdb_s=10),
+...     target="synthetic", provenance_label="synthetic_fixed_point")
+>>> history = StateHistory(metadata, [dict(epoch=t, position=[1800000, 0, 0],
+...     velocity=[0, 0, 0]) for t in (0, 10)])
+>>> ground = collect_ground_track(history, [0., 10.], reference_radius_m=1737400.)
+>>> ground["samples"][0]["height_above_reference_sphere_m"]
+62600.0
+```
+
+**Raises**
+
+- `ValueError`: Invalid sphere, meridian, zero-radius state or invalid track request.

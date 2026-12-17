@@ -63,4 +63,6 @@ def load_spacecraft(geometry, manifest, data_root, start_utc, end_utc):
     spice.furnsh(str(path))
     for epoch in (start, end):
         spice.spkezr(str(manifest["naif_id"]), epoch, "MOON_ME_DE421", "NONE", "MOON")
-    return {"manifest": deepcopy(manifest), "actual_coverage": coverage_records(spice, window)}
+    source = {"manifest": deepcopy(manifest), "actual_coverage": coverage_records(spice, window)}
+    geometry.spacecraft_sources[str(manifest["naif_id"])] = deepcopy(source)
+    return source
