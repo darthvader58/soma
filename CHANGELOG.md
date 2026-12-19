@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Import the access, revisit and coincidence functions without NumPy. Track functions load on first use.
+- Accept any finite value that converts to a float from a state history's UTC-to-TDB converter.
+
 ## 0.1.1
 
 - Sample Moon-centered orbit tracks and radial ground tracks from a checked SPICE kernel set or a bounded state history.

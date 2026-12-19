@@ -44,10 +44,19 @@ def module_path(module):
     return path / "__init__.py" if path.is_dir() else path.with_suffix(".py")
 
 
+def top_level(tree):
+    """Yield module statements, including typing-only imports of lazy exports."""
+    for node in tree.body:
+        if isinstance(node, ast.If) and ast.unparse(node.test) == "TYPE_CHECKING":
+            yield from node.body
+        else:
+            yield node
+
+
 def definition(module, name):
     path = module_path(module)
     tree = ast.parse(path.read_text())
-    for node in tree.body:
+    for node in top_level(tree):
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name == name:
             return path, node
         if isinstance(node, ast.ImportFrom):

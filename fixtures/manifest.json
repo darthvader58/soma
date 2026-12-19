@@ -965,7 +965,7 @@
     },
     {
       "path": "soma/geometry/trajectories.py",
-      "sha256": "e902369bd9a13048fdd3f37c1b93c1ed72616ab65fdf36e9606d915a49cacabe"
+      "sha256": "e22d20cbded0614194239ebb13b400c0699f0cc2723da62747ffd58d1323b797"
     },
     {
       "path": "soma/geometry_verification.py",

@@ -108,3 +108,27 @@ def test_docstring_examples():
     import soma.analysis.tracks as tracks
     assert doctest.testmod(trajectories).failed == 0
     assert doctest.testmod(tracks).failed == 0
+
+
+def utc_history(converter):
+    metadata = dict(origin="MOON", frame="J2000", time_scale="UTC", position_unit="m",
+                    velocity_unit="m/s", interpolation="linear", max_gap_s=100, target="test",
+                    provenance_label="synthetic_fixed_point",
+                    coverage=dict(start_utc="2026-01-01T00:00:00Z", end_utc="2026-01-01T00:00:10Z"))
+    samples = [dict(epoch=e, position=[2e6, 0, 0], velocity=[0, 0, 0])
+               for e in ("2026-01-01T00:00:00Z", "2026-01-01T00:00:10Z")]
+    return StateHistory(metadata, samples, utc_to_et=converter)
+
+
+def test_utc_converter_may_return_any_finite_float_convertible_value():
+    from soma.time import parse_utc
+    base = parse_utc("2026-01-01T00:00:00Z")
+    h = utc_history(lambda s: np.asarray((parse_utc(s) - base).total_seconds()))
+    assert h.epochs == (0.0, 10.0)
+    assert h.state6("2026-01-01T00:00:05Z")["position"] == [2e6, 0, 0]
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), True, np.bool_(True), "not a number", None])
+def test_utc_converter_nonfinite_or_nonnumeric_values_fail(bad):
+    with pytest.raises(ValueError):
+        utc_history(lambda s: bad)
