@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Bound revisit gaps through the access search's boundary brackets. `compute_revisit_statistics` accepts `boundary_tolerance_seconds` and returns `internal_gaps_seconds_bounds` and `mean_revisit_seconds_bounds`.
+
 ## 0.1.1
 
 - Sample Moon-centered orbit tracks and radial ground tracks from a checked SPICE kernel set or a bounded state history.

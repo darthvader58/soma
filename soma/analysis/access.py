@@ -85,6 +85,42 @@ def _difference(intervals, covered):
     return result
 
 
+def _partition(rows, target_id, timeline):
+    """Split one target's observation records into known and unknown lists."""
+    known, unknown = [], []
+    for row in rows:
+        if "target_id" not in row or "timeline" not in row:
+            raise ValueError("observations require target_id and timeline")
+        if row["target_id"] != target_id:
+            continue
+        if row["timeline"] != timeline:
+            raise ValueError("mixed observation timelines")
+        status = row.get("status", "known")
+        if status not in ("known", "unknown"):
+            raise ValueError("observation status must be known or unknown")
+        (unknown if status == "unknown" else known).append(row)
+    return known, unknown
+
+
+def _bracketed_gap_bounds(known, uncertain, possible, tolerance_seconds):
+    """Bound each internal gap when unknowns are only event-boundary brackets.
+
+    Every unresolved interval must be no wider than the declared bracket
+    tolerance and touch exactly one known event, so it can move that event's
+    edge but cannot add, join or split events. Otherwise the gaps are unknown.
+    """
+    starts = {left for left, _ in known}
+    ends = {right for _, right in known}
+    if any((right - left).total_seconds() > tolerance_seconds
+           or (left not in ends and right not in starts) for left, right in uncertain):
+        return None
+    if len(possible) != len(known):
+        return None
+    return [[(following[0] - previous[1]).total_seconds(), (later[0] - earlier[1]).total_seconds()]
+            for (previous, following), (earlier, later)
+            in zip(zip(possible, possible[1:]), zip(known, known[1:]))]
+
+
 def _intersect(first, second):
     i = j = 0
     result = []
@@ -237,7 +273,8 @@ def compute_access_periods(
 
 def compute_revisit_statistics(observations: Iterable[dict], start: str, end: str, *,
                                target_id: str, unknown_intervals: Iterable[dict] = (),
-                               timeline: str = "same_epoch_geometric") -> dict:
+                               timeline: str = "same_epoch_geometric",
+                               boundary_tolerance_seconds: float | None = None) -> dict:
     """Union observations and measure end-to-start gaps within a bounded window.
 
     Parameters
@@ -253,19 +290,25 @@ def compute_revisit_statistics(observations: Iterable[dict], start: str, end: st
         Unresolved coverage intervals with start/end, for this target/timeline.
     timeline : str, optional
         Named epoch convention; transmit and arrival epochs cannot be mixed.
+    boundary_tolerance_seconds : float, optional
+        Declared width of event-boundary brackets, such as the access search's
+        boundary_tolerance_seconds. Unknowns no wider than this that touch one
+        known event bound its edge, so revisit gaps receive lower/upper bounds.
 
     Returns
     -------
     dict
         Union duration, coverage fraction bounds, longest within-window gap
-        bounds, censored boundary gaps and internal end-to-start gaps. Mean
-        revisit is None for fewer than two events or any unresolved coverage.
+        bounds, censored boundary gaps and internal end-to-start gaps. Exact
+        gaps and mean revisit are None for fewer than two events or any
+        unresolved coverage. Gap and mean bounds are None when an unknown could
+        add, join or split events, or when no bracket tolerance is declared.
         Durations use UTC civil days of 86400 seconds, omitting leap seconds.
 
     Raises
     ------
     ValueError
-        Invalid intervals, missing identity or inconsistent timeline.
+        Invalid intervals, tolerance, missing identity or inconsistent timeline.
 
     Examples
     --------
@@ -276,21 +319,16 @@ def compute_revisit_statistics(observations: Iterable[dict], start: str, end: st
     a, b = _window(start, end)
     if not target_id or not timeline:
         raise ValueError("target and timeline are required")
-    selected = []
+    tolerance = boundary_tolerance_seconds
+    if tolerance is not None and (isinstance(tolerance, bool) or not isinstance(tolerance, (int, float))
+                                  or not isfinite(tolerance) or tolerance <= 0):
+        raise ValueError("boundary tolerance must be finite and positive")
     unresolved = list(unknown_intervals)
     for row in unresolved:
         if row.get("target_id", target_id) != target_id or row.get("timeline", timeline) != timeline:
             raise ValueError("unknown interval identity or timeline mismatch")
-    for row in observations:
-        if "target_id" not in row or "timeline" not in row:
-            raise ValueError("observations require target_id and timeline")
-        if row["target_id"] == target_id:
-            if row["timeline"] != timeline:
-                raise ValueError("mixed observation timelines")
-            status = row.get("status", "known")
-            if status not in ("known", "unknown"):
-                raise ValueError("observation status must be known or unknown")
-            (unresolved if status == "unknown" else selected).append(row)
+    selected, unknown_observations = _partition(observations, target_id, timeline)
+    unresolved += unknown_observations
     known = _union(selected, a, b)
     uncertain = _difference(_union(unresolved, a, b), known)
     possible = _merge_sorted(merge(known, uncertain))
@@ -305,6 +343,16 @@ def compute_revisit_statistics(observations: Iterable[dict], start: str, end: st
         for previous, following in zip(known, known[1:])
     ]
     length = (b - a).total_seconds()
+    if not uncertain:
+        gap_bounds = [[gap, gap] for gap in internal]
+    elif tolerance is not None:
+        gap_bounds = _bracketed_gap_bounds(known, uncertain, possible, tolerance)
+    else:
+        gap_bounds = None
+    mean_bounds = None
+    if gap_bounds:
+        mean_bounds = [sum(lower for lower, _ in gap_bounds) / len(gap_bounds),
+                       sum(upper for _, upper in gap_bounds) / len(gap_bounds)]
     return {
         "target_id": target_id,
         "timeline": timeline,
@@ -318,6 +366,9 @@ def compute_revisit_statistics(observations: Iterable[dict], start: str, end: st
         ],
         "internal_gaps_seconds": internal if not uncertain else None,
         "mean_revisit_seconds": sum(internal) / len(internal) if internal and not uncertain else None,
+        "internal_gaps_seconds_bounds": gap_bounds,
+        "mean_revisit_seconds_bounds": mean_bounds,
+        "boundary_tolerance_seconds": tolerance,
         "boundary_gaps_censored": True,
         "left_boundary_gap_seconds": (known[0][0] - a).total_seconds() if known else length,
         "right_boundary_gap_seconds": (b - known[-1][1]).total_seconds() if known else length,
@@ -373,18 +424,7 @@ def find_coincident_observations(first: Iterable[dict], second: Iterable[dict], 
         raise ValueError("target and timeline are required")
     sets = []
     for rows in (first, second):
-        known, unknown = [], []
-        for row in rows:
-            if "target_id" not in row or "timeline" not in row:
-                raise ValueError("observations require target_id and timeline")
-            if row["target_id"] != target_id:
-                continue
-            if row["timeline"] != timeline:
-                raise ValueError("mixed observation timelines")
-            status = row.get("status", "known")
-            if status not in ("known", "unknown"):
-                raise ValueError("observation status must be known or unknown")
-            (unknown if status == "unknown" else known).append(row)
+        known, unknown = _partition(rows, target_id, timeline)
         sets.append((_union(known, a, b), _union(unknown, a, b)))
     known_overlap = _intersect(sets[0][0], sets[1][0])
     first_possible = _merge_sorted(merge(*sets[0]))

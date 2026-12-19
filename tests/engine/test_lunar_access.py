@@ -130,6 +130,68 @@ def test_duration_filter_classifies_whole_possible_event_as_unknown():
     assert result["unknown_intervals"] == [interval(0,7,status="unknown")]
 
 
+def test_exact_revisit_has_degenerate_bounds():
+    rows=[interval(10,20),interval(45,50)]
+    result=compute_revisit_statistics(rows,epoch(0),epoch(100),target_id="site")
+    assert result["internal_gaps_seconds"] == [25]
+    assert result["internal_gaps_seconds_bounds"] == [[25,25]]
+    assert result["mean_revisit_seconds_bounds"] == [25,25]
+
+
+def test_boundary_brackets_bound_revisit_of_documented_access_pipeline():
+    # SYNTHETIC passes from 10 to 20 s and 50 to 60 s: the analytic gap is 30 s.
+    def margin(t):
+        s=seconds(t)
+        return max(min(s-10,20-s),min(s-50,60-s))
+    access=compute_access_periods(margin,epoch(0),epoch(100),target_id="site",
+        constraint_definition="synthetic two-pass margin",discovery_step_seconds=2,
+        minimum_event_duration_seconds=2,tolerance_seconds=1e-3)
+    assert len(access["access_periods"]) == 2 and len(access["unknown_intervals"]) == 4
+    stats=compute_revisit_statistics(access["access_periods"],epoch(0),epoch(100),target_id="site",
+        unknown_intervals=access["unknown_intervals"],
+        boundary_tolerance_seconds=access["boundary_tolerance_seconds"])
+    assert stats["internal_gaps_seconds"] is None and stats["mean_revisit_seconds"] is None
+    [[lower,upper]]=stats["internal_gaps_seconds_bounds"]
+    assert lower <= 30 <= upper and upper-lower <= 2e-3
+    assert stats["mean_revisit_seconds_bounds"] == [lower,upper]
+    assert stats["boundary_tolerance_seconds"] == 1e-3
+
+
+def test_revisit_bounds_against_hand_built_brackets():
+    rows=[interval(10,20),interval(30,40),interval(70,80)]
+    brackets=[interval(20,21,status="unknown"),interval(29,30,status="unknown"),
+              interval(80,81,status="unknown")]
+    stats=compute_revisit_statistics(rows,epoch(0),epoch(100),target_id="site",
+        unknown_intervals=brackets,boundary_tolerance_seconds=1)
+    # Gap 1 lies between 21 and 29 at the latest/earliest, 20 and 30 at most.
+    assert stats["internal_gaps_seconds_bounds"] == [[8,10],[30,30]]
+    assert stats["mean_revisit_seconds_bounds"] == [19,20]
+
+
+@pytest.mark.parametrize("unknown, tolerance", [
+    (None, None),                      # brackets present but no declared tolerance
+    ((20,25), 1),                      # wider than the declared bracket tolerance
+    ((24,24.5), 1),                    # detached: may hide an additional event
+    ((20,21), 1),                      # touches both events: may join them
+])
+def test_ambiguous_unknowns_leave_revisit_unresolved(unknown, tolerance):
+    rows=[interval(10,20),interval(21,30) if unknown == (20,21) else interval(40,50)]
+    unknowns=[interval(20,20.5,status="unknown")] if unknown is None else [
+        interval(*unknown,status="unknown")]
+    stats=compute_revisit_statistics(rows,epoch(0),epoch(100),target_id="site",
+        unknown_intervals=unknowns,boundary_tolerance_seconds=tolerance)
+    assert stats["internal_gaps_seconds_bounds"] is None
+    assert stats["mean_revisit_seconds_bounds"] is None
+    assert stats["mean_revisit_seconds"] is None
+
+
+@pytest.mark.parametrize("tolerance", [0, -1, float("nan"), float("inf"), True])
+def test_boundary_tolerance_must_be_finite_positive(tolerance):
+    with pytest.raises(ValueError,match="tolerance"):
+        compute_revisit_statistics([],epoch(0),epoch(100),target_id="site",
+            boundary_tolerance_seconds=tolerance)
+
+
 def test_leap_second_window_explicitly_reports_civil_duration_convention():
     result = compute_revisit_statistics([], "2016-12-31T23:59:59Z",
         "2017-01-01T00:00:01Z", target_id="site")
