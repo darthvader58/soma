@@ -16,6 +16,9 @@ from .surface import angles, finite, vector_direction
 
 _LOCK = threading.RLock()
 _ACTIVE = False
+# Bodies served by the matched planetary ephemeris; any other target is a spacecraft
+# that needs a checksum-verified source registered by load_spacecraft.
+PLANETARY_TARGETS = frozenset({"SUN", "EARTH", "MOON", "10", "399", "301"})
 
 
 def _pool_snapshot(spice):
@@ -95,6 +98,7 @@ class SpiceGeometry:
                     raise ValueError("kernel SHA256 changed after manifest validation")
                 spice.furnsh(path)
             self.spacecraft_sources = {}
+            self._spacecraft_paths = {}
             self.active = True
             self._preflight()
             return self
@@ -116,6 +120,7 @@ class SpiceGeometry:
         finally:
             self.active = False
             self.spacecraft_sources = {}
+            self._spacecraft_paths = {}
             _ACTIVE = False
             _LOCK.release()
 
@@ -235,15 +240,14 @@ class SpiceGeometry:
         if frame not in ("J2000", "MOON_ME_DE421") or origin not in ("MOON", "EARTH") or aberration != "NONE":
             raise ValueError("state6 requires explicit supported axes/origin and NONE aberration")
         et = self._epoch(utc)
-        allowed_paths = set(self.paths.values()) | {
-            str((self.data_root / item["manifest"]["path"]).resolve())
-            for item in self.spacecraft_sources.values()}
-        loaded_paths = {str(Path(self.spice.kdata(i, "ALL")[0]).resolve())
-                        for i in range(self.spice.ktotal("ALL"))}
+        # Every kernel was furnished by its resolved path string, so the pool
+        # must name exactly the verified planetary set and registered sources.
+        allowed_paths = set(self.paths.values()) | set(self._spacecraft_paths.values())
+        loaded_paths = {self.spice.kdata(i, "ALL")[0] for i in range(self.spice.ktotal("ALL"))}
         if loaded_paths != allowed_paths:
             raise ValueError("kernel pool contains unverified or missing kernels")
         source = None
-        if str(target).upper() not in ("SUN", "EARTH", "MOON", "10", "399", "301"):
+        if str(target).upper() not in PLANETARY_TARGETS:
             source = self.spacecraft_sources.get(str(target))
             if source is None:
                 raise ValueError("spacecraft state6 requires a checksum-verified source loaded by load_spacecraft")

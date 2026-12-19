@@ -46,9 +46,20 @@ def coverage_records(spice, window):
 
 
 def load_spacecraft(geometry, manifest, data_root, start_utc, end_utc):
-    """Preflight complete binary coverage inside the caller's isolated pool."""
+    """Preflight complete binary coverage inside the caller's isolated pool.
+
+    One source per spacecraft per context: reloading the identical manifest and
+    file only re-checks the new interval, and a different source is rejected
+    before loading so the pool and state6 provenance stay unambiguous.
+    """
     geometry._check_active()
     path = verify_spacecraft(manifest, data_root)
+    key = str(manifest["naif_id"])
+    loaded_path = geometry._spacecraft_paths.get(key)
+    if loaded_path is not None and (loaded_path != str(path)
+                                    or geometry.spacecraft_sources[key]["manifest"] != manifest):
+        raise StudyValidationError(
+            "a different source for this spacecraft is already loaded; use a new SpiceGeometry context")
     start, end = utc_to_et(start_utc), utc_to_et(end_utc)
     declared = manifest["coverage"]
     if not (parse_utc(declared["start_utc"]) <= parse_utc(start_utc)
@@ -60,9 +71,12 @@ def load_spacecraft(geometry, manifest, data_root, start_utc, end_utc):
     window = spice.spkcov(str(path), manifest["naif_id"])
     if not geometry._covers(window, start, end):
         raise StudyValidationError("actual spacecraft SPK coverage has a gap or does not cover the interval")
-    spice.furnsh(str(path))
+    if loaded_path is None:
+        spice.furnsh(str(path))
     for epoch in (start, end):
-        spice.spkezr(str(manifest["naif_id"]), epoch, "MOON_ME_DE421", "NONE", "MOON")
+        spice.spkezr(key, epoch, "MOON_ME_DE421", "NONE", "MOON")
     source = {"manifest": deepcopy(manifest), "actual_coverage": coverage_records(spice, window)}
-    geometry.spacecraft_sources[str(manifest["naif_id"])] = deepcopy(source)
+    # The resolved local path stays out of the returned provenance.
+    geometry.spacecraft_sources[key] = deepcopy(source)
+    geometry._spacecraft_paths[key] = str(path)
     return source

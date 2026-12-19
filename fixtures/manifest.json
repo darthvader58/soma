@@ -957,7 +957,7 @@
     },
     {
       "path": "soma/geometry/spice.py",
-      "sha256": "c64b9d4d90a94f536dc1974402ccb16eac27e210472a72cb8716dc907ba3e2ae"
+      "sha256": "c377f5748e00caab368defb72cee86f055aace9b8fdfde2b1be3b83ee5e99387"
     },
     {
       "path": "soma/geometry/surface.py",

@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from soma.geometry import SpiceGeometry, StateHistory
+from soma.geometry.spice import PLANETARY_TARGETS
 from soma.geometry.surface import finite
 
 
@@ -80,7 +81,7 @@ def collect_orbit_track(provider, epochs, *, target=None, frame=None, max_sample
             from soma.research.spacecraft import load_spacecraft
             source = load_spacecraft(provider, source_manifest, data_root,
                                      start_utc=times[0], end_utc=times[-1])
-        elif str(target).upper() not in ("SUN", "EARTH", "MOON", "10", "399", "301"):
+        elif str(target).upper() not in PLANETARY_TARGETS:
             raise ValueError("spacecraft tracks require a pinned source_manifest")
         states = []
         for t in times:

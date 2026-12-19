@@ -268,7 +268,7 @@ Context-scoped DE421 provider; no SPICE calls outside its owning thread.
 SpiceGeometry(manifest, data_root)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L45) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L48) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -291,7 +291,7 @@ Position-only state record in meters with origin, frame, normalized UTC epoch/ti
 SpiceGeometry.state(target, utc, frame='MOON_ME_DE421', origin='MOON', aberration='NONE')
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L188) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L193) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -321,7 +321,7 @@ Return a same-epoch position and its TDB-time derivative.
 SpiceGeometry.state6(target, utc, frame='MOON_ME_DE421', origin='MOON', aberration='NONE')
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L198) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L203) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -362,7 +362,7 @@ Rotate a complete state and explicitly translate its origin.
 SpiceGeometry.transform_state(record, to_frame, *, to_origin=None)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L264) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L268) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -400,7 +400,7 @@ Local target azimuth/elevation in degrees, range in meters, observer height and 
 SpiceGeometry.direction(surface, target, utc, height_m=0)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L327) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L331) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -425,7 +425,7 @@ Moon-centered station position in meters: transformed WGS84/ITRF93 offset plus E
 SpiceGeometry.station_state(station, utc, frame='MOON_ME_DE421')
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L334) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L338) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -454,7 +454,7 @@ Rotated position vector, meters. No origin translation or velocity transformatio
 SpiceGeometry.transform_position(position_m, utc, from_frame='J2000', to_frame='MOON_ME_DE421')
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L349) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/spice.py#L353) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 

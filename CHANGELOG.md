@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep the SPICE kernel pool consistent when a spacecraft SPK sits under a different data root, or when a track loads the same source twice. A second, different source for a loaded spacecraft now fails before it is loaded.
+
 ## 0.1.1
 
 - Sample Moon-centered orbit tracks and radial ground tracks from a checked SPICE kernel set or a bounded state history.
