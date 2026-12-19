@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Bound revisit gaps through the access search's boundary brackets. `compute_revisit_statistics` accepts `boundary_tolerance_seconds` and returns `internal_gaps_seconds_bounds` and `mean_revisit_seconds_bounds`.
+- Import the access, revisit and coincidence functions without NumPy. Track functions load on first use.
+- Accept any finite value that converts to a float from a state history's UTC-to-TDB converter.
 
 ## 0.1.1
 
