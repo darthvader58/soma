@@ -135,3 +135,24 @@ def test_leap_second_window_explicitly_reports_civil_duration_convention():
         "2017-01-01T00:00:01Z", target_id="site")
     assert result["longest_gap_seconds_bounds"] == [2,2]
     assert result["elapsed_time_convention"] == "UTC_civil_86400_second_days_without_leap_seconds"
+
+
+def test_access_helpers_import_without_numerical_extras():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[2]
+    code=("import sys; sys.modules['numpy']=None; sys.modules['spiceypy']=None; "
+          "from soma.analysis import (compute_access_periods, compute_revisit_statistics, "
+          "find_coincident_observations); import soma.analysis as analysis; "
+          "assert {'collect_orbit_track','collect_ground_track'} <= set(analysis.__all__)")
+    env={**os.environ,"PYTHONPATH":str(root)}
+    completed=subprocess.run([sys.executable,"-c",code],cwd=root,env=env,capture_output=True,text=True)
+    assert completed.returncode == 0, completed.stderr
+    import soma.analysis as analysis
+    import soma.analysis.tracks as tracks
+    assert analysis.collect_orbit_track is tracks.collect_orbit_track
+    assert analysis.collect_ground_track is tracks.collect_ground_track
+    with pytest.raises(AttributeError):
+        analysis.not_a_public_function

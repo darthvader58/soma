@@ -70,22 +70,38 @@ class StateHistory:
     def _epoch(self, value):
         if self.metadata["time_scale"] == "UTC":
             converted = self.converter(format_utc(parse_utc(value)))
-            finite(converted)
-            return float(converted)
+            if isinstance(converted, (bool, np.bool_)):
+                raise ValueError("UTC-to-TDB converter must return finite seconds")
+            try:
+                seconds = float(converted)
+            except (TypeError, ValueError) as error:
+                raise ValueError("UTC-to-TDB converter must return finite seconds") from error
+            finite(seconds)
+            return seconds
         finite(value)
         return float(value)
 
-    def state(self, epoch):
+    def _locate(self, epoch):
+        """Return the epoch, its sample index and whether it is a knot.
+
+        Both interpolators share this coverage and declared-gap policy.
+        """
         t = self._epoch(epoch)
         if not self.start <= t <= self.end:
             raise ValueError("epoch outside state-history coverage")
         i = bisect.bisect_left(self.epochs, t)
         if i < len(self.epochs) and self.epochs[i] == t:
+            return t, i, True
+        if self.epochs[i] - self.epochs[i-1] > self.metadata["max_gap_s"]:
+            raise ValueError("state-history interpolation crosses a declared gap")
+        return t, i, False
+
+    def state(self, epoch):
+        t, i, knot = self._locate(epoch)
+        if knot:
             p = self.positions[i]
         else:
             a,b = self.epochs[i-1:i+1]
-            if b-a > self.metadata["max_gap_s"]:
-                raise ValueError("state-history interpolation crosses a declared gap")
             f = (t-a)/(b-a)
             p = self.positions[i-1]*(1-f) + self.positions[i]*f
         exported = format_utc(parse_utc(epoch)) if self.metadata["time_scale"] == "UTC" else float(epoch)
@@ -127,17 +143,12 @@ class StateHistory:
         >>> history.state6(1)["velocity"]
         [3.0, 0.0, 0.0]
         """
-        t = self._epoch(epoch)
-        if not self.start <= t <= self.end:
-            raise ValueError("epoch outside state-history coverage")
-        i = bisect.bisect_left(self.epochs, t)
-        if i < len(self.epochs) and self.epochs[i] == t:
+        t, i, knot = self._locate(epoch)
+        if knot:
             p, v = self.positions[i], self.velocities[i]
         else:
             a, b = self.epochs[i-1:i+1]
             h = b-a
-            if h > self.metadata["max_gap_s"]:
-                raise ValueError("state-history interpolation crosses a declared gap")
             u = (t-a)/h
             p0, p1 = self.positions[i-1:i+1]
             v0, v1 = self.velocities[i-1:i+1]

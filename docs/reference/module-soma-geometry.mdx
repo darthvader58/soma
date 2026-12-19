@@ -508,7 +508,7 @@ Interpolated position record in meters, with explicit epoch/frame/origin and int
 StateHistory.state(epoch)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L78) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L99) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -520,11 +520,6 @@ StateHistory.state(epoch)
 
 `dict` – Interpolated position record in meters, with explicit epoch/frame/origin and interpolation provenance; no extrapolation or output velocity.
 
-**Raises**
-
-- `ValueError`: epoch outside state-history coverage
-- `ValueError`: state-history interpolation crosses a declared gap
-
 <a id="statehistory-state6"></a>
 
 ### `StateHistory.state6`
@@ -535,7 +530,7 @@ Interpolate position and its derivative with cubic Hermite pieces.
 StateHistory.state6(epoch)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L96) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L112) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -577,7 +572,7 @@ Short-arc elliptical conic, never an operational or libration orbit.
 SyntheticTwoBodyLunarPreset(*, target, epoch_utc, coverage, gm_m3_s2, reference_radius_m, semimajor_axis_m, eccentricity, inclination_deg, ascending_node_deg, argument_periapsis_deg, mean_anomaly_deg, utc_to_et)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L155) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L166) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
@@ -610,7 +605,7 @@ J2000/Moon position in meters labeled synthetic_two_body_lunar_preset, without r
 SyntheticTwoBodyLunarPreset.state(utc)
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L189) · [Model, examples and dictionary fields](/reference/geometry-time)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/geometry/trajectories.py#L200) · [Model, examples and dictionary fields](/reference/geometry-time)
 
 **Parameters**
 
