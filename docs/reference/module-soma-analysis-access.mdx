@@ -23,7 +23,7 @@ Discover and refine positive-margin geometric access on a UTC window.
 compute_access_periods(margin: Callable[[str], float | None], start: str, end: str, *, target_id: str, constraint_definition: str, discovery_step_seconds: float, minimum_event_duration_seconds: float, tolerance_seconds: float=0.001, max_evaluations: int=100000) -> dict
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L103) · [Model, examples and dictionary fields](/reference/access)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L139) · [Model, examples and dictionary fields](/reference/access)
 
 **Parameters**
 
@@ -65,10 +65,10 @@ compute_access_periods(margin: Callable[[str], float | None], start: str, end: s
 Union observations and measure end-to-start gaps within a bounded window.
 
 ```python
-compute_revisit_statistics(observations: Iterable[dict], start: str, end: str, *, target_id: str, unknown_intervals: Iterable[dict]=(), timeline: str='same_epoch_geometric') -> dict
+compute_revisit_statistics(observations: Iterable[dict], start: str, end: str, *, target_id: str, unknown_intervals: Iterable[dict]=(), timeline: str='same_epoch_geometric', boundary_tolerance_seconds: float | None=None) -> dict
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L238) · [Model, examples and dictionary fields](/reference/access)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L274) · [Model, examples and dictionary fields](/reference/access)
 
 **Parameters**
 
@@ -80,10 +80,11 @@ compute_revisit_statistics(observations: Iterable[dict], start: str, end: str, *
 | `target_id` | `str` | Target whose observation intervals are unioned. | Required |
 | `unknown_intervals` | `Iterable[dict]` | Unresolved coverage intervals with start/end, for this target/timeline. | `()` |
 | `timeline` | `str` | Named epoch convention; transmit and arrival epochs cannot be mixed. | `'same_epoch_geometric'` |
+| `boundary_tolerance_seconds` | `float &#124; None` | Declared width of event-boundary brackets, such as the access search's boundary_tolerance_seconds. Unknowns no wider than this that touch one known event bound its edge, so revisit gaps receive lower/upper bounds. | `None` |
 
 **Returns**
 
-`dict` – Union duration, coverage fraction bounds, longest within-window gap bounds, censored boundary gaps and internal end-to-start gaps. Mean revisit is None for fewer than two events or any unresolved coverage. Durations use UTC civil days of 86400 seconds, omitting leap seconds.
+`dict` – Union duration, coverage fraction bounds, longest within-window gap bounds, censored boundary gaps and internal end-to-start gaps. Exact gaps and mean revisit are None for fewer than two events or any unresolved coverage. Gap and mean bounds are None when an unknown could add, join or split events, or when no bracket tolerance is declared. Durations use UTC civil days of 86400 seconds, omitting leap seconds.
 
 **Examples**
 
@@ -95,7 +96,7 @@ True
 
 **Raises**
 
-- `ValueError`: Invalid intervals, missing identity or inconsistent timeline.
+- `ValueError`: Invalid intervals, tolerance, missing identity or inconsistent timeline.
 
 <a id="find-coincident-observations"></a>
 
@@ -107,7 +108,7 @@ Intersect unioned observations of one target on one epoch timeline.
 find_coincident_observations(first: Iterable[dict], second: Iterable[dict], *, target_id: str, start: str, end: str, timeline: str='same_epoch_geometric', minimum_overlap_seconds: float=0.0) -> dict
 ```
 
-[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L329) · [Model, examples and dictionary fields](/reference/access)
+[Source](https://github.com/darthvader58/soma/blob/main/soma/analysis/access.py#L380) · [Model, examples and dictionary fields](/reference/access)
 
 **Parameters**
 

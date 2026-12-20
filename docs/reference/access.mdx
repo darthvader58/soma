@@ -39,7 +39,7 @@ assert len(access["unknown_intervals"]) == 2  # One bracket per crossing.
 
 `compute_revisit_statistics` selects one `target_id` and unions overlapping known observation intervals. Every observation must identify `start`, `end`, `target_id` and `timeline`; status is `known` or `unknown`. Mixing epoch conventions for the selected target fails. Intervals are clipped to the study window.
 
-Revisit means the internal end-to-start gap between consecutive unioned observations. The beginning and end of a finite study window censor the boundary gaps: they do not measure when an observation occurred outside the window. Mean revisit is `None` with fewer than two known events or unresolved coverage. Coverage fraction and longest-gap bounds retain unresolved intervals. Durations use UTC civil days of 86,400 seconds and omit leap seconds.
+Revisit means the internal end-to-start gap between consecutive unioned observations. The beginning and end of a finite study window censor the boundary gaps: they do not measure when an observation occurred outside the window. Exact `internal_gaps_seconds` and `mean_revisit_seconds` are `None` with fewer than two known events or any unresolved coverage. Coverage fraction and longest-gap bounds retain unresolved intervals. Durations use UTC civil days of 86,400 seconds and omit leap seconds.
 
 ```python
 from soma.analysis import compute_revisit_statistics
@@ -50,6 +50,28 @@ statistics = compute_revisit_statistics(
 )
 assert statistics["mean_revisit_seconds"] is None  # Only one observed event.
 assert 29.99 < statistics["observation_duration_seconds"] < 30.01
+```
+
+The access search leaves an unknown bracket at every crossing, so its output always contains unresolved coverage. Pass the search's `boundary_tolerance_seconds` to bound revisit through those brackets. An unknown interval no wider than that tolerance that touches exactly one known event only moves that event's edge. Each internal gap then receives `[lower, upper]` bounds in `internal_gaps_seconds_bounds`, and `mean_revisit_seconds_bounds` bounds their mean. A wider unknown, a detached unknown that could hide another event, or one that could join two events leaves both bounds `None`. Without a declared tolerance, the bounds are only returned when no coverage is unresolved.
+
+```python
+def two_passes(epoch):
+    elapsed = (parse_utc(epoch) - origin).total_seconds()
+    return max(min(elapsed - 5, 15 - elapsed), min(elapsed - 35, 45 - elapsed))
+
+passes = compute_access_periods(
+    two_passes, start, end, target_id="synthetic-site",
+    constraint_definition="SYNTHETIC passes from 5 to 15 and 35 to 45 seconds; no lunar prediction",
+    discovery_step_seconds=4, minimum_event_duration_seconds=3,
+    tolerance_seconds=0.001,
+)
+revisit = compute_revisit_statistics(
+    passes["access_periods"], start, end, target_id="synthetic-site",
+    unknown_intervals=passes["unknown_intervals"],
+    boundary_tolerance_seconds=passes["boundary_tolerance_seconds"],
+)
+[[lower, upper]] = revisit["internal_gaps_seconds_bounds"]
+assert lower <= 20 <= upper and upper - lower <= 0.002
 ```
 
 ## Intersect observations
