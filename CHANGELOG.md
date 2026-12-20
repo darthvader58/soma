@@ -5,6 +5,7 @@
 - Bound revisit gaps through the access search's boundary brackets. `compute_revisit_statistics` accepts `boundary_tolerance_seconds` and returns `internal_gaps_seconds_bounds` and `mean_revisit_seconds_bounds`.
 - Import the access, revisit and coincidence functions without NumPy. Track functions load on first use.
 - Accept any finite value that converts to a float from a state history's UTC-to-TDB converter.
+- Keep the SPICE kernel pool consistent when a spacecraft SPK sits under a different data root, or when a track loads the same source twice. A second, different source for a loaded spacecraft now fails before it is loaded.
 
 ## 0.1.1
 

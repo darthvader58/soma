@@ -92,6 +92,55 @@ def test_real_lro_state6_tracks_and_full_transform():
         assert np.linalg.norm(numerical-np.array(direct["velocity"])) < .002
 
 
+LRO_EPOCHS = ["2026-04-01T12:00:00Z", "2026-04-01T12:01:00Z"]
+
+
+def lro_inputs():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    data = root / "api/_data"
+    source = json.loads((root / "data/research-lro.manifest.json").read_text())
+    if not (data / source["path"]).is_file():
+        pytest.skip("separately acquired NASA LRO SPK unavailable")
+    manifest = json.loads((root / "data/de421-phase2.manifest.json").read_text())
+    manifest["kernels"] = [k for k in manifest["kernels"] if k["role"] != "earth_orientation"]
+    manifest["coverage"] = {"start_utc": "2026-04-01T00:00:00Z", "end_utc": "2026-04-02T00:00:00Z"}
+    return data, source, manifest
+
+
+def test_spacecraft_root_may_differ_from_planetary_kernel_root(tmp_path):
+    import shutil
+    from soma.geometry import SpiceGeometry
+    data, source, manifest = lro_inputs()
+    shutil.copy(data / source["path"], tmp_path / source["path"])
+    with SpiceGeometry(manifest, data) as geometry:
+        track = collect_orbit_track(geometry, LRO_EPOCHS, target="-85",
+                                    source_manifest=source, data_root=tmp_path)
+        assert [s["epoch"] for s in track["states"]] == LRO_EPOCHS
+        assert geometry.state6("SUN", LRO_EPOCHS[0])["target"] == "SUN"
+        assert str(tmp_path) not in repr(track)  # provenance keeps the manifest's relative path
+
+
+def test_second_source_for_a_loaded_spacecraft_is_rejected_before_loading(tmp_path):
+    import shutil
+    from soma.geometry import SpiceGeometry
+    from soma.research.spacecraft import load_spacecraft
+    data, source, manifest = lro_inputs()
+    (tmp_path / "copy").mkdir()
+    shutil.copy(data / source["path"], tmp_path / "copy" / source["path"])
+    other = {**source, "path": "copy/" + source["path"]}
+    with SpiceGeometry(manifest, data) as geometry:
+        load_spacecraft(geometry, source, data, *LRO_EPOCHS)
+        load_spacecraft(geometry, source, data, *LRO_EPOCHS)  # identical source is idempotent
+        assert geometry.spice.ktotal("ALL") == len(manifest["kernels"]) + 1
+        with pytest.raises(ValueError, match="already loaded"):
+            load_spacecraft(geometry, other, tmp_path, *LRO_EPOCHS)
+        assert geometry.spice.ktotal("ALL") == len(manifest["kernels"]) + 1
+        assert geometry.state6("-85", LRO_EPOCHS[0])["provenance"]["spacecraft_source"]["manifest"] == source
+        geometry.state6("SUN", LRO_EPOCHS[0])
+
+
 def test_history_nonfinite_and_bounded_generator():
     for epoch in (float("nan"),float("inf"), True):
         with pytest.raises(ValueError): history().state6(epoch)
