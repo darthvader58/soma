@@ -1,6 +1,6 @@
 """Finite-volume lunar data-delivery planning under declared assumptions."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 
 def plan_delivery(scenario, **kwargs):

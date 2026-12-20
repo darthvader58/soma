@@ -9,6 +9,10 @@ The release validation matrix checks clean-installed distributions on Linux with
 
 The full change history belongs in the repository [changelog](https://github.com/darthvader58/soma/blob/main/CHANGELOG.md). This documentation follows the production `main` branch. When reproducing an older calculation, use that release's documentation/source revision and its recorded manifests.
 
+## Python changes in 0.1.2
+
+Version 0.1.2 adds revisit-gap bounds and fixes three problems in 0.1.1. `compute_revisit_statistics` accepts `boundary_tolerance_seconds` and reports lower and upper bounds on each revisit gap when every unresolved interval is a narrow boundary bracket; the exact gap fields stay empty while any interval is unknown. The access, revisit and coincidence functions import without NumPy. A spacecraft kernel may sit outside the planetary kernel directory, loading the same spacecraft file twice no longer breaks later state queries, and a second file for an already loaded spacecraft is rejected before it reaches the kernel pool. A state history's UTC-to-TDB converter may return any finite value that converts to a float.
+
 ## Python additions in 0.1.1
 
 Version 0.1.1 adds six-component states, orbit and ground tracks, surface grids, access searches, revisit statistics and same-target coincidence. The [LRO pass tutorial](/tutorials/lunar-coverage) reproduces a reference-horizon crossing from the archived spacecraft ephemeris. Use the [function index](/reference/api-catalog) for signatures and return values.

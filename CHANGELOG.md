@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-12-19
 
 - Bound revisit gaps through the access search's boundary brackets. `compute_revisit_statistics` accepts `boundary_tolerance_seconds` and returns `internal_gaps_seconds_bounds` and `mean_revisit_seconds_bounds`.
 - Import the access, revisit and coincidence functions without NumPy. Track functions load on first use.

@@ -26,7 +26,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["engine_version", "implementation_status", "reason", "kernel_manifest_ref", "dataset_manifest_ref", "source_urls", "input_provenance"],
       "properties": {
-        "engine_version": {"enum": ["0.1.0", "0.1.1"]}, "implementation_status": {"enum": ["not_implemented", "implemented"]}, "reason": {"$ref": "urn:soma:common:0.1.0#/$defs/label"},
+        "engine_version": {"enum": ["0.1.0", "0.1.1", "0.1.2"]}, "implementation_status": {"enum": ["not_implemented", "implemented"]}, "reason": {"$ref": "urn:soma:common:0.1.0#/$defs/label"},
         "kernel_manifest_ref": {"type": ["string", "null"]}, "dataset_manifest_ref": {"$ref": "urn:soma:common:0.1.0#/$defs/id"},
         "source_urls": {"type": "array", "items": {"type": "string", "format": "uri"}}, "input_provenance": {"$ref": "urn:soma:scenario:0.1.0#/properties/input_provenance"}
       }

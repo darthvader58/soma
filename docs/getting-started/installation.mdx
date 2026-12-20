@@ -3,7 +3,7 @@ title: Installation
 description: Install soma-lunar, select workflow dependencies and verify the local solver.
 ---
 
-SOMA's distribution name is `soma-lunar`; its Python import is `soma`. Version 0.1.1 requires **Python 3.12 or newer**. A browser, Cesium account and cloned repository are unnecessary for the library quickstart.
+SOMA's distribution name is `soma-lunar`; its Python import is `soma`. Version 0.1.2 requires **Python 3.12 or newer**. A browser, Cesium account and cloned repository are unnecessary for the library quickstart.
 
 ## Install from PyPI
 
@@ -13,7 +13,7 @@ Create an isolated environment, then install the planning workflow:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "soma-lunar[planning]==0.1.1"
+python -m pip install "soma-lunar[planning]==0.1.2"
 ```
 
 On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`.
@@ -34,10 +34,10 @@ Use the analysis extra for tracks, or the planning extra for both tracks and del
 For a local service with independent geometry verification:
 
 ```bash
-python -m pip install "soma-lunar[planning,service,verification]==0.1.1"
+python -m pip install "soma-lunar[planning,service,verification]==0.1.2"
 ```
 
-## Dependency versions in 0.1.1
+## Dependency versions in 0.1.2
 
 Pip installs the dependencies declared by each selected extra. You do not need to install these packages individually.
 
