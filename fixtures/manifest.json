@@ -713,7 +713,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "23da5d7d7dc50e2c5077c7ab4ff76184d52eba3e2a0919ccd859321757729fd2"
+      "sha256": "ae910fb1b74fc028adeb57ad3bc9d7854b73c86f55eee799f0d02b26ab17511c"
     },
     {
       "path": "schemas/allocation.schema.json",
@@ -729,7 +729,7 @@
     },
     {
       "path": "schemas/result.schema.json",
-      "sha256": "e28a39fccc0a3b6181663f59c21b497dad56fe041f0cd179501944e986b56d42"
+      "sha256": "a66bd244ee30e3d972a5fabd962208a413401c002832197d794615e19fb2fc96"
     },
     {
       "path": "schemas/scenario.schema.json",
@@ -741,7 +741,7 @@
     },
     {
       "path": "soma/__init__.py",
-      "sha256": "c6ea17e3cdcce757775c37933abd48843bae7387962cf18b5457d8a145031733"
+      "sha256": "14f679dc793ff798cdbef49d1273f388acdb565ad8de829399f000df115735aa"
     },
     {
       "path": "soma/__main__.py",
